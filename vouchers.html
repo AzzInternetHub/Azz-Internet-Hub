@@ -1,697 +1,246 @@
-<!DOCTYPE html
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Azz Internet Hub - Premium E-Voucher Terminal</title>
-    
-    <!-- Speed & Resource Hints -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Voucher Terminal | Azz Internet Hub</title>
+    <meta name="theme-color" content="#03103D">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://js.paystack.co">
     <link rel="dns-prefetch" href="https://script.google.com">
-    
-    <!-- Fonts & Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Paystack Integration -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script src="https://js.paystack.co/v2/inline.js"></script>
-    
     <style>
-        :root {
-            --primary-blue: #0A2540;
-            --accent-blue: #0052FF;
-            --accent-glow: #003ECC;
-            --pure-white: #FFFFFF;
-            --bg-light: #F4F7FA;
-            --text-dark: #0F172A;
-            --text-muted: #64748B;
-            --border-clean: #E2E8F0;
-            --card-shadow: 0 20px 45px rgba(10, 37, 64, 0.07);
-            --radius-lg: 20px;
-            --radius-md: 12px;
-            --transition-fluid: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg-light);
-            background-image: radial-gradient(circle at 50% 0%, rgba(0, 82, 255, 0.05) 0%, transparent 65%);
-            color: var(--text-dark);
-            line-height: 1.5;
-            padding-bottom: 3rem;
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-
-        nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-            border-bottom: 1px solid var(--border-clean);
-        }
-
-        .nav-brand {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .brand-text {
-            color: var(--primary-blue);
-            font-weight: 800;
-            font-size: 1.25rem;
-            letter-spacing: -0.5px;
-            text-transform: uppercase;
-        }
-
-        .hero-banner {
-            padding: 2.25rem 1.25rem 1.5rem 1.25rem;
-            text-align: center;
-        }
-
-        .hero-banner h1 {
-            font-size: clamp(1.45rem, 5vw, 1.95rem);
-            font-weight: 800;
-            color: var(--primary-blue);
-            letter-spacing: -0.6px;
-            margin-bottom: 0.4rem;
-        }
-
-        .hero-banner p {
-            color: var(--text-muted);
-            font-size: clamp(0.85rem, 3.5vw, 0.95rem);
-            max-width: 460px;
-            margin: 0 auto;
-            line-height: 1.45;
-        }
-
-        main {
-            max-width: 520px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
-
-        .terminal-card {
-            background: var(--pure-white);
-            border-radius: var(--radius-lg);
-            padding: 1.85rem 1.6rem;
-            border: 1px solid var(--border-clean);
-            box-shadow: var(--card-shadow);
-            transition: var(--transition-fluid);
-            will-change: transform;
-        }
-
-        .terminal-card h2 {
-            font-size: 1.15rem;
-            color: var(--primary-blue);
-            font-weight: 800;
-            margin-bottom: 1.25rem;
-            text-align: center;
-            letter-spacing: -0.3px;
-        }
-
-        .checker-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.85rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .selector-tab {
-            border: 1.5px solid var(--border-clean);
-            border-radius: var(--radius-md);
-            padding: 1.1rem 0.75rem;
-            text-align: center;
-            cursor: pointer;
-            transition: var(--transition-fluid);
-            background: var(--pure-white);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            will-change: transform, box-shadow;
-        }
-
-        .selector-tab i {
-            font-size: 1.55rem;
-            color: var(--text-muted);
-            margin-bottom: 0.45rem;
-            transition: color 0.2s;
-        }
-
-        .selector-tab p {
-            font-weight: 700;
-            font-size: 0.88rem;
-            color: var(--text-dark);
-        }
-
-        .selector-tab input[type="radio"] {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .selector-tab:hover {
-            border-color: var(--accent-blue);
-            background: #F8FAFC;
-            transform: translateY(-2px);
-        }
-
-        .selector-tab.active {
-            border-color: var(--accent-blue);
-            background: rgba(0, 82, 255, 0.04);
-            box-shadow: 0 8px 20px rgba(0, 82, 255, 0.12);
-        }
-
-        .selector-tab.active i {
-            color: var(--accent-blue);
-        }
-
-        .selector-tab.active p {
-            color: var(--primary-blue);
-        }
-
-        .selector-tab.active::after {
-            content: "\f058";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            color: var(--accent-blue);
-            font-size: 0.95rem;
-        }
-
-        .form-block {
-            margin-bottom: 1.15rem;
-        }
-
-        .form-block label {
-            display: block;
-            margin-bottom: 0.4rem;
-            font-weight: 700;
-            color: var(--primary-blue);
-            font-size: 0.85rem;
-        }
-
-        .form-block input, .form-block select {
-            width: 100%;
-            height: 50px;
-            padding: 0 1rem;
-            border: 1.5px solid var(--border-clean);
-            border-radius: var(--radius-md);
-            font-size: 0.95rem;
-            color: var(--text-dark);
-            background-color: #FAFAFA;
-            outline: none;
-            transition: var(--transition-fluid);
-            -webkit-appearance: none;
-            appearance: none;
-        }
-
-        .form-block select {
-            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%230F172A%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 0.65rem auto;
-            padding-right: 2.2rem;
-        }
-
-        .form-block input:focus, .form-block select:focus {
-            border-color: var(--accent-blue);
-            background-color: var(--pure-white);
-            box-shadow: 0 0 0 4px rgba(0, 82, 255, 0.1);
-        }
-
-        .hint-text {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 6px;
-            display: block;
-        }
-
-        .invoice-summary {
-            background: linear-gradient(135deg, #0A2540 0%, #00152B 100%);
-            color: var(--pure-white);
-            padding: 1.25rem 1.35rem;
-            border-radius: var(--radius-md);
-            margin: 1.5rem 0;
-            box-shadow: 0 10px 25px rgba(10, 37, 64, 0.15);
-        }
-
-        .invoice-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .invoice-row span {
-            font-size: 0.82rem;
-            color: #94A3B8;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .invoice-total {
-            font-size: 1.35rem;
-            color: #4DE2A6;
-            font-weight: 800;
-        }
-
-        .invoice-rate {
-            font-size: 0.75rem;
-            color: #94A3B8;
-            text-align: right;
-            margin-top: 4px;
-        }
-
-        .btn-pay-action {
-            width: 100%;
-            height: 54px;
-            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-glow) 100%);
-            color: var(--pure-white);
-            border: none;
-            font-size: 1.02rem;
-            font-weight: 800;
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            transition: var(--transition-fluid);
-            box-shadow: 0 8px 22px rgba(0, 82, 255, 0.28);
-            will-change: transform, box-shadow;
-        }
-
-        .btn-pay-action:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 28px rgba(0, 82, 255, 0.38);
-        }
-
-        .btn-pay-action:active {
-            transform: scale(0.98);
-        }
-
-        .voucher-output-panel {
-            margin-top: 1.85rem;
-            display: none;
-            padding-top: 1.35rem;
-            border-top: 1px dashed var(--border-clean);
-        }
-
-        .voucher-output-panel h3 {
-            font-size: 1.05rem;
-            color: var(--primary-blue);
-            margin-bottom: 0.85rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 800;
-        }
-
-        .vouchers-scrollbox {
-            max-height: 260px;
-            overflow-y: auto;
-            border: 1px solid var(--border-clean);
-            border-radius: var(--radius-md);
-            background: #FAFAFA;
-            padding: 0.85rem;
-            margin-bottom: 1.15rem;
-            scrollbar-width: thin;
-            scrollbar-color: var(--border-clean) transparent;
-        }
-
-        .voucher-card-item {
-            background: var(--pure-white);
-            border: 1px solid var(--border-clean);
-            border-left: 4px solid var(--accent-blue);
-            border-radius: 8px;
-            padding: 0.85rem 1rem;
-            margin-bottom: 0.65rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.88rem;
-            color: var(--text-dark);
-            white-space: pre-wrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-        }
-
-        .voucher-card-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .grid-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
-
-        .btn-utility {
-            height: 48px;
-            border-radius: var(--radius-md);
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            transition: var(--transition-fluid);
-        }
-
-        .btn-save {
-            background: #F1F5F9;
-            color: var(--text-dark);
-            border: 1px solid var(--border-clean);
-        }
-
-        .btn-save:hover {
-            background: #E2E8F0;
-        }
-
-        .btn-save:active {
-            transform: scale(0.98);
-        }
-
-        .btn-redirect {
-            background: transparent;
-            border: 1.5px solid var(--primary-blue);
-            color: var(--primary-blue);
-        }
-
-        .btn-redirect:hover {
-            background: rgba(10, 37, 64, 0.05);
-        }
-
-        .btn-redirect:active {
-            transform: scale(0.98);
-        }
-
-        .system-loader {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(10, 37, 64, 0.96);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            z-index: 2000;
-            color: var(--pure-white);
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .spin-ring {
-            width: 48px;
-            height: 48px;
-            border: 3px solid rgba(255,255,255,0.15);
-            border-top: 3px solid var(--pure-white);
-            border-radius: 50%;
-            animation: rotating 0.7s linear infinite;
-            margin-bottom: 1.25rem;
-            will-change: transform;
-        }
-
-        @keyframes rotating { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-        @media (max-width: 400px) {
-            .terminal-card {
-                padding: 1.35rem 1rem;
-            }
-            .grid-buttons {
-                grid-template-columns: 1fr;
-            }
-        }
+        :root { --navy-950:#020A2A; --navy-900:#03103D; --navy-800:#071A5B; --cobalt-600:#0A3CC4; --cobalt-500:#1350E8; --cobalt-50:#F2F5FF; --surface:#FFFFFF; --canvas:#F3F6FC; --border:#DCE3F0; --ink:#0B1228; --muted:#64708E; --success:#059669; --whatsapp:#25D366; }
+        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--canvas); color:var(--ink); min-height:100vh; padding-bottom:56px; -webkit-font-smoothing:antialiased; }
+        .topbar { background:rgba(255,255,255,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:50; }
+        .topbar-inner { max-width:960px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; }
+        .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--navy-900); }
+        .brand svg { width:40px; height:40px; }
+        .brand strong { font-family:'Outfit',sans-serif; font-size:1rem; font-weight:800; display:block; line-height:1.05; }
+        .brand span { font-size:0.7rem; color:var(--cobalt-600); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; }
+        .back-link { display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:0.85rem; font-weight:700; color:var(--navy-900); padding:8px 14px; border-radius:10px; border:1px solid var(--border); background:#FFFFFF; }
+        .hero-mini { background:linear-gradient(120deg,var(--navy-950),var(--navy-800) 60%,var(--cobalt-600)); color:#FFFFFF; text-align:center; padding:36px 20px 64px; }
+        .hero-mini h1 { font-family:'Outfit',sans-serif; font-size:clamp(1.65rem,4vw,2.3rem); font-weight:800; }
+        .hero-mini p { margin-top:8px; color:rgba(226,236,255,0.85); font-size:0.95rem; max-width:500px; margin-inline:auto; }
+        .container { max-width:540px; margin:-38px auto 0; padding:0 16px; }
+        .card { background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:28px; box-shadow:0 22px 50px -18px rgba(3,16,61,0.16); }
+        .category-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+        .cat-card { border:1.5px solid var(--border); border-radius:14px; padding:16px 12px; text-align:center; cursor:pointer; position:relative; background:#FFFFFF; transition:all 0.2s; }
+        .cat-card.active { border-color:var(--cobalt-600); background:var(--cobalt-50); }
+        .cat-card.active::after { content:"\f058"; font-family:"Font Awesome 6 Free"; font-weight:900; position:absolute; top:9px; right:9px; color:var(--cobalt-600); font-size:0.95rem; }
+        .cat-card i { font-size:1.55rem; color:var(--muted); margin-bottom:6px; }
+        .cat-card.active i { color:var(--cobalt-600); }
+        .cat-card strong { display:block; font-size:0.92rem; color:var(--navy-900); }
+        .cat-card small { display:block; font-size:0.72rem; color:var(--muted); margin-top:3px; font-weight:600; }
+        .cat-card input { position:absolute; opacity:0; pointer-events:none; }
+        .form-group { margin-bottom:14px; }
+        .form-group label { display:block; font-size:0.83rem; font-weight:700; color:var(--navy-900); margin-bottom:5px; }
+        .form-group input, .form-group select { width:100%; height:48px; padding:0 14px; border:1.5px solid var(--border); border-radius:12px; font-family:inherit; font-size:0.94rem; background:#F8FAFE; outline:none; }
+        .form-group input:focus, .form-group select:focus { border-color:var(--cobalt-600); background:#FFFFFF; }
+        .tier-note { font-size:0.74rem; color:var(--muted); margin-top:5px; display:block; }
+        .summary-box { background:linear-gradient(135deg,var(--navy-950),var(--navy-800)); color:#FFFFFF; border-radius:14px; padding:18px 20px; margin:18px 0; display:flex; align-items:center; justify-content:space-between; }
+        .summary-box span { font-size:0.76rem; color:#AFC4F8; text-transform:uppercase; font-weight:700; display:block; }
+        .summary-box small { font-size:0.78rem; color:#CBD8FF; }
+        .summary-total { font-family:'Outfit',sans-serif; font-size:1.65rem; font-weight:800; color:#6EE7B7; }
+        .btn-pay { width:100%; height:54px; border:none; border-radius:14px; background:linear-gradient(135deg,var(--cobalt-600),var(--cobalt-500)); color:#FFFFFF; font-size:1rem; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; }
+        .trust-footer { display:flex; justify-content:center; gap:18px; margin-top:14px; font-size:0.75rem; color:var(--muted); font-weight:600; }
+        .trust-footer i { color:var(--success); }
+        .output-panel { display:none; margin-top:24px; padding-top:20px; border-top:1px dashed var(--border); }
+        .voucher-item { background:#F8FAFE; border:1px solid var(--border); border-left:4px solid var(--cobalt-600); border-radius:10px; padding:12px 14px; font-family:monospace; font-size:0.87rem; white-space:pre-wrap; margin-bottom:8px; }
+        .out-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+        .btn-util { height:44px; border-radius:10px; border:1px solid var(--border); background:#FFFFFF; color:var(--navy-900); font-weight:700; font-size:0.84rem; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; }
+        .btn-util.primary { background:var(--navy-900); color:#FFFFFF; border-color:var(--navy-900); }
+        .btn-util.wa { background:var(--whatsapp); color:#FFFFFF; border-color:var(--whatsapp); grid-column:1/-1; }
+        .loader { display:none; position:fixed; inset:0; z-index:999; background:rgba(2,10,42,0.92); flex-direction:column; align-items:center; justify-content:center; color:#FFFFFF; text-align:center; }
+        .loader.open { display:flex; }
+        .spinner { width:46px; height:46px; border:3px solid rgba(255,255,255,0.18); border-top-color:#7DB3FF; border-radius:50%; animation:spin 0.75s linear infinite; margin-bottom:14px; }
+        @keyframes spin { to { transform:rotate(360deg); } }
     </style>
 </head>
 <body>
-
-    <nav>
-        <a href="index.html" class="nav-brand">
-            <div class="brand-text">Azz Internet Hub</div>
-        </a>
-    </nav>
-
-    <header class="hero-banner">
-        <h1>E-Voucher Terminal</h1>
-        <p>Instant automated generation and verification tokens delivered straight to your SMS and email.</p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="index.html" class="brand">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="49" fill="#03103D"/><circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit,Arial" font-weight="800" font-style="italic" font-size="30">AiH</text></svg>
+                <div><strong>AZZ INTERNET HUB</strong><span>E-Voucher Terminal</span></div>
+            </a>
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Home</a>
+        </div>
     </header>
 
-    <main>
-        <div class="terminal-card">
-            <h2>Select Verification Category</h2>
+    <section class="hero-mini">
+        <h1>Instant WAEC Results Checkers</h1>
+        <p>Pay securely with MoMo or Card via Paystack. Your Serial &amp; PIN arrive immediately on screen and by SMS.</p>
+    </section>
+
+    <main class="container">
+        <div class="card">
             <form id="purchaseForm">
-                
-                <div class="checker-grid">
-                    <div class="selector-tab active" onclick="toggleSelection(this, 'WASSCE')">
-                        <i class="fas fa-graduation-cap"></i>
-                        <p>WASSCE Checker</p>
+                <div class="category-grid">
+                    <div class="cat-card active" onclick="selectType(this, 'WASSCE')">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <strong>WASSCE Checker</strong>
+                        <small id="stock-WASSCE">Checking stock...</small>
                         <input type="radio" name="tokenCategory" value="WASSCE" checked>
                     </div>
-                    <div class="selector-tab" onclick="toggleSelection(this, 'BECE')">
-                        <i class="fas fa-book-open"></i>
-                        <p>BECE Checker</p>
+                    <div class="cat-card" onclick="selectType(this, 'BECE')">
+                        <i class="fa-solid fa-book-open"></i>
+                        <strong>BECE Checker</strong>
+                        <small id="stock-BECE">Checking stock...</small>
                         <input type="radio" name="tokenCategory" value="BECE">
                     </div>
                 </div>
-
-                <div class="form-block">
-                    <label for="purchaseQty">Token Quantity</label>
-                    <select id="purchaseQty" onchange="runPricingMatrix()">
-                        <option value="1">1 Token</option>
-                        <option value="2">2 Tokens</option>
-                        <option value="3">3 Tokens</option>
-                        <option value="4">4 Tokens (GH₵ 22.00 / item)</option>
-                        <option value="5">5 Tokens (GH₵ 21.00 / item)</option>
-                        <option value="6">6 Tokens</option>
-                        <option value="7">7 Tokens</option>
-                        <option value="8">8 Tokens</option>
-                        <option value="9">9 Tokens</option>
-                        <option value="10">10 Tokens</option>
-                    </select>
-                    <span class="hint-text">* Volume tiers unlock pricing reductions automatically.</span>
+                <div class="form-group">
+                    <label for="purchaseQty">Quantity</label>
+                    <select id="purchaseQty" onchange="updatePrice()"></select>
+                    <span class="tier-note">Volume discounts unlock automatically at 4+ and 5+ checkers.</span>
                 </div>
-
-                <div class="invoice-summary">
-                    <div class="invoice-row">
-                        <span>Total Payable Cost:</span>
-                        <div class="invoice-total" id="costText">GH₵ 23.00</div>
-                    </div>
-                    <div class="invoice-rate" id="rateText">Rate applied: GH₵ 24.00 per item</div>
+                <div class="summary-box">
+                    <div><span>Total Payable</span><small id="rateText">Rate: GH₵ 23.00 / checker</small></div>
+                    <div class="summary-total" id="costText">GH₵ 23.00</div>
                 </div>
-
-                <div class="form-block">
-                    <label for="clientName">Full Name</label>
-                    <input type="text" id="clientName" required placeholder="Aziz Zaroo Kamal" autocomplete="name">
-                </div>
-
-                <div class="form-block">
-                    <label for="email">Email Address</label>
-                    <input type="email" id="email" required placeholder="yourname@gmail.com" autocomplete="email">
-                </div>
-
-                <div class="form-block">
-                    <label for="clientPhone">Active Phone Number (For Instant SMS)</label>
-                    <input type="tel" id="clientPhone" required placeholder="024XXXXXXX" autocomplete="tel">
-                </div>
-
-                <button type="button" onclick="initializeGatewayPayment()" class="btn-pay-action">
-                    <i class="fas fa-lock"></i> PAY NOW
-                </button>
+                <div class="form-group"><label for="clientName">Full Name</label><input type="text" id="clientName" required placeholder="e.g. Kwame Mensah"></div>
+                <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" required placeholder="yourname@gmail.com"></div>
+                <div class="form-group"><label for="clientPhone">Phone Number (Instant SMS Delivery)</label><input type="tel" id="clientPhone" required placeholder="0598160732"></div>
+                <button type="button" onclick="startPayment()" class="btn-pay"><i class="fa-solid fa-lock"></i> Pay Securely Now</button>
+                <div class="trust-footer"><span><i class="fa-solid fa-shield-halved"></i> Paystack Secured</span><span><i class="fa-solid fa-bolt"></i> Instant SMS</span><span><i class="fa-solid fa-headset"></i> 24/7 Support</span></div>
             </form>
 
-            <div class="voucher-output-panel" id="outputPanel">
-                <h3><i class="fas fa-ticket"></i> Issued Token Records</h3>
-                <div class="vouchers-scrollbox" id="vouchersList"></div>
-                
-                <div class="grid-buttons">
-                    <button class="btn-utility btn-save" onclick="saveTokensAsText()">
-                        <i class="fas fa-download"></i> Download Codes
-                    </button>
-                    <a href="https://ghana.waecdirect.org" target="_blank" rel="noopener noreferrer" class="btn-utility btn-redirect">
-                        <i class="fas fa-external-link-alt"></i> Access Portal
-                    </a>
+            <div class="output-panel" id="outputPanel">
+                <h3 style="font-family:Outfit,sans-serif;margin-bottom:12px;"><i class="fa-solid fa-circle-check" style="color:var(--success)"></i> Your Checker Codes Are Ready</h3>
+                <div id="vouchersList"></div>
+                <div class="out-actions">
+                    <button type="button" class="btn-util primary" onclick="downloadTokens()"><i class="fa-solid fa-download"></i> Download .txt</button>
+                    <a href="https://ghana.waecdirect.org" target="_blank" rel="noopener noreferrer" class="btn-util"><i class="fa-solid fa-arrow-up-right-from-square"></i> WAEC Portal</a>
+                    <a id="waReceiptLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-util wa"><i class="fa-brands fa-whatsapp"></i> Save Copy to My WhatsApp</a>
                 </div>
             </div>
         </div>
     </main>
 
-    <div class="system-loader" id="systemLoader">
-        <div class="spin-ring"></div>
-        <p style="font-weight: 700;" id="loaderStatusMsg">Processing purchase...</p>
-    </div>
+    <div class="loader" id="loader"><div class="spinner"></div><strong>Issuing your voucher codes...</strong><p style="font-size:0.84rem;color:#CBD8FF;margin-top:6px;">Please do not close this tab.</p></div>
 
     <script>
-        const PAYSTACK_PUBLIC_KEY = "pk_live_8c56d91cee6884d988dd8355981e0134ab72b94b"; 
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3eex5UEvZHTFbECL9q_DaSPqACsOOE5mP9TjEjUGL2P-UtvN7CiQfTEyLB9C6sV2q/exec"; 
-        const FORMSPREE_ENDPOINT = "https://formspree.io/f/xeoavpld";
-        
-        // PAYSTACK TRANSACTION SPLIT CODE
-        const PAYSTACK_SPLIT_CODE = "SPL_fooGwC6tl1"; 
+        const API_URL = "https://script.google.com/macros/s/AKfycbwBogUFSRvMb7NQwnE-TLvrfjirNlItVzzvsyAp3u_oLz_qtFNFETGcIt-UIbVdUlX3/exec";
+        const PAYSTACK_PUBLIC_KEY = "pk_live_8c56d91cee6884d988dd8355981e0134ab72b94b";
+        const PAYSTACK_SPLIT_CODE = "SPL_fooGwC6tl1";
 
-        let storedTokenTextOutput = ""; 
+        let PRICES = { p1: 23, p4: 22, p5: 21 };
+        let WHATSAPP_NUM = "233598160732";
+        let lastOutputText = "";
 
         document.addEventListener('DOMContentLoaded', () => {
-            runPricingMatrix();
+            buildQtyOptions(); updatePrice(); loadLiveConfig();
+            fetch(API_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'trackVisit',page:'vouchers',isUnique:false}) }).catch(()=>{});
         });
 
-        function toggleSelection(element, typeValue) {
-            document.querySelectorAll('.selector-tab').forEach(tab => tab.classList.remove('active'));
-            element.classList.add('active');
-            element.querySelector('input[type="radio"]').checked = true;
+        async function loadLiveConfig() {
+            try {
+                const data = await (await fetch(`${API_URL}?action=publicData&_t=${Date.now()}`)).json();
+                if (data.settings) {
+                    if (Number(data.settings.voucher_price_1) > 0) PRICES.p1 = Number(data.settings.voucher_price_1);
+                    if (Number(data.settings.voucher_price_4) > 0) PRICES.p4 = Number(data.settings.voucher_price_4);
+                    if (Number(data.settings.voucher_price_5) > 0) PRICES.p5 = Number(data.settings.voucher_price_5);
+                    if (data.settings.whatsapp_number) WHATSAPP_NUM = data.settings.whatsapp_number;
+                    buildQtyOptions(); updatePrice();
+                }
+                if (data.voucherStock) {
+                    document.getElementById('stock-WASSCE').textContent = `${data.voucherStock.WASSCE} available`;
+                    document.getElementById('stock-BECE').textContent = `${data.voucherStock.BECE} available`;
+                }
+            } catch (_) {
+                document.getElementById('stock-WASSCE').textContent = "Instant SMS";
+                document.getElementById('stock-BECE').textContent = "Instant SMS";
+            }
         }
 
-        function runPricingMatrix() {
-            const qty = parseInt(document.getElementById('purchaseQty').value);
-            let unitCost = 24.0;
-
-            if (qty === 4) {
-                unitCost = 22.0;
-            } else if (qty >= 5) {
-                unitCost = 21.0;
+        function buildQtyOptions() {
+            const sel = document.getElementById('purchaseQty');
+            const prev = Number(sel.value) || 1;
+            let html = "";
+            for (let i = 1; i <= 10; i++) {
+                const tag = i === 4 ? ` (GH₵ ${PRICES.p4.toFixed(2)} each)` : (i >= 5 ? ` (GH₵ ${PRICES.p5.toFixed(2)} each)` : '');
+                html += `<option value="${i}">${i} ${i === 1 ? 'Checker' : 'Checkers'}${tag}</option>`;
             }
-
-            const runningTotal = qty * unitCost;
-            document.getElementById('costText').innerText = `GH₵ ${runningTotal.toFixed(2)}`;
-            document.getElementById('rateText').innerText = `Rate applied: GH₵ ${unitCost.toFixed(2)} per item`;
-            
-            return runningTotal;
+            sel.innerHTML = html; sel.value = String(prev);
         }
 
-        function initializeGatewayPayment() {
-            const formObj = document.getElementById('purchaseForm');
-            if(!formObj.checkValidity()) {
-                formObj.reportValidity();
-                return;
-            }
+        function selectType(el) {
+            document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+            el.classList.add('active'); el.querySelector('input').checked = true;
+        }
 
-            const targetEmail = document.getElementById('email').value;
-            const chosenQty = parseInt(document.getElementById('purchaseQty').value);
-            const totalGHS = runPricingMatrix();
-            const totalPesewas = Math.round(totalGHS * 100); 
+        function updatePrice() {
+            const qty = parseInt(document.getElementById('purchaseQty').value, 10) || 1;
+            const unit = qty >= 5 ? PRICES.p5 : (qty === 4 ? PRICES.p4 : PRICES.p1);
+            const total = qty * unit;
+            document.getElementById('costText').textContent = `GH₵ ${total.toFixed(2)}`;
+            document.getElementById('rateText').textContent = `Rate: GH₵ ${unit.toFixed(2)} per checker`;
+            return total;
+        }
 
-            const paystackInstance = new PaystackPop();
-            
-            const transactionParams = {
+        function startPayment() {
+            const form = document.getElementById('purchaseForm');
+            if (!form.checkValidity()) { form.reportValidity(); return; }
+            const qty = parseInt(document.getElementById('purchaseQty').value, 10) || 1;
+            new PaystackPop().newTransaction({
                 key: PAYSTACK_PUBLIC_KEY,
-                email: targetEmail,
-                amount: totalPesewas,
+                email: document.getElementById('email').value.trim(),
+                amount: Math.round(updatePrice() * 100),
                 currency: "GHS",
                 split_code: PAYSTACK_SPLIT_CODE,
-                onSuccess: (tx) => {
-                    executeDistributionEngine(tx.reference, chosenQty, totalGHS);
-                },
-                onCancel: () => {
-                    alert("Gateway initialization terminated by client.");
-                }
-            };
-
-            paystackInstance.newTransaction(transactionParams);
+                onSuccess: (tx) => allocateVouchers(tx.reference, qty),
+                onCancel: () => {}
+            });
         }
 
-        async function executeDistributionEngine(gatewayRef, quantity, netPaid) {
-            const tokenCategory = document.querySelector('input[name="tokenCategory"]:checked').value;
-            const fullName = document.getElementById('clientName').value;
-            const emailInput = document.getElementById('email').value;
-            const contactPhone = document.getElementById('clientPhone').value;
-            
-            const overlayLoader = document.getElementById('systemLoader');
-            const statusLabel = document.getElementById('loaderStatusMsg');
-            
-            overlayLoader.style.display = 'flex';
-            statusLabel.innerText = "Processing purchase...";
-            
+        async function allocateVouchers(ref, qty) {
+            const checkerType = document.querySelector('input[name="tokenCategory"]:checked').value;
+            const loader = document.getElementById('loader');
+            loader.classList.add('open');
             try {
-                const sheetResponse = await fetch(GOOGLE_SCRIPT_URL, {
+                const data = await (await fetch(API_URL, {
                     method: 'POST',
-                    mode: 'cors',
-                    body: JSON.stringify({ 
-                        checkerType: tokenCategory,
-                        quantity: quantity,
-                        paystackReference: gatewayRef,
-                        phone: contactPhone
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'purchaseVoucher', checkerType, quantity: qty, paystackReference: ref,
+                        name: document.getElementById('clientName').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        phone: document.getElementById('clientPhone').value.trim()
                     })
-                });
-                
-                const responseData = await sheetResponse.json();
-                
-                if (responseData.result === 'success') {
-                    const listContainer = document.getElementById('vouchersList');
-                    listContainer.innerHTML = ""; 
-                    storedTokenTextOutput = ""; 
-
-                    responseData.vouchers.forEach((voucher, idx) => {
-                        const individualCardText = `${tokenCategory}-CHECKER\nSERIAL: ${voucher.serial}\nPIN: ${voucher.pin}\nPortal Link: ${responseData.link}`;
-                        storedTokenTextOutput += `[Item ${idx + 1}]\n${individualCardText}\n\n`;
-
-                        const itemBlock = document.createElement('div');
-                        itemBlock.className = 'voucher-card-item';
-                        itemBlock.innerText = individualCardText;
-                        listContainer.appendChild(itemBlock);
+                })).json();
+                loader.classList.remove('open');
+                if (data.result === 'success') {
+                    const list = document.getElementById('vouchersList');
+                    list.innerHTML = '';
+                    lastOutputText = `AZZ INTERNET HUB — ${checkerType} CHECKER(S)\nRef: ${ref}\n\n`;
+                    data.vouchers.forEach((v, i) => {
+                        const txt = `[${i+1}] ${checkerType}-CHECKER\nSERIAL: ${v.serial}\nPIN: ${v.pin}\nPortal: ${data.link}`;
+                        lastOutputText += txt + "\n\n";
+                        const div = document.createElement('div'); div.className = 'voucher-item'; div.textContent = txt; list.appendChild(div);
                     });
-
-                    overlayLoader.style.display = 'none';
+                    document.getElementById('waReceiptLink').href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(lastOutputText)}`;
                     document.getElementById('outputPanel').style.display = 'block';
                     document.getElementById('outputPanel').scrollIntoView({ behavior: 'smooth' });
-                    
-                    fetch(FORMSPREE_ENDPOINT, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            _subject: `Purchase Receipt - ${tokenCategory} E-Voucher Terminal`,
-                            name: fullName,
-                            email: emailInput, 
-                            phone: contactPhone,
-                            product: tokenCategory,
-                            quantity: quantity,
-                            totalCharged: `GH₵ ${netPaid.toFixed(2)}`,
-                            paymentReference: gatewayRef,
-                            voucherDataDetails: storedTokenTextOutput
-                        })
-                    }).catch(e => console.log('Silent email error:', e));
-
+                    loadLiveConfig();
                 } else {
-                    overlayLoader.style.display = 'none';
-                    alert("Allocation Warning: Transaction complete but inventory update failed. Contact support with Ref: " + gatewayRef);
+                    alert("Payment received! Allocation issue: " + (data.message || "Contact support") + "\n\nSave Ref: " + ref);
                 }
-            } catch (networkError) {
-                overlayLoader.style.display = 'none';
-                alert("Cloud transmission error encountered. Please keep your Reference Code: " + gatewayRef);
+            } catch (_) {
+                loader.classList.remove('open');
+                alert("Network error. Contact WhatsApp 0598160732 with Ref: " + ref);
             }
         }
 
-        function saveTokensAsText() {
-            if(!storedTokenTextOutput) return;
-            const dataBlob = new Blob([storedTokenTextOutput], { type: 'text/plain' });
-            const anchorElement = document.createElement('a');
-            anchorElement.href = URL.createObjectURL(dataBlob);
-            anchorElement.download = `Azz_Hub_Tokens_${Date.now()}.txt`;
-            anchorElement.click();
-            URL.revokeObjectURL(anchorElement.href);
+        function downloadTokens() {
+            if (!lastOutputText) return;
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([lastOutputText], { type: 'text/plain' }));
+            a.download = `AzzHub_WAEC_${Date.now()}.txt`; a.click();
         }
     </script>
 </body>
