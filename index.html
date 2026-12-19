@@ -4,173 +4,221 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Azz Internet Hub | Forge Your Digital Destiny</title>
-    
-    <!-- Speed & Resource Hints -->
+    <meta name="description" content="Fast, reliable digital services delivered at your comfort zone — Tertiary Applications, WAEC Results Checkers, Ghanaian Passport, Web Design, Bulk SMS, Graphic Design & Coding Tutorials.">
+    <meta name="theme-color" content="#03103D">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="dns-prefetch" href="https://script.google.com">
-
-    <!-- Web Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <!-- Sticky Glassmorphism Header -->
     <header class="site-header">
-        <div class="container header-container">
-            <a href="#" class="logo-area">
-                <img src="logo.png" alt="Azz Internet Hub Logo" class="site-logo" width="160" height="46">
+        <div class="container header-inner">
+            <a href="#home" class="brand-link" aria-label="Azz Internet Hub Home">
+                <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AiH Logo">
+                    <circle cx="50" cy="50" r="49" fill="#03103D"/>
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M44 36 Q50 30 56 36" fill="none" stroke="#7DB3FF" stroke-width="2.6" stroke-linecap="round"/>
+                    <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30" letter-spacing="-1">AiH</text>
+                    <text x="50" y="75" text-anchor="middle" fill="#CBD8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.7">AZZ INTERNET HUB</text>
+                </svg>
+                <div class="brand-copy">
+                    <strong>AZZ INTERNET HUB</strong>
+                    <span>We deliver at your comfort zone</span>
+                </div>
             </a>
-            <button class="menu-toggle" aria-label="Toggle Navigation">
-                <i class="fas fa-bars"></i>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
             </button>
-            <nav class="main-nav">
-                <ul class="nav-list">
+            <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+                <ul>
                     <li><a href="#home" class="nav-link active">Home</a></li>
                     <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#portal-news" class="nav-link">Admissions</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#schools" class="nav-link">Schools</a></li>
                     <li><a href="#gallery" class="nav-link">Gallery</a></li>
-                    <li><a href="vouchers.html" class="nav-link premium-link"><i class="fas fa-ticket-alt"></i> Voucher Portal</a></li>
-                    <li><a href="#contact" class="btn btn-primary nav-btn">Contact Us</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
+                <div class="nav-cta-group">
+                    <a href="vouchers.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Buy E-Voucher</a>
+                </div>
             </nav>
         </div>
     </header>
 
-    <!-- Modern Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="container hero-container">
-            <div class="hero-content">
-                <span class="badge"><i class="fas fa-bolt"></i> Ultimate Digital Delivery Hub</span>
-                <h1>Forge your digital destiny with <span class="text-gradient">Azz Internet Hub</span></h1>
-                <p>We deliver premium internet solutions, professional graphic assets, and rapid institutional admissions applications straight to your comfort zone.</p>
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge"><span class="dot"></span> Fast, Reliable &amp; Trusted Digital Solutions</div>
+                <h1>Forge your digital destiny with <span class="accent">Azz Internet Hub</span></h1>
+                <p class="hero-lead">We deliver at your comfort zone — from tertiary admissions, instant WAEC results checkers, and Ghanaian passport filing to HD graphic design, web development, and bulk SMS.</p>
                 <div class="hero-actions">
-                    <a href="#services" class="btn btn-primary">Our Services <i class="fas fa-arrow-right"></i></a>
-                    <a href="vouchers.html" class="btn btn-secondary">Voucher Portal</a>
+                    <a href="vouchers.html" class="btn btn-white"><i class="fa-solid fa-bolt"></i> Buy E-Voucher Now</a>
+                    <a href="#products" class="btn btn-outline-light">Browse Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-trust-row">
+                    <div class="trust-stat"><strong id="stat-visitors">24/7</strong><span>Live Visitors Served</span></div>
+                    <div class="trust-stat"><strong>Instant SMS</strong><span>Automated Checker Delivery</span></div>
+                    <div class="trust-stat"><strong>7+ Services</strong><span>All Under One Digital Hub</span></div>
                 </div>
             </div>
-            <div class="hero-graphic">
-                <div class="accent-glow"></div>
-                <div class="floating-card dynamic-float" style="animation-delay: 0s;">
-                    <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
-                    <span>Tertiary Applications</span>
+            <aside class="hero-showcase" aria-label="Quick Access Panel">
+                <div class="hero-showcase-head"><h3>Quick Access</h3><span class="live-pill">Online Now</span></div>
+                <div class="quick-service-list">
+                    <a href="vouchers.html" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-ticket"></i></div>
+                        <div class="qs-text"><strong>WAEC Results Checker</strong><span id="hero-voucher-stock">WASSCE &amp; BECE — Instant SMS</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                    <a href="#schools" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="qs-text"><strong>Tertiary Applications</strong><span>UDS, UCC, KNUST, TaTU, NMTC &amp; more</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                    <a href="#gallery" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-palette"></i></div>
+                        <div class="qs-text"><strong>HD Graphic &amp; Web Design</strong><span>View our portfolio gallery</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                    <a href="#sms-updates" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-comment-sms"></i></div>
+                        <div class="qs-text"><strong>SMS Deadline Alerts</strong><span>Stay updated on admissions &amp; promos</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
                 </div>
-                <div class="floating-card dynamic-float" style="animation-delay: 1.5s;">
-                    <div class="card-icon"><i class="fas fa-passport"></i></div>
-                    <span>Ghanaian Passport Documentation</span>
+                <div class="hero-showcase-footer">
+                    <span>Need urgent help?</span>
+                    <a href="tel:+233598160732" style="text-decoration:none;"><strong><i class="fa-solid fa-phone" style="color:var(--cobalt-600)"></i> 059 816 0732</strong></a>
                 </div>
-                <div class="floating-card dynamic-float" style="animation-delay: 3s;">
-                    <div class="card-icon"><i class="fas fa-palette"></i></div>
-                    <span>Photoshop-Style Graphics</span>
-                </div>
-            </div>
+            </aside>
         </div>
     </section>
 
-    <!-- Interactive Live Deadlines Marquee Ticker -->
-    <div class="ticker-wrapper-modern">
-        <div class="ticker-label-modern">
-            <i class="fas fa-bullhorn animate-pulse"></i> LIVE DEADLINES
-        </div>
-        <div class="marquee-container">
-            <div class="marquee-content" id="deadlines-ticker">
-                <span class="ticker-placeholder">Fetching real-time institutional records...</span>
-            </div>
+    <div class="ticker-bar" aria-label="Live Admission Deadlines">
+        <div class="ticker-label"><span class="ticker-dot"></span> Live Updates</div>
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="deadlines-ticker"><span class="marquee-chip"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading live institutional deadlines...</span></div>
         </div>
     </div>
 
-    <!-- Services Grid -->
-    <section id="services" class="services-section">
+    <section id="services" class="section">
         <div class="container">
-            <div class="section-header">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-grid-2"></i> What We Do</span>
                 <h2>Services We Offer</h2>
-                <div class="divider"></div>
-                <p>Tailored digital operations configured to premium execution standards.</p>
+                <p>Tailored digital solutions built for speed, accuracy, and peace of mind — tap any service to chat directly on WhatsApp.</p>
             </div>
-            <div class="services-grid" id="services-container">
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-            </div>
+            <div class="toolbar"><div class="filter-pills" id="service-filters"></div></div>
+            <div class="services-grid" id="services-container"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
         </div>
     </section>
 
-    <!-- Admissions & Live Announcements -->
-    <section id="portal-news" class="info-section">
-        <div class="container grid-2col">
-            <div class="info-block">
-                <h3><i class="fas fa-university"></i> Featured Institutions</h3>
-                <div class="dynamic-list" id="schools-list">
-                    <div class="skeleton-strip"></div>
-                    <div class="skeleton-strip"></div>
-                </div>
-            </div>
-            <div class="info-block">
-                <h3><i class="fas fa-bell"></i> Live Announcements</h3>
-                <div class="dynamic-list" id="announcements-list">
-                    <div class="skeleton-strip"></div>
-                    <div class="skeleton-strip"></div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Media Gallery Section -->
-    <section id="gallery" class="gallery-section">
+    <section id="products" class="section section-alt">
         <div class="container">
-            <div class="section-header">
-                <h2>Media Gallery</h2>
-                <div class="divider"></div>
-                <p>A closer look inside our operations, workspace designs, and live updates.</p>
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-bag-shopping"></i> Shop &amp; Order</span>
+                <h2>Popular Products &amp; Packages</h2>
+                <p>Select any product below and bring it straight into our WhatsApp chat for quick processing and delivery.</p>
             </div>
-            <div class="gallery-grid" id="gallery-container">
-                <div class="skeleton-gallery-item"></div>
-                <div class="skeleton-gallery-item"></div>
-                <div class="skeleton-gallery-item"></div>
+            <div class="toolbar"><div class="filter-pills" id="product-filters"></div></div>
+            <div class="products-grid" id="products-container"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        </div>
+    </section>
+
+    <section id="schools" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-building-columns"></i> Admissions Hub</span>
+                <h2>Schools &amp; Institutions</h2>
+                <p>Clean, up-to-date admission statuses for universities, technical schools, health training colleges, and security services.</p>
+            </div>
+            <div class="toolbar">
+                <div class="filter-pills" id="school-filters"></div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="school-search" placeholder="Search school (e.g. UDS, UCC, KNUST)..." aria-label="Search schools">
+                </div>
+            </div>
+            <div class="schools-grid" id="schools-container"><div class="skeleton" style="min-height:140px"></div><div class="skeleton" style="min-height:140px"></div><div class="skeleton" style="min-height:140px"></div></div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section section-alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-images"></i> Creative Showcase</span>
+                <h2>Our Design Gallery</h2>
+                <p>Browse our latest flyers, logos, websites, and branding work. Click any design to inspect in HD or request a similar piece on WhatsApp.</p>
+            </div>
+            <div class="toolbar"><div class="filter-pills" id="gallery-filters"></div></div>
+            <div class="gallery-grid" id="gallery-container"><div class="skeleton" style="min-height:220px"></div><div class="skeleton" style="min-height:220px"></div><div class="skeleton" style="min-height:220px"></div></div>
+        </div>
+    </section>
+
+    <section id="announcements" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-bell"></i> Stay Informed</span>
+                <h2>Latest Announcements</h2>
+                <p>Important updates on admission portals, checker restocks, and service notices.</p>
+            </div>
+            <div class="news-grid" id="announcements-container"><div class="skeleton" style="min-height:150px"></div><div class="skeleton" style="min-height:150px"></div></div>
+        </div>
+    </section>
+
+    <div id="custom-sections-mount"></div>
+
+    <section id="sms-updates" class="section">
+        <div class="container">
+            <div class="sms-band reveal">
+                <div>
+                    <span class="eyebrow light"><i class="fa-solid fa-comment-sms"></i> Instant SMS Alerts</span>
+                    <h2>Never miss a deadline or promo again</h2>
+                    <p>Join our SMS update list and get instant alerts directly on your phone whenever tertiary forms open, WAEC checkers are released, or new offers launch.</p>
+                </div>
+                <form id="sms-form" class="sms-form">
+                    <input type="text" id="sms-name" placeholder="Your Name (optional)" autocomplete="name">
+                    <input type="tel" id="sms-phone" required placeholder="Phone Number (e.g. 0598160732)" autocomplete="tel">
+                    <select id="sms-interest">
+                        <option value="All Updates">All Updates &amp; Promos</option>
+                        <option value="Admissions">School Admission Alerts</option>
+                        <option value="E-Vouchers">WAEC Checker Updates</option>
+                        <option value="Design & Web">Design &amp; Tech Offers</option>
+                    </select>
+                    <button type="submit" id="sms-submit-btn" class="btn btn-white btn-block"><i class="fa-solid fa-bell"></i> Subscribe for SMS Updates</button>
+                    <div id="sms-feedback" class="sms-feedback"></div>
+                </form>
             </div>
         </div>
     </section>
 
-    <!-- Contact & Lead Generation Form -->
-    <section id="contact" class="contact-section">
-        <div class="container grid-2col">
-            <div class="contact-info">
-                <span class="sub-title">GET IN TOUCH</span>
-                <h2>Connect directly with our operations team</h2>
-                <p>Have questions about applications or graphic services? Send a direct tracking request into our database framework or reach out via phone.</p>
-                
-                <div class="contact-methods">
-                    <div class="method-item">
-                        <div class="method-icon-box">
-                            <i class="fas fa-phone-alt"></i>
-                        </div>
-                        <div class="method-details">
-                            <h4>Call Us Today</h4>
-                            <p><a href="tel:+233598160732">+233 (0) 59 816 0732</a></p>
-                            <p><a href="tel:+233595710735">+233 (0) 59 571 0735</a></p>
-                        </div>
-                    </div>
+    <section id="contact" class="section section-alt">
+        <div class="container contact-grid">
+            <div class="reveal">
+                <span class="eyebrow"><i class="fa-solid fa-headset"></i> Get In Touch</span>
+                <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--navy-900);line-height:1.15;letter-spacing:-0.025em;">Call or message our team today</h2>
+                <p style="margin-top:12px;color:var(--ink-muted);max-width:460px;">Fast response, clear pricing, and delivery straight to your comfort zone anywhere in Ghana.</p>
+                <div class="contact-cards">
+                    <a href="tel:+233598160732" class="contact-card"><div class="c-icon"><i class="fa-solid fa-phone"></i></div><div><h4>Call Line 1</h4><strong>+233 (0) 59 816 0732</strong></div></a>
+                    <a href="tel:+233595710735" class="contact-card"><div class="c-icon"><i class="fa-solid fa-phone-volume"></i></div><div><h4>Call Line 2</h4><strong>+233 (0) 59 571 0735</strong></div></a>
+                    <a href="https://wa.me/233598160732?text=Hello%20Azz%20Internet%20Hub%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="contact-card" onclick="trackWaClick('Contact Card')"><div class="c-icon wa"><i class="fa-brands fa-whatsapp"></i></div><div><h4>WhatsApp Support</h4><strong>Chat With Us Instantly</strong></div></a>
                 </div>
             </div>
-            
-            <div class="contact-form-wrapper">
-                <form id="lead-form" class="premium-form">
-                    <h3>Submit Inquiry / Request</h3>
-                    <div class="form-group">
-                        <label for="customer-name">Full Name</label>
-                        <input type="text" id="customer-name" required placeholder="John Doe" autocomplete="name">
+            <div class="form-card reveal">
+                <h3>Send a Direct Request</h3>
+                <form id="lead-form">
+                    <div class="form-row">
+                        <div class="form-group"><label for="customer-name">Full Name</label><input type="text" id="customer-name" required placeholder="Your full name" autocomplete="name"></div>
+                        <div class="form-group"><label for="customer-phone">Phone / WhatsApp</label><input type="tel" id="customer-phone" required placeholder="0598160732" autocomplete="tel"></div>
                     </div>
                     <div class="form-group">
-                        <label for="customer-phone">Phone Number</label>
-                        <input type="tel" id="customer-phone" required placeholder="e.g. 0598160732" autocomplete="tel">
-                    </div>
-                    <div class="form-group">
-                        <label for="service-type">Required Service</label>
+                        <label for="service-type">Service Needed</label>
                         <select id="service-type" required>
-                            <option value="">Select service options...</option>
+                            <option value="">Select a service...</option>
                             <option value="Tertiary Application">Tertiary Application</option>
                             <option value="WAEC Results Checker">WAEC Results Checker</option>
                             <option value="Ghanaian Passport">Ghanaian Passport</option>
@@ -180,42 +228,57 @@
                             <option value="Coding Tutorials">Coding Tutorials</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="customer-message">Message Details</label>
-                        <textarea id="customer-message" rows="4" placeholder="How can we help you expand your comfort zone?"></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
-                        <span>Send Request</span> <i class="fas fa-paper-plane"></i>
-                    </button>
+                    <div class="form-group"><label for="customer-message">Details</label><textarea id="customer-message" rows="4" placeholder="Tell us what you need and when you need it..."></textarea></div>
+                    <button type="submit" id="submit-btn" class="btn btn-navy btn-block"><span>Submit Request</span> <i class="fa-solid fa-paper-plane"></i></button>
                     <div id="form-feedback" class="form-feedback"></div>
                 </form>
             </div>
         </div>
     </section>
 
-    <!-- Floating Actions -->
-    <div class="floating-actions">
-        <a href="https://wa.me/233598160732" class="float-btn whatsapp-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-            <i class="fab fa-whatsapp"></i>
-        </a>
-    </div>
-
-    <!-- Lightbox Modal Container -->
-    <div id="lightbox" class="lightbox" aria-hidden="true">
-        <span class="lightbox-close">&times;</span>
-        <div class="lightbox-content-wrapper">
-            <img class="lightbox-content" id="lightbox-img" alt="Fullscreen view" loading="lazy">
-        </div>
-    </div>
-
-    <!-- Site Footer -->
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Azz Internet Hub. All Rights Reserved. We deliver at your comfort zone.</p>
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand-link" style="pointer-events:none;">
+                        <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="50" cy="50" r="49" fill="#03103D"/>
+                            <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M44 36 Q50 30 56 36" fill="none" stroke="#7DB3FF" stroke-width="2.6" stroke-linecap="round"/>
+                            <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30" letter-spacing="-1">AiH</text>
+                            <text x="50" y="75" text-anchor="middle" fill="#CBD8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.7">AZZ INTERNET HUB</text>
+                        </svg>
+                        <div class="brand-copy"><strong style="color:#FFFFFF">AZZ INTERNET HUB</strong><span style="color:#93C5FD">www.azzinternethub.space</span></div>
+                    </div>
+                    <p>Forge your digital destiny with Azz Internet Hub. Fast, reliable, and trusted internet solutions delivered at your comfort zone.</p>
+                </div>
+                <div class="footer-col"><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#products">Products</a></li><li><a href="#schools">Schools Directory</a></li><li><a href="#gallery">Design Gallery</a></li></ul></div>
+                <div class="footer-col"><h4>Quick Tools</h4><ul><li><a href="vouchers.html">E-Voucher Terminal</a></li><li><a href="#sms-updates">SMS Alerts Signup</a></li><li><a href="#announcements">Announcements</a></li><li><a href="admin.html">Staff Admin Portal</a></li></ul></div>
+                <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+233598160732">+233 (0) 59 816 0732</a></li><li><a href="tel:+233595710735">+233 (0) 59 571 0735</a></li><li><a href="https://wa.me/233598160732" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Azz Internet Hub. All rights reserved.</span>
+                <a href="index.html"><i class="fa-solid fa-shield-halved"></i>By Admin </a>
+            </div>
         </div>
     </footer>
 
-    <!-- Async / Non-blocking Script Initialization -->
+    <a href="https://wa.me/233598160732?text=Hello%20Azz%20Internet%20Hub%2C%20I%20need%20assistance." class="float-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onclick="trackWaClick('Floating Button')">
+        <i class="fa-brands fa-whatsapp"></i><span>Chat on WhatsApp</span>
+    </a>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Design Preview">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close Preview">&times;</button>
+        <div class="lightbox-box">
+            <div class="lightbox-img-wrap"><img id="lightbox-img" src="" alt="Design Preview"></div>
+            <div class="lightbox-bar">
+                <div><h4 id="lightbox-title">Design Preview</h4><p id="lightbox-desc">Crafted by Azz Internet Hub</p></div>
+                <a id="lightbox-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm"><i class="fa-brands fa-whatsapp"></i> Request This Design</a>
+            </div>
+        </div>
+    </div>
+
     <script src="app.js" defer></script>
 </body>
 </html>
