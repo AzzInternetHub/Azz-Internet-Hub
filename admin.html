@@ -5,103 +5,420 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Portal | Azz Internet Hub</title>
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#03103D">
+    <meta name="theme-color" content="#05133B">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <style>
-        :root { --navy-950:#020A2A; --navy-900:#03103D; --navy-800:#071A5B; --cobalt-600:#0A3CC4; --cobalt-500:#1350E8; --cobalt-50:#F0F4FF; --canvas:#F3F6FB; --surface:#FFFFFF; --border:#DCE3F0; --ink:#0B1228; --muted:#64708E; --success:#059669; --danger:#DC2626; --danger-bg:#FEF2F2; }
-        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
-        body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--canvas); color:var(--ink); min-height:100vh; }
-        .login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; background:linear-gradient(125deg,var(--navy-950),var(--navy-800) 60%,var(--cobalt-600)); }
-        .login-card { width:100%; max-width:420px; background:#FFFFFF; border-radius:22px; padding:34px 30px; box-shadow:0 32px 70px rgba(0,0,0,0.35); }
-        .login-head { text-align:center; margin-bottom:24px; }
-        .login-head svg { width:64px; height:64px; margin:0 auto 12px; display:block; }
-        .login-head h1 { font-family:'Outfit',sans-serif; font-size:1.55rem; color:var(--navy-900); }
-        .app-shell { display:none; min-height:100vh; }
-        .app-shell.active { display:grid; grid-template-columns:256px 1fr; }
-        .sidebar { background:var(--navy-950); color:#FFFFFF; padding:20px 14px; display:flex; flex-direction:column; gap:5px; position:sticky; top:0; height:100vh; overflow-y:auto; }
-        .side-brand { display:flex; align-items:center; gap:10px; padding:6px 10px 16px; border-bottom:1px solid rgba(255,255,255,0.1); margin-bottom:8px; }
-        .side-brand svg { width:36px; height:36px; }
-        .nav-label { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:rgba(200,216,255,0.5); padding:10px 12px 4px; font-weight:700; }
-        .nav-btn { display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:10px 12px; border-radius:10px; border:none; background:transparent; color:rgba(226,236,255,0.82); font-size:0.87rem; font-weight:600; cursor:pointer; }
-        .nav-btn:hover { background:rgba(255,255,255,0.08); color:#FFFFFF; }
-        .nav-btn.active { background:var(--cobalt-600); color:#FFFFFF; }
-        .side-footer { margin-top:auto; padding-top:12px; border-top:1px solid rgba(255,255,255,0.1); }
-        .user-chip { padding:10px; border-radius:10px; background:rgba(255,255,255,0.07); margin-bottom:8px; font-size:0.8rem; }
-        .main-area { display:flex; flex-direction:column; min-width:0; }
-        .topbar { background:#FFFFFF; border-bottom:1px solid var(--border); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:20; }
-        .mobile-menu-btn { display:none; border:1px solid var(--border); background:#fff; padding:8px 11px; border-radius:8px; cursor:pointer; }
-        .content { padding:24px; max-width:1280px; width:100%; margin:0 auto; }
-        .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:16px; margin-bottom:22px; }
-        .kpi-card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; }
-        .kpi-card span { font-size:0.75rem; font-weight:700; color:var(--muted); text-transform:uppercase; }
-        .kpi-card strong { display:block; font-family:'Outfit',sans-serif; font-size:1.85rem; color:var(--navy-900); margin-top:4px; }
-        .kpi-card small { font-size:0.78rem; color:var(--cobalt-600); font-weight:600; }
-        .panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; margin-bottom:20px; }
-        .panel-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:16px; }
-        .bar-chart { display:flex; align-items:flex-end; gap:10px; height:170px; padding:16px 6px 0; border-bottom:1px solid var(--border); }
-        .bar-col { flex:1; display:flex; flex-direction:column; align-items:center; height:100%; justify-content:flex-end; gap:6px; }
-        .bar-fill { width:100%; max-width:38px; min-height:6px; border-radius:8px 8px 0 0; background:linear-gradient(180deg,var(--cobalt-500),var(--navy-900)); }
-        .bar-val { font-size:0.7rem; font-weight:700; }
-        .bar-lbl { font-size:0.68rem; color:var(--muted); }
-        .form-group { margin-bottom:14px; }
-        .form-group label { display:block; font-size:0.82rem; font-weight:700; color:var(--navy-900); margin-bottom:5px; }
-        .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.9rem; background:#F8FAFE; outline:none; }
-        .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
-        .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:10px; border:1px solid transparent; font-size:0.88rem; font-weight:700; cursor:pointer; text-decoration:none; }
-        .btn-primary { background:var(--cobalt-600); color:#FFFFFF; }
-        .btn-navy { background:var(--navy-900); color:#FFFFFF; }
-        .btn-outline { background:#FFFFFF; border-color:var(--border); color:var(--navy-900); }
-        .btn-danger { background:var(--danger-bg); color:var(--danger); border-color:#FECACA; }
-        .btn-sm { padding:6px 12px; font-size:0.78rem; border-radius:8px; }
-        .btn-block { width:100%; }
-        .table-wrap { overflow-x:auto; }
-        table { width:100%; border-collapse:collapse; font-size:0.85rem; }
-        th, td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--border); }
-        th { background:var(--canvas); font-size:0.74rem; text-transform:uppercase; color:var(--muted); }
-        td img.thumb { width:44px; height:44px; object-fit:cover; border-radius:8px; }
-        .toast { position:fixed; bottom:22px; right:22px; background:var(--navy-950); color:#FFFFFF; padding:12px 18px; border-radius:12px; font-size:0.88rem; font-weight:600; z-index:9999; display:none; }
-        .toast.show { display:block; }
-        .owner-only, .owner-only-block { display:none; }
-        body.role-OWNER .owner-only { display:flex; }
-        body.role-OWNER .owner-only-block { display:block; }
-        .view { display:none; }
-        .view.active { display:block; }
-        @media (max-width:900px) {
-            .app-shell.active { grid-template-columns:1fr; }
-            .sidebar { position:fixed; left:-270px; top:0; z-index:100; width:256px; transition:left 0.25s; }
-            .sidebar.open { left:0; }
-            .mobile-menu-btn { display:inline-flex; }
+        :root {
+            --navy-950: #030C26;
+            --navy-900: #05133B;
+            --navy-800: #0A1E5A;
+            --cobalt-600: #0D47E3;
+            --cobalt-500: #1D5BFF;
+            --cobalt-50: #EEF3FF;
+            --gold-500: #F5B700;
+            --gold-50: #FFF9E6;
+            --canvas: #F4F6FB;
+            --surface: #FFFFFF;
+            --border: #D9E1F0;
+            --ink: #0B1228;
+            --muted: #5F6C8A;
+            --success: #059669;
+            --success-bg: #ECFDF5;
+            --danger: #DC2626;
+            --danger-bg: #FEF2F2;
+            --warning: #B45309;
+            --warning-bg: #FFFBEB;
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--canvas);
+            color: var(--ink);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* LOGIN SCREEN (Bold solid-color architectural style) */
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: var(--navy-900);
+            position: relative;
+            overflow: hidden;
+        }
+        .login-wrap::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: -12%;
+            width: 55%;
+            height: 100%;
+            background: var(--cobalt-600);
+            transform: skewX(-14deg);
+            border-left: 6px solid var(--gold-500);
+            pointer-events: none;
+        }
+        .login-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 430px;
+            background: #FFFFFF;
+            border-radius: 22px;
+            padding: 36px 32px;
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
+            border-top: 5px solid var(--gold-500);
+        }
+        .login-head { text-align: center; margin-bottom: 24px; }
+        .login-head svg { width: 66px; height: 66px; margin: 0 auto 12px; display: block; }
+        .login-head h1 { font-family: 'Outfit', sans-serif; font-size: 1.6rem; color: var(--navy-900); }
+        .login-head p { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+
+        /* LAYOUT SHELL */
+        .app-shell { display: none; min-height: 100vh; }
+        .app-shell.active { display: grid; grid-template-columns: 260px 1fr; }
+
+        .sidebar {
+            background: var(--navy-900);
+            color: #FFFFFF;
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            border-right: 3px solid var(--gold-500);
+        }
+        .side-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 10px 18px;
+            margin-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+        }
+        .side-brand svg { width: 38px; height: 38px; flex-shrink: 0; }
+        .side-brand strong { font-family: 'Outfit', sans-serif; font-size: 0.96rem; display: block; }
+        .side-brand span { font-size: 0.68rem; color: var(--gold-500); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+
+        .nav-label {
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(203, 216, 255, 0.55);
+            padding: 12px 12px 4px;
+            font-weight: 700;
+        }
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: none;
+            background: transparent;
+            color: rgba(226, 236, 255, 0.86);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.16s, color 0.16s, transform 0.16s;
+        }
+        .nav-btn i { width: 18px; text-align: center; opacity: 0.88; }
+        .nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFFFF; transform: translateX(2px); }
+        .nav-btn.active { background: var(--cobalt-600); color: #FFFFFF; box-shadow: inset 3px 0 0 var(--gold-500); }
+        .side-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255,255,255,0.12);
+            font-size: 0.8rem;
+        }
+        .user-chip {
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.08);
+            margin-bottom: 8px;
+        }
+        .user-chip strong { display: block; color: #FFFFFF; }
+        .user-chip span { font-size: 0.72rem; color: var(--gold-500); font-weight: 800; letter-spacing: 0.04em; }
+
+        /* MAIN AREA */
+        .main-area { display: flex; flex-direction: column; min-width: 0; }
+        .topbar {
+            background: #FFFFFF;
+            border-bottom: 1px solid var(--border);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .topbar h2 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--navy-900); }
+        .mobile-menu-btn { display: none; border: 1px solid var(--border); background: #fff; padding: 8px 11px; border-radius: 8px; cursor: pointer; }
+        .content { padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+        /* CARDS & KPIS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--cobalt-600);
+            border-radius: 14px;
+            padding: 20px;
+        }
+        .kpi-card span { font-size: 0.76rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .kpi-card strong { display: block; font-family: 'Outfit', sans-serif; font-size: 1.9rem; color: var(--navy-900); margin-top: 6px; }
+        .kpi-card small { font-size: 0.78rem; color: var(--cobalt-600); font-weight: 600; }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+        .panel-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .panel-head h3 { font-family: 'Outfit', sans-serif; font-size: 1.08rem; color: var(--navy-900); display: flex; align-items: center; gap: 8px; }
+
+        /* DIAGNOSTIC / STATUS BOX */
+        .status-box {
+            padding: 12px 15px;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--canvas);
+            color: var(--ink);
+            margin-top: 12px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .status-box.ok { background: var(--success-bg); border-color: #A7F3D0; color: #065F46; }
+        .status-box.err { background: var(--danger-bg); border-color: #FECACA; color: #991B1B; }
+        .status-box.warn { background: var(--warning-bg); border-color: #FDE68A; color: #92400E; }
+
+        .helper-note {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 6px;
+            line-height: 1.45;
+        }
+
+        /* BAR CHART */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            height: 170px;
+            padding: 16px 6px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 6px; }
+        .bar-fill {
+            width: 100%;
+            max-width: 38px;
+            min-height: 6px;
+            border-radius: 6px 6px 0 0;
+            background: var(--cobalt-600);
+            transition: height 0.4s ease;
+        }
+        .bar-val { font-size: 0.7rem; font-weight: 700; color: var(--navy-900); }
+        .bar-lbl { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+
+        /* FORMS & BUTTONS */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy-900); margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: #F8FAFE;
+            outline: none;
+            transition: border-color 0.16s, background 0.16s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--cobalt-600);
+            background: #FFFFFF;
+        }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.16s;
+        }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .btn-primary { background: var(--cobalt-600); color: #FFFFFF; }
+        .btn-primary:hover { background: var(--cobalt-500); }
+        .btn-navy { background: var(--navy-900); color: #FFFFFF; }
+        .btn-navy:hover { background: var(--navy-800); }
+        .btn-gold { background: var(--gold-500); color: var(--navy-900); }
+        .btn-outline { background: #FFFFFF; border-color: var(--border); color: var(--navy-900); }
+        .btn-outline:hover { background: var(--cobalt-50); border-color: var(--cobalt-600); }
+        .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
+        .btn-danger:hover { background: #FEE2E2; }
+        .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
+        .btn-block { width: 100%; }
+
+        /* TABLES */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        th { background: var(--canvas); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 800; }
+        .thumb-wrap { display: inline-flex; align-items: center; gap: 6px; }
+        td img.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 99px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: var(--cobalt-50);
+            color: var(--cobalt-600);
+        }
+        .badge.ok { background: var(--success-bg); color: var(--success); }
+        .badge.warn { background: var(--warning-bg); color: var(--warning); }
+        .badge.err { background: var(--danger-bg); color: var(--danger); }
+        .badge.gold { background: var(--gold-50); color: #92600A; border: 1px solid #FDE68A; }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: var(--navy-900);
+            color: #FFFFFF;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border-left: 4px solid var(--gold-500);
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 16px 36px rgba(0,0,0,0.3);
+            z-index: 9999;
+            display: none;
+        }
+        .toast.show { display: block; }
+        .owner-only { display: none; }
+        body.role-OWNER .owner-only { display: flex; }
+        body.role-OWNER .owner-only-block { display: block; }
+        .owner-only-block { display: none; }
+
+        .view { display: none; }
+        .view.active { display: block; }
+
+        @media (max-width: 900px) {
+            .app-shell.active { grid-template-columns: 1fr; }
+            .sidebar {
+                position: fixed;
+                left: -270px;
+                top: 0;
+                z-index: 100;
+                width: 260px;
+                transition: left 0.25s ease;
+            }
+            .sidebar.open { left: 0; }
+            .mobile-menu-btn { display: inline-flex; }
         }
     </style>
 </head>
 <body>
+
+    <!-- LOGIN SCREEN -->
     <div id="login-screen" class="login-wrap">
         <div class="login-card">
             <div class="login-head">
-                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#03103D"/><circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit,Arial" font-weight="800" font-style="italic" font-size="30">AiH</text></svg>
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="49" fill="#05133B"/>
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M44 36 Q50 30 56 36" fill="none" stroke="#F5B700" stroke-width="2.6" stroke-linecap="round"/>
+                    <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30">AiH</text>
+                    <text x="50" y="75" text-anchor="middle" fill="#CBD8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.7">AZZ INTERNET HUB</text>
+                </svg>
                 <h1>Admin Portal</h1>
-                <p style="font-size:0.85rem;color:var(--muted);">Protected access for Owner &amp; Staff</p>
+                <p>Protected access for Zaroo &amp; Team</p>
             </div>
             <form id="login-form">
-                <div class="form-group"><label>Username</label><input type="text" id="login-user" required placeholder="owner, worker1 or worker2"></div>
-                <div class="form-group"><label>Password</label><input type="password" id="login-pass" required placeholder="Enter password"></div>
-                <button type="submit" id="login-btn" class="btn btn-primary btn-block"><i class="fa-solid fa-shield-halved"></i> Sign In Securely</button>
+                <div class="form-group">
+                    <label for="login-user">Username</label>
+                    <input type="text" id="login-user" required placeholder="zaroo, kamal or eliasu" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">Password</label>
+                    <input type="password" id="login-pass" required placeholder="Enter password" autocomplete="current-password">
+                </div>
+                <button type="submit" id="login-btn" class="btn btn-primary btn-block">
+                    <i class="fa-solid fa-shield-halved"></i> Sign In Securely
+                </button>
                 <p id="login-error" style="color:var(--danger);font-size:0.82rem;text-align:center;margin-top:12px;font-weight:600;"></p>
             </form>
-            <p style="text-align:center;margin-top:18px;font-size:0.78rem;"><a href="index.html" style="color:var(--cobalt-600);text-decoration:none;font-weight:700;">&larr; Back to website</a></p>
+            <p style="text-align:center;margin-top:18px;font-size:0.78rem;color:var(--muted);">
+                <a href="index.html" style="color:var(--cobalt-600);text-decoration:none;font-weight:700;">&larr; Back to main website</a>
+            </p>
         </div>
     </div>
 
+    <!-- ADMIN WORKSPACE -->
     <div id="app-shell" class="app-shell">
         <aside class="sidebar" id="sidebar">
             <div class="side-brand">
-                <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#03103D"/><circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit,Arial" font-weight="800" font-style="italic" font-size="30">AiH</text></svg>
-                <div><strong style="display:block;font-size:0.95rem;">Azz Hub Admin</strong><span style="font-size:0.68rem;color:#93C5FD;">Control Center</span></div>
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="49" fill="#05133B"/>
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30">AiH</text>
+                </svg>
+                <div>
+                    <strong>Azz Hub Admin</strong>
+                    <span>Control Center</span>
+                </div>
             </div>
+
             <div class="nav-label">Overview</div>
             <button class="nav-btn active" data-view="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard &amp; Visitors</button>
-            <div class="nav-label">Content</div>
+
+            <div class="nav-label">Website Content</div>
             <button class="nav-btn" data-view="Services" data-crud="1"><i class="fa-solid fa-grid-2"></i> Services</button>
             <button class="nav-btn" data-view="Products" data-crud="1"><i class="fa-solid fa-bag-shopping"></i> Products</button>
             <button class="nav-btn" data-view="Schools" data-crud="1"><i class="fa-solid fa-building-columns"></i> Schools</button>
@@ -109,222 +426,985 @@
             <button class="nav-btn" data-view="Deadlines" data-crud="1"><i class="fa-solid fa-clock"></i> Ticker Deadlines</button>
             <button class="nav-btn" data-view="Announcements" data-crud="1"><i class="fa-solid fa-bullhorn"></i> Announcements</button>
             <button class="nav-btn" data-view="CustomItems" data-crud="1"><i class="fa-solid fa-layer-group"></i> Custom Sections</button>
-            <div class="nav-label">Sales &amp; SMS</div>
+
+            <div class="nav-label">Sales &amp; Messaging</div>
             <button class="nav-btn" data-view="vouchers"><i class="fa-solid fa-ticket"></i> E-Voucher Stock</button>
             <button class="nav-btn" data-view="leads"><i class="fa-solid fa-inbox"></i> Leads &amp; Orders</button>
             <button class="nav-btn" data-view="sms"><i class="fa-solid fa-comment-sms"></i> Bulk SMS</button>
-            <div class="nav-label">Security</div>
-            <button class="nav-btn" data-view="account"><i class="fa-solid fa-key"></i> Password &amp; Security</button>
+
+            <div class="nav-label">Team &amp; Security</div>
+            <button class="nav-btn" data-view="account"><i class="fa-solid fa-users-gear"></i> Team &amp; Security</button>
             <button class="nav-btn owner-only" data-view="settings"><i class="fa-solid fa-sliders"></i> Site Settings</button>
             <button class="nav-btn owner-only" data-view="audit"><i class="fa-solid fa-shield-halved"></i> Audit Log</button>
+
             <div class="side-footer">
-                <div class="user-chip"><strong id="chip-name" style="display:block;">User</strong><span id="chip-role" style="color:#93C5FD;font-size:0.7rem;">ROLE</span></div>
+                <div class="user-chip">
+                    <strong id="chip-name">User</strong>
+                    <span id="chip-role">ROLE</span>
+                </div>
                 <button class="nav-btn" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
             </div>
         </aside>
 
         <div class="main-area">
             <header class="topbar">
-                <div style="display:flex;align-items:center;gap:12px;"><button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2 id="view-title" style="font-family:Outfit,sans-serif;">Dashboard &amp; Visitors</h2></div>
-                <div style="display:flex;gap:8px;"><button class="btn btn-outline btn-sm" id="refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh</button><a href="index.html" target="_blank" class="btn btn-navy btn-sm">View Site</a></div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+                    <h2 id="view-title">Dashboard &amp; Visitors</h2>
+                </div>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-outline btn-sm" id="refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+                    <a href="index.html" target="_blank" class="btn btn-navy btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</a>
+                </div>
             </header>
 
             <main class="content">
+                <!-- DASHBOARD VIEW -->
                 <section id="view-dashboard" class="view active">
                     <div class="kpi-grid">
                         <div class="kpi-card"><span>Visitors Today</span><strong id="kpi-today">0</strong><small>Live daily count</small></div>
                         <div class="kpi-card"><span>Total Visitors</span><strong id="kpi-total">0</strong><small id="kpi-unique">0 unique</small></div>
-                        <div class="kpi-card"><span>WhatsApp Clicks</span><strong id="kpi-wa">0</strong><small>Order intents</small></div>
+                        <div class="kpi-card"><span>WhatsApp Clicks</span><strong id="kpi-wa">0</strong><small>Direct order intents</small></div>
                         <div class="kpi-card"><span>Voucher Revenue</span><strong id="kpi-rev">GH₵ 0</strong><small id="kpi-orders">0 orders</small></div>
-                        <div class="kpi-card"><span>WASSCE / BECE</span><strong id="kpi-stock">0 / 0</strong><small>Available stock</small></div>
-                        <div class="kpi-card"><span>Leads / SMS</span><strong id="kpi-leads">0</strong><small id="kpi-subs">0 subscribers</small></div>
+                        <div class="kpi-card"><span>WASSCE / BECE Stock</span><strong id="kpi-stock">0 / 0</strong><small>Available checkers</small></div>
+                        <div class="kpi-card"><span>Leads / SMS List</span><strong id="kpi-leads">0</strong><small id="kpi-subs">0 SMS subscribers</small></div>
                     </div>
-                    <div class="panel"><div class="panel-head"><h3>Last 14 Days — Visitor Traffic</h3></div><div class="bar-chart" id="visitor-chart"></div></div>
-                    <div class="panel"><div class="panel-head"><h3>Recent Leads</h3></div><div class="table-wrap" id="dash-leads"></div></div>
+
+                    <div class="panel">
+                        <div class="panel-head">
+                            <h3><i class="fa-solid fa-chart-column"></i> Last 14 Days — Visitor Traffic</h3>
+                        </div>
+                        <div class="bar-chart" id="visitor-chart">
+                            <p style="color:var(--muted);font-size:0.86rem;">No visitor data recorded yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-head"><h3>Recent Leads</h3></div>
+                        <div class="table-wrap" id="dash-leads"></div>
+                    </div>
                 </section>
 
+                <!-- GENERIC CRUD VIEW -->
                 <section id="view-crud" class="view">
                     <div class="panel">
-                        <div class="panel-head"><h3 id="crud-form-title">Add Item</h3><button type="button" class="btn btn-outline btn-sm" onclick="resetCrudForm()">Clear</button></div>
-                        <form id="crud-form"><input type="hidden" id="crud-id"><div class="form-grid" id="crud-fields"></div><button type="submit" class="btn btn-primary" style="margin-top:12px;"><i class="fa-solid fa-floppy-disk"></i> Save Item</button></form>
-                    </div>
-                    <div class="panel"><div class="panel-head"><h3 id="crud-list-title">Records</h3></div><div class="table-wrap" id="crud-table"></div></div>
-                </section>
-
-                <section id="view-vouchers" class="view">
-                    <div class="kpi-grid">
-                        <div class="kpi-card"><span>WASSCE Available</span><strong id="v-wassce">0</strong></div>
-                        <div class="kpi-card"><span>BECE Available</span><strong id="v-bece">0</strong></div>
+                        <div class="panel-head">
+                            <h3 id="crud-form-title">Add New Item</h3>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="resetCrudForm()">Clear Form</button>
+                        </div>
+                        <form id="crud-form">
+                            <input type="hidden" id="crud-id">
+                            <div class="form-grid" id="crud-fields"></div>
+                            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Item</button>
+                                <span id="crud-hint" style="font-size:0.8rem;color:var(--muted);">Tip: Paste multiple photo links separated by commas (,) in ImageURL fields.</span>
+                            </div>
+                        </form>
                     </div>
                     <div class="panel">
-                        <div class="panel-head"><h3>Bulk Upload Checkers</h3></div>
+                        <div class="panel-head"><h3 id="crud-list-title">Existing Records</h3></div>
+                        <div class="table-wrap" id="crud-table"></div>
+                    </div>
+                </section>
+
+                <!-- VOUCHERS VIEW -->
+                <section id="view-vouchers" class="view">
+                    <div class="kpi-grid">
+                        <div class="kpi-card"><span>WASSCE Available</span><strong id="v-wassce">0</strong><small>Ready for instant SMS</small></div>
+                        <div class="kpi-card"><span>BECE Available</span><strong id="v-bece">0</strong><small>Ready for instant SMS</small></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head"><h3>Bulk Upload New Checkers</h3></div>
                         <form id="voucher-upload-form">
-                            <div class="form-group"><label>Checker Type</label><select id="v-type"><option value="WASSCE">WASSCE</option><option value="BECE">BECE</option></select></div>
-                            <div class="form-group"><label>Paste Serial &amp; PIN (one per line)</label><textarea id="v-lines" rows="6" placeholder="WAEC2026001, 123456789012"></textarea></div>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="v-type">Checker Type</label>
+                                    <select id="v-type">
+                                        <option value="WASSCE">WASSCE</option>
+                                        <option value="BECE">BECE</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="v-lines">Paste Serial &amp; PIN (one per line, separated by comma, tab, or space)</label>
+                                <textarea id="v-lines" rows="6" placeholder="WAEC2026001, 123456789012&#10;WAEC2026002, 987654321098"></textarea>
+                            </div>
                             <button type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Upload to Inventory</button>
                         </form>
                     </div>
                 </section>
 
+                <!-- LEADS & ORDERS VIEW -->
                 <section id="view-leads" class="view">
-                    <div class="panel"><div class="panel-head"><h3>All Leads</h3></div><div class="table-wrap" id="all-leads-table"></div></div>
-                    <div class="panel"><div class="panel-head"><h3>E-Voucher Orders</h3></div><div class="table-wrap" id="all-orders-table"></div></div>
+                    <div class="panel">
+                        <div class="panel-head"><h3>All Leads &amp; Inquiries</h3></div>
+                        <div class="table-wrap" id="all-leads-table"></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head"><h3>E-Voucher Orders</h3></div>
+                        <div class="table-wrap" id="all-orders-table"></div>
+                    </div>
                 </section>
 
+                <!-- BULK SMS VIEW (Upgraded with Hubtel Setup & Diagnostics) -->
                 <section id="view-sms" class="view">
+                    <!-- Gateway Status Banner -->
                     <div class="panel">
-                        <div class="panel-head"><h3>Send Bulk SMS (Hubtel)</h3></div>
-                        <form id="bulk-sms-form">
-                            <div class="form-group"><label>Audience</label><select id="sms-target"><option value="SUBSCRIBERS">All SMS Subscribers</option><option value="LEADS">All Leads</option><option value="CUSTOM">Custom Numbers</option></select></div>
-                            <div class="form-group" id="custom-phones-wrap" style="display:none;"><label>Phone Numbers</label><textarea id="sms-custom-phones" rows="3" placeholder="0598160732, 0595710735"></textarea></div>
-                            <div class="form-group"><label>Message (<span id="sms-chars">0</span>/480)</label><textarea id="sms-msg" rows="4" maxlength="480" required></textarea></div>
-                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Broadcast</button>
+                        <div class="panel-head">
+                            <h3><i class="fa-solid fa-tower-broadcast"></i> Hubtel SMS Gateway Status</h3>
+                            <span id="sms-status-badge" class="badge warn">Checking...</span>
+                        </div>
+                        <p id="sms-status-detail" class="helper-note" style="margin-top:0;">Checking Script Properties for Hubtel credentials...</p>
+                    </div>
+
+                    <!-- Owner-Only Hubtel Credential Setup -->
+                    <div class="panel owner-only-block">
+                        <div class="panel-head">
+                            <h3><i class="fa-solid fa-plug-circle-check"></i> SMS Gateway Setup (Owner Only)</h3>
+                            <span class="badge gold">Stored Securely</span>
+                        </div>
+                        <p class="helper-note" style="margin-top:0;margin-bottom:14px;">
+                            Paste your Hubtel SMS API keys here once. They are saved securely inside Apps Script <strong>Script Properties</strong> (never stored in public website code or Google Sheets). Leave Client ID or Secret blank if you only want to update the Sender ID.
+                        </p>
+                        <form id="sms-config-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="cfg-client-id">Hubtel Client ID</label>
+                                    <input type="text" id="cfg-client-id" placeholder="Paste Hubtel Client ID" autocomplete="off">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cfg-client-secret">Hubtel Client Secret</label>
+                                    <input type="password" id="cfg-client-secret" placeholder="Paste Hubtel Client Secret" autocomplete="new-password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cfg-sender-id">Registered Sender ID</label>
+                                    <input type="text" id="cfg-sender-id" placeholder="AZZDIGITAL" maxlength="11">
+                                </div>
+                            </div>
+                            <button type="submit" id="sms-cfg-btn" class="btn btn-navy"><i class="fa-solid fa-shield-halved"></i> Save Hubtel Credentials</button>
+                            <div id="sms-cfg-result" class="status-box" style="display:none;"></div>
                         </form>
                     </div>
-                    <div class="panel"><div class="panel-head"><h3>SMS History</h3></div><div class="table-wrap" id="sms-logs-table"></div></div>
+
+                    <!-- Send Test SMS Diagnostic Tool -->
+                    <div class="panel">
+                        <div class="panel-head"><h3><i class="fa-solid fa-vial"></i> Send Test SMS (Diagnostic)</h3></div>
+                        <form id="test-sms-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="test-sms-phone">Test Phone Number</label>
+                                    <input type="tel" id="test-sms-phone" required placeholder="e.g. 0598160732">
+                                </div>
+                                <div class="form-group">
+                                    <label for="test-sms-msg">Test Message</label>
+                                    <input type="text" id="test-sms-msg" value="TEST: Azz Internet Hub SMS Gateway is active and working!">
+                                </div>
+                            </div>
+                            <button type="submit" id="test-sms-btn" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Send Test SMS</button>
+                            <div id="test-sms-result" class="status-box" style="display:none;"></div>
+                        </form>
+                    </div>
+
+                    <!-- Bulk SMS Broadcast -->
+                    <div class="panel">
+                        <div class="panel-head"><h3><i class="fa-solid fa-bullhorn"></i> Send SMS Broadcast (via Hubtel)</h3></div>
+                        <form id="bulk-sms-form">
+                            <div class="form-group">
+                                <label for="sms-target">Target Audience</label>
+                                <select id="sms-target">
+                                    <option value="SUBSCRIBERS">All SMS Subscribers</option>
+                                    <option value="LEADS">All Website Leads</option>
+                                    <option value="CUSTOM">Custom Phone Numbers</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="custom-phones-wrap" style="display:none;">
+                                <label for="sms-custom-phones">Phone Numbers (comma or newline separated)</label>
+                                <textarea id="sms-custom-phones" rows="3" placeholder="0598160732, 0595710735, 0592606742"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="sms-msg">Message (<span id="sms-chars">0</span>/480 chars)</label>
+                                <textarea id="sms-msg" rows="4" maxlength="480" required placeholder="AZZ INTERNET HUB: Admissions for UDS & UCC are now open! Contact 0598160732."></textarea>
+                            </div>
+                            <button type="submit" id="bulk-sms-btn" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Bulk SMS</button>
+                            <div id="bulk-sms-result" class="status-box" style="display:none;"></div>
+                        </form>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-head"><h3>SMS History &amp; Gateway Responses</h3></div>
+                        <div class="table-wrap" id="sms-logs-table"></div>
+                    </div>
                 </section>
 
+                <!-- TEAM & PASSWORD SECURITY -->
                 <section id="view-account" class="view">
                     <div class="panel">
-                        <div class="panel-head"><h3>Change Your Password</h3></div>
+                        <div class="panel-head"><h3><i class="fa-solid fa-key"></i> Change Your Password</h3></div>
                         <form id="change-pass-form" style="max-width:420px;">
                             <div class="form-group"><label>Current Password</label><input type="password" id="cp-old" required></div>
-                            <div class="form-group"><label>New Password (8+ chars)</label><input type="password" id="cp-new" minlength="8" required></div>
-                            <button type="submit" class="btn btn-primary">Update Password</button>
+                            <div class="form-group"><label>New Password (min 8 chars)</label><input type="password" id="cp-new" minlength="8" required></div>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-key"></i> Update My Password</button>
                         </form>
                     </div>
+
+                    <!-- Owner-Only Unlimited Team Management -->
                     <div class="panel owner-only-block">
-                        <div class="panel-head"><h3>Manage Worker Passwords (Owner Only)</h3></div>
-                        <form id="reset-worker-form" style="max-width:420px;">
-                            <div class="form-group"><label>Account</label><select id="rw-user"><option value="worker1">worker1</option><option value="worker2">worker2</option></select></div>
-                            <div class="form-group"><label>New Password</label><input type="password" id="rw-pass" minlength="8" required></div>
-                            <div class="form-group"><label>Status</label><select id="rw-status"><option value="ACTIVE">ACTIVE</option><option value="DISABLED">DISABLED</option></select></div>
-                            <button type="submit" class="btn btn-navy">Update Worker</button>
+                        <div class="panel-head">
+                            <h3><i class="fa-solid fa-users"></i> Team Accounts (Unlimited — Owner Only)</h3>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="loadTeamUsers()"><i class="fa-solid fa-rotate"></i> Reload Team</button>
+                        </div>
+                        <p class="helper-note" style="margin-top:0;margin-bottom:14px;">
+                            Manage <strong>Zaroo</strong>, <strong>Kamal</strong>, <strong>Eliasu</strong>, or add as many team members as you need. If you are upgrading from an older sheet that still uses <code>owner</code>, <code>worker1</code>, or <code>worker2</code>, run <strong>renameTeamAccounts()</strong> once in Apps Script to rename them without losing passwords.
+                        </p>
+                        <div class="table-wrap" id="team-users-table"></div>
+                    </div>
+
+                    <div class="panel owner-only-block">
+                        <div class="panel-head"><h3><i class="fa-solid fa-user-plus"></i> Add New Team Member (Owner Only)</h3></div>
+                        <form id="add-user-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="nu-fullname">Full Name</label>
+                                    <input type="text" id="nu-fullname" required placeholder="e.g. Amina Yusuf">
+                                </div>
+                                <div class="form-group">
+                                    <label for="nu-username">Login Username</label>
+                                    <input type="text" id="nu-username" required placeholder="e.g. amina (lowercase, no spaces)">
+                                </div>
+                                <div class="form-group">
+                                    <label for="nu-role">Role</label>
+                                    <select id="nu-role">
+                                        <option value="STAFF">STAFF (Content, Vouchers, Leads, SMS)</option>
+                                        <option value="OWNER">OWNER (Full Access incl. Team &amp; Settings)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="nu-password">Temporary Password (min 8 chars)</label>
+                                    <input type="password" id="nu-password" minlength="8" required placeholder="Min 8 characters">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Add Team Member</button>
+                        </form>
+                    </div>
+
+                    <div class="panel owner-only-block" id="edit-user-panel" style="display:none;">
+                        <div class="panel-head">
+                            <h3><i class="fa-solid fa-user-pen"></i> Edit Team Account: <span id="eu-label"></span></h3>
+                            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('edit-user-panel').style.display='none'">Cancel</button>
+                        </div>
+                        <form id="edit-user-form">
+                            <input type="hidden" id="eu-username">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="eu-fullname">Full Name</label>
+                                    <input type="text" id="eu-fullname" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eu-role">Role</label>
+                                    <select id="eu-role">
+                                        <option value="STAFF">STAFF</option>
+                                        <option value="OWNER">OWNER</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eu-status">Account Status</label>
+                                    <select id="eu-status">
+                                        <option value="ACTIVE">ACTIVE</option>
+                                        <option value="DISABLED">DISABLED</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="eu-password">New Password (leave blank to keep current)</label>
+                                    <input type="password" id="eu-password" minlength="8" placeholder="Optional reset">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-navy"><i class="fa-solid fa-floppy-disk"></i> Save Account Changes</button>
                         </form>
                     </div>
                 </section>
 
+                <!-- SITE SETTINGS (OWNER ONLY) -->
                 <section id="view-settings" class="view">
                     <div class="panel">
-                        <div class="panel-head"><h3>Site &amp; Pricing Settings</h3></div>
-                        <form id="settings-form"><div class="form-grid" id="settings-fields"></div><button type="submit" class="btn btn-primary" style="margin-top:12px;">Save Settings</button></form>
+                        <div class="panel-head"><h3>Website &amp; Pricing Settings</h3></div>
+                        <form id="settings-form">
+                            <div class="form-grid" id="settings-fields"></div>
+                            <button type="submit" class="btn btn-primary" style="margin-top:12px;"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
+                        </form>
                     </div>
                 </section>
 
+                <!-- SECURITY AUDIT LOG (OWNER ONLY) -->
                 <section id="view-audit" class="view">
-                    <div class="panel"><div class="panel-head"><h3>Security Audit Log</h3></div><div class="table-wrap" id="audit-table"></div></div>
+                    <div class="panel">
+                        <div class="panel-head"><h3>Security Audit Log (Last 100 Actions)</h3></div>
+                        <div class="table-wrap" id="audit-table"></div>
+                    </div>
                 </section>
             </main>
         </div>
     </div>
+
     <div id="toast" class="toast"></div>
 
     <script>
+        // Replace with your NEW unified Code.gs Web App URL
         const API_URL = "https://script.google.com/macros/s/AKfycbwBogUFSRvMb7NQwnE-TLvrfjirNlItVzzvsyAp3u_oLz_qtFNFETGcIt-UIbVdUlX3/exec";
         const TOKEN_KEY = "azz_admin_token";
+
         const SCHEMAS = {
-            Services: [{key:"Title",label:"Title",required:true},{key:"Category",label:"Category"},{key:"Price",label:"Price"},{key:"Icon",label:"FA Icon"},{key:"ImageURL",label:"Image URL"},{key:"Order",label:"Order",type:"number"},{key:"WhatsAppText",label:"WhatsApp Text"},{key:"Description",label:"Description",type:"textarea"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}],
-            Products: [{key:"Title",label:"Product Name",required:true},{key:"Category",label:"Category"},{key:"Price",label:"Price"},{key:"Badge",label:"Badge"},{key:"ImageURL",label:"Image URL"},{key:"WhatsAppText",label:"WhatsApp Text"},{key:"Description",label:"Description",type:"textarea"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}],
-            Schools: [{key:"Name",label:"Institution Name",required:true},{key:"ShortCode",label:"Short Code"},{key:"Category",label:"Category"},{key:"Status",label:"Status",type:"select",options:["Open","Closing Soon","Upcoming","Closed"]},{key:"Deadline",label:"Deadline"},{key:"Fee",label:"Fee"},{key:"ImageURL",label:"Crest URL"},{key:"PortalURL",label:"Portal URL"},{key:"WhatsAppText",label:"WhatsApp Text"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}],
-            Gallery: [{key:"Title",label:"Design Title",required:true},{key:"Category",label:"Category"},{key:"PriceTag",label:"Price Tag"},{key:"ImageURL",label:"HD Image URL",required:true},{key:"Description",label:"Caption",type:"textarea"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}],
-            Deadlines: [{key:"Institution",label:"Headline",required:true},{key:"Date",label:"Date / Badge"},{key:"Status",label:"Status",type:"select",options:["Open","Closing Soon","Upcoming"]},{key:"ImageURL",label:"Thumb URL"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}],
-            Announcements: [{key:"Title",label:"Title",required:true},{key:"Category",label:"Category"},{key:"Date",label:"Date"},{key:"ImageURL",label:"Image URL"},{key:"Content",label:"Content",type:"textarea"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}],
-            CustomItems: [{key:"SectionName",label:"Section Title",required:true},{key:"Title",label:"Card Title",required:true},{key:"Subtitle",label:"Subtitle"},{key:"Badge",label:"Badge"},{key:"ImageURL",label:"Image URL"},{key:"LinkURL",label:"Link URL"},{key:"ButtonText",label:"Button Text"},{key:"Description",label:"Description",type:"textarea"},{key:"Active",label:"Active",type:"select",options:["YES","NO"]}]
+            Services: [
+                { key: "Title", label: "Service Title", required: true },
+                { key: "Category", label: "Category", placeholder: "Admissions / Creative / Digital" },
+                { key: "Price", label: "Display Price", placeholder: "From GHS 50" },
+                { key: "Icon", label: "Font Awesome Icon", placeholder: "fa-solid fa-laptop-code" },
+                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
+                { key: "Order", label: "Sort Order", type: "number" },
+                { key: "WhatsAppText", label: "WhatsApp Message" },
+                { key: "Description", label: "Description", type: "textarea" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ],
+            Products: [
+                { key: "Title", label: "Product Name", required: true },
+                { key: "Category", label: "Category", placeholder: "E-Vouchers / Graphic Design" },
+                { key: "Price", label: "Price", placeholder: "GHS 50" },
+                { key: "Badge", label: "Badge", placeholder: "Popular / Instant SMS" },
+                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
+                { key: "WhatsAppText", label: "WhatsApp Order Message" },
+                { key: "Description", label: "Description", type: "textarea" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ],
+            Schools: [
+                { key: "Name", label: "Institution Name", required: true },
+                { key: "ShortCode", label: "Short Code", placeholder: "UDS / UCC / KNUST" },
+                { key: "Category", label: "Category", placeholder: "University / Technical / Health Training" },
+                { key: "Status", label: "Admission Status", type: "select", options: ["Open", "Closing Soon", "Upcoming", "Closed"] },
+                { key: "Deadline", label: "Deadline", placeholder: "e.g. 30 Sept 2026" },
+                { key: "Fee", label: "Form Fee", placeholder: "e.g. GHS 220" },
+                { key: "ImageURL", label: "Logo / Crest URL(s) — comma-separated supported", placeholder: "https://...png" },
+                { key: "PortalURL", label: "Official Portal URL" },
+                { key: "WhatsAppText", label: "WhatsApp Apply Message" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ],
+            Gallery: [
+                { key: "Title", label: "Design Title", required: true },
+                { key: "Category", label: "Category", placeholder: "Flyers / Logos / Websites / Branding" },
+                { key: "PriceTag", label: "Price Tag (optional)", placeholder: "e.g. GHS 50" },
+                { key: "ImageURL", label: "HD Image URL(s) — separate multiple links with commas", required: true, placeholder: "https://...jpg, https://...jpg" },
+                { key: "Description", label: "Short Caption", type: "textarea" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ],
+            Deadlines: [
+                { key: "Institution", label: "Headline / Institution", required: true },
+                { key: "Date", label: "Date / Status Badge", placeholder: "Open Now / Closes Fri" },
+                { key: "Status", label: "Status", type: "select", options: ["Open", "Closing Soon", "Upcoming"] },
+                { key: "ImageURL", label: "Thumb URL (optional)" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ],
+            Announcements: [
+                { key: "Title", label: "Announcement Title", required: true },
+                { key: "Category", label: "Category", placeholder: "Service Update / Admissions" },
+                { key: "Date", label: "Date", placeholder: "2026-12-19" },
+                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
+                { key: "Content", label: "Content", type: "textarea" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ],
+            CustomItems: [
+                { key: "SectionName", label: "Section Title (groups automatically!)", required: true, placeholder: "e.g. Student Discounts" },
+                { key: "Title", label: "Card Title", required: true },
+                { key: "Subtitle", label: "Subtitle (optional)" },
+                { key: "Badge", label: "Badge (optional)" },
+                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
+                { key: "LinkURL", label: "Button Link URL (optional)" },
+                { key: "ButtonText", label: "Button Text", placeholder: "Learn More" },
+                { key: "Description", label: "Description", type: "textarea" },
+                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
+            ]
         };
 
-        let TOKEN = sessionStorage.getItem(TOKEN_KEY) || "", CURRENT_CRUD_SHEET = "Services", DASH_DATA = null;
-        const esc = v => String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-        function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3200); }
-        async function api(action, extra={}) {
-            const data = await (await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,token:TOKEN,...extra})})).json();
-            if (data.authError) { forceLogout(); throw new Error(data.message); }
+        let TOKEN = sessionStorage.getItem(TOKEN_KEY) || "";
+        let CURRENT_USER = null;
+        let CURRENT_CRUD_SHEET = "Services";
+        let DASH_DATA = null;
+
+        function esc(v) {
+            return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+        }
+        function toast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 3600);
+        }
+        function showBox(id, type, msg) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.style.display = "block";
+            el.className = "status-box " + (type || "");
+            el.textContent = msg;
+        }
+        function parseImgList(raw) {
+            return String(raw || "").split(",").map(s => s.trim()).filter(Boolean);
+        }
+
+        async function api(action, extra = {}) {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action, token: TOKEN, ...extra })
+            });
+            const data = await res.json();
+            if (data.authError) {
+                forceLogout();
+                throw new Error(data.message || "Session expired");
+            }
             return data;
         }
 
+        // INIT
         document.addEventListener("DOMContentLoaded", () => {
-            if (TOKEN) api("adminVerifySession").then(r=>{if(r.ok)enterPortal(r.user);}).catch(forceLogout);
-            document.getElementById("login-form").addEventListener("submit", async e => {
-                e.preventDefault();
-                const res = await api("adminLogin",{username:document.getElementById("login-user").value.trim(),password:document.getElementById("login-pass").value}).catch(()=>({ok:false,message:"Connection error."}));
-                if (res.ok) { TOKEN = res.token; sessionStorage.setItem(TOKEN_KEY, TOKEN); enterPortal(res.user); }
-                else document.getElementById("login-error").textContent = res.message || "Login failed.";
-            });
-            document.getElementById("logout-btn").addEventListener("click", async () => { try{await api("adminLogout");}catch(_){} forceLogout(); });
-            document.getElementById("mobile-menu-btn").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("open"));
-            document.getElementById("refresh-btn").addEventListener("click", loadDashboard);
-            document.querySelectorAll(".nav-btn[data-view]").forEach(btn => btn.addEventListener("click", () => {
-                document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active")); btn.classList.add("active");
-                document.getElementById("sidebar").classList.remove("open");
-                btn.dataset.crud === "1" ? openCrudView(btn.dataset.view) : showView(btn.dataset.view);
-            }));
-            document.getElementById("crud-form").addEventListener("submit", saveCrudItem);
-            document.getElementById("voucher-upload-form").addEventListener("submit", uploadVouchers);
-            document.getElementById("sms-target").addEventListener("change", e => document.getElementById("custom-phones-wrap").style.display = e.target.value==="CUSTOM"?"block":"none");
-            document.getElementById("sms-msg").addEventListener("input", e => document.getElementById("sms-chars").textContent = e.target.value.length);
-            document.getElementById("bulk-sms-form").addEventListener("submit", sendBulkSMS);
-            document.getElementById("change-pass-form").addEventListener("submit", async e => { e.preventDefault(); const r = await api("changePassword",{currentPassword:document.getElementById("cp-old").value,newPassword:document.getElementById("cp-new").value}); toast(r.message||"Done"); if(r.ok)e.target.reset(); });
-            document.getElementById("reset-worker-form").addEventListener("submit", async e => { e.preventDefault(); const r = await api("resetWorkerPassword",{targetUsername:document.getElementById("rw-user").value,newPassword:document.getElementById("rw-pass").value,status:document.getElementById("rw-status").value}); toast(r.message||"Done"); if(r.ok)e.target.reset(); });
-            document.getElementById("settings-form").addEventListener("submit", async e => { e.preventDefault(); const s={}; document.querySelectorAll("#settings-fields [data-skey]").forEach(el=>s[el.dataset.skey]=el.value.trim()); const r = await api("updateSettings",{settings:s}); if(r.ok){DASH_DATA.settings=r.settings; toast("Settings saved!");} });
+            if (TOKEN) verifyExistingSession();
+            bindEvents();
         });
 
-        function enterPortal(u) { document.body.className="role-"+u.role; document.getElementById("chip-name").textContent=u.fullName||u.username; document.getElementById("chip-role").textContent=u.role; document.getElementById("login-screen").style.display="none"; document.getElementById("app-shell").classList.add("active"); loadDashboard(); }
-        function forceLogout() { TOKEN=""; sessionStorage.removeItem(TOKEN_KEY); document.getElementById("app-shell").classList.remove("active"); document.getElementById("login-screen").style.display="flex"; }
-
-        function showView(id) {
-            document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-            document.getElementById("view-"+id)?.classList.add("active");
-            document.getElementById("view-title").textContent = id.toUpperCase();
-            if (id==="leads") renderLeadsAndOrders();
-            if (id==="sms") api("getSheetRecords",{sheet:"SMSLogs"}).then(r=>renderTable("sms-logs-table",(r.rows||[]).reverse(),["Timestamp","SentBy","TargetGroup","Recipients","Status","Message"]));
-            if (id==="audit") api("getAuditLog").then(r=>renderTable("audit-table",r.logs||[],["Timestamp","Username","Role","Action","Details"]));
-            if (id==="settings") {
-                const s=(DASH_DATA&&DASH_DATA.settings)||{};
-                document.getElementById("settings-fields").innerHTML = [["whatsapp_number","WhatsApp (no +)"],["phone_primary","Phone 1"],["phone_secondary","Phone 2"],["sms_sender_id","Hubtel Sender ID"],["voucher_price_1","Price 1-3 (GHS)"],["voucher_price_4","Price 4 (GHS)"],["voucher_price_5","Price 5+ (GHS)"]].map(([k,l])=>`<div class="form-group"><label>${l}</label><input data-skey="${k}" value="${esc(s[k]||"")}"></div>`).join("");
+        async function verifyExistingSession() {
+            try {
+                const res = await api("adminVerifySession");
+                if (res.ok) enterPortal(res.user);
+            } catch (_) {
+                forceLogout();
             }
         }
 
-        async function loadDashboard() {
-            const res = await api("getAdminDashboard"); DASH_DATA = res; const k = res.kpis;
-            document.getElementById("kpi-today").textContent = k.visitorsToday;
-            document.getElementById("kpi-total").textContent = k.visitorsTotal;
-            document.getElementById("kpi-unique").textContent = k.uniqueVisitors + " unique";
-            document.getElementById("kpi-wa").textContent = k.whatsappClicks;
-            document.getElementById("kpi-rev").textContent = "GH₵ " + Number(k.revenueGHS).toFixed(2);
-            document.getElementById("kpi-orders").textContent = k.ordersCount + " orders";
-            document.getElementById("kpi-stock").textContent = k.wassceStock + " / " + k.beceStock;
-            document.getElementById("kpi-leads").textContent = k.totalLeads;
-            document.getElementById("kpi-subs").textContent = k.smsSubscribers + " subscribers";
-            document.getElementById("v-wassce").textContent = k.wassceStock;
-            document.getElementById("v-bece").textContent = k.beceStock;
-            const days = res.recentDays || [], max = Math.max(...days.map(d=>d.visits),1);
-            document.getElementById("visitor-chart").innerHTML = days.length ? days.map(d=>`<div class="bar-col"><span class="bar-val">${d.visits}</span><div class="bar-fill" style="height:${Math.max(4,Math.round((d.visits/max)*100))}%"></div><span class="bar-lbl">${esc(String(d.date).slice(5))}</span></div>`).join("") : '<p style="color:var(--muted);">No visitor data yet.</p>';
-            renderTable("dash-leads", res.recentLeads || [], ["Timestamp","Name","Phone","Service","Status"]);
+        function bindEvents() {
+            document.getElementById("login-form").addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const btn = document.getElementById("login-btn");
+                const err = document.getElementById("login-error");
+                err.textContent = "";
+                btn.disabled = true;
+                try {
+                    const res = await api("adminLogin", {
+                        username: document.getElementById("login-user").value.trim(),
+                        password: document.getElementById("login-pass").value
+                    });
+                    if (res.ok) {
+                        TOKEN = res.token;
+                        sessionStorage.setItem(TOKEN_KEY, TOKEN);
+                        enterPortal(res.user);
+                    } else {
+                        err.textContent = res.message || "Login failed.";
+                    }
+                } catch (ex) {
+                    err.textContent = "Connection error. Check API_URL.";
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+
+            document.getElementById("logout-btn").addEventListener("click", async () => {
+                try { await api("adminLogout"); } catch (_) {}
+                forceLogout();
+            });
+
+            document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+                document.getElementById("sidebar").classList.toggle("open");
+            });
+
+            document.getElementById("refresh-btn").addEventListener("click", () => loadDashboard());
+
+            document.querySelectorAll(".nav-btn[data-view]").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+                    btn.classList.add("active");
+                    document.getElementById("sidebar").classList.remove("open");
+                    const v = btn.dataset.view;
+                    if (btn.dataset.crud === "1") {
+                        openCrudView(v);
+                    } else {
+                        showView(v);
+                    }
+                });
+            });
+
+            document.getElementById("crud-form").addEventListener("submit", saveCrudItem);
+            document.getElementById("voucher-upload-form").addEventListener("submit", uploadVouchers);
+            document.getElementById("sms-target").addEventListener("change", (e) => {
+                document.getElementById("custom-phones-wrap").style.display = e.target.value === "CUSTOM" ? "block" : "none";
+            });
+            document.getElementById("sms-msg").addEventListener("input", (e) => {
+                document.getElementById("sms-chars").textContent = e.target.value.length;
+            });
+            document.getElementById("sms-config-form").addEventListener("submit", saveSmsConfig);
+            document.getElementById("test-sms-form").addEventListener("submit", sendTestSMS);
+            document.getElementById("bulk-sms-form").addEventListener("submit", sendBulkSMS);
+            document.getElementById("change-pass-form").addEventListener("submit", changeOwnPassword);
+            document.getElementById("add-user-form").addEventListener("submit", addTeamUser);
+            document.getElementById("edit-user-form").addEventListener("submit", saveEditedUser);
+            document.getElementById("settings-form").addEventListener("submit", saveSettings);
         }
 
-        async function openCrudView(sheet) {
-            CURRENT_CRUD_SHEET = sheet;
-            document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+        function enterPortal(user) {
+            CURRENT_USER = user;
+            document.body.className = "role-" + user.role;
+            document.getElementById("chip-name").textContent = user.fullName || user.username;
+            document.getElementById("chip-role").textContent = user.role;
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("app-shell").classList.add("active");
+            loadDashboard();
+        }
+
+        function forceLogout() {
+            TOKEN = "";
+            sessionStorage.removeItem(TOKEN_KEY);
+            document.getElementById("app-shell").classList.remove("active");
+            document.getElementById("login-screen").style.display = "flex";
+        }
+
+        function showView(viewId) {
+            document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+            const el = document.getElementById("view-" + viewId);
+            if (el) el.classList.add("active");
+            document.getElementById("view-title").textContent = {
+                dashboard: "Dashboard & Visitors",
+                vouchers: "E-Voucher Inventory",
+                leads: "Leads & Orders",
+                sms: "Bulk SMS & Gateway",
+                account: "Team & Security",
+                settings: "Site Settings",
+                audit: "Security Audit Log"
+            }[viewId] || viewId;
+
+            if (viewId === "leads") renderLeadsAndOrders();
+            if (viewId === "sms") { loadSmsStatus(); loadSmsLogs(); }
+            if (viewId === "account" && CURRENT_USER && CURRENT_USER.role === "OWNER") loadTeamUsers();
+            if (viewId === "audit") loadAuditLogs();
+            if (viewId === "settings") renderSettingsForm();
+        }
+
+        async function loadDashboard() {
+            try {
+                const res = await api("getAdminDashboard");
+                DASH_DATA = res;
+                const k = res.kpis;
+                document.getElementById("kpi-today").textContent = k.visitorsToday.toLocaleString();
+                document.getElementById("kpi-total").textContent = k.visitorsTotal.toLocaleString();
+                document.getElementById("kpi-unique").textContent = `${k.uniqueVisitors.toLocaleString()} unique visitors`;
+                document.getElementById("kpi-wa").textContent = k.whatsappClicks.toLocaleString();
+                document.getElementById("kpi-rev").textContent = `GH₵ ${Number(k.revenueGHS).toFixed(2)}`;
+                document.getElementById("kpi-orders").textContent = `${k.ordersCount} orders`;
+                document.getElementById("kpi-stock").textContent = `${k.wassceStock} / ${k.beceStock}`;
+                document.getElementById("kpi-leads").textContent = k.totalLeads;
+                document.getElementById("kpi-subs").textContent = `${k.smsSubscribers} SMS subscribers`;
+                document.getElementById("v-wassce").textContent = k.wassceStock;
+                document.getElementById("v-bece").textContent = k.beceStock;
+
+                renderVisitorChart(res.recentDays || []);
+                renderTable("dash-leads", res.recentLeads || [], ["Timestamp","Name","Phone","Service","Status"]);
+            } catch (e) {
+                toast("Failed to load dashboard: " + e.message);
+            }
+        }
+
+        function renderVisitorChart(days) {
+            const box = document.getElementById("visitor-chart");
+            if (!days.length) {
+                box.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No visitor data recorded yet.</p>';
+                return;
+            }
+            const max = Math.max(...days.map(d => d.visits), 1);
+            box.innerHTML = days.map(d => {
+                const pct = Math.max(4, Math.round((d.visits / max) * 100));
+                const short = String(d.date).slice(5);
+                return `<div class="bar-col"><span class="bar-val">${d.visits}</span><div class="bar-fill" style="height:${pct}%"></div><span class="bar-lbl">${esc(short)}</span></div>`;
+            }).join("");
+        }
+
+        /* ==================== GENERIC CRUD MANAGER ==================== */
+        async function openCrudView(sheetName) {
+            CURRENT_CRUD_SHEET = sheetName;
+            document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
             document.getElementById("view-crud").classList.add("active");
-            document.getElementById("view-title").textContent = "Manage " + sheet;
-            document.getElementById("crud-fields").innerHTML = (SCHEMAS[sheet]||[]).map(f=>{
-                const el = f.type==="select" ? `<select data-key="${f.key}">${f.options.map(o=>`<option value="${o}">${o}</option>`).join("")}</select>` : f.type==="textarea" ? `<textarea data-key="${f.key}" rows="2"></textarea>` : `<input type="${f.type||"text"}" data-key="${f.key}" ${f.required?"required":""}>`;
-                return `<div class="form-group" ${f.type==="textarea"?'style="grid-column:1/-1"':""}><label>${f.label}</label>${el}</div>`;
+            document.getElementById("view-title").textContent = "Manage " + sheetName;
+            document.getElementById("crud-form-title").textContent = "Add / Edit " + sheetName;
+            document.getElementById("crud-list-title").textContent = sheetName + " Records";
+
+            const fields = SCHEMAS[sheetName] || [];
+            document.getElementById("crud-fields").innerHTML = fields.map(f => {
+                let input = "";
+                if (f.type === "select") {
+                    input = `<select data-key="${f.key}">${f.options.map(o => `<option value="${o}">${o}</option>`).join("")}</select>`;
+                } else if (f.type === "textarea") {
+                    input = `<textarea data-key="${f.key}" rows="2" placeholder="${esc(f.placeholder || "")}"></textarea>`;
+                } else {
+                    input = `<input type="${f.type || "text"}" data-key="${f.key}" ${f.required ? "required" : ""} placeholder="${esc(f.placeholder || "")}">`;
+                }
+                const fullRow = f.type === "textarea" || f.key === "ImageURL";
+                return `<div class="form-group" ${fullRow ? 'style="grid-column:1/-1"' : ""}><label>${esc(f.label)}</label>${input}</div>`;
             }).join("");
             resetCrudForm();
-            const res = await api("getSheetRecords",{sheet});
-            const rows = res.rows || [];
-            if (!rows.length) { document.getElementById("crud-table").innerHTML = "<p>No records yet.</p>"; return; }
-            const cols = Object.keys(rows[0]).slice(0,6);
-            document.getElementById("crud-table").innerHTML = `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Actions</th></tr></thead><tbody>` + rows.map(r => `<tr>${cols.map(c=>c==="ImageURL"&&r[c]?`<td><img class="thumb" src="${esc(r[c])}"></td>`:`<td>${esc(String(r[c]??"").slice(0,55))}</td>`).join("")}<td><button class="btn btn-outline btn-sm" onclick="editCrudRow('${encodeURIComponent(JSON.stringify(r))}')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteCrudRow('${esc(r.ID)}')">Del</button></td></tr>`).join("") + `</tbody></table>`;
+
+            try {
+                const res = await api("getSheetRecords", { sheet: sheetName });
+                renderCrudTable(res.rows || []);
+            } catch (e) {
+                toast("Error loading " + sheetName);
+            }
         }
-        function resetCrudForm() { document.getElementById("crud-id").value=""; document.querySelectorAll("#crud-fields [data-key]").forEach(el=>el.value=el.tagName==="SELECT"?el.options[0].value:""); }
-        window.editCrudRow = enc => { const r = JSON.parse(decodeURIComponent(enc)); document.getElementById("crud-id").value=r.ID||""; document.querySelectorAll("#crud-fields [data-key]").forEach(el=>{if(r[el.dataset.key]!==undefined)el.value=r[el.dataset.key];}); window.scrollTo({top:0,behavior:"smooth"}); };
-        async function saveCrudItem(e) { e.preventDefault(); const item={ID:document.getElementById("crud-id").value||""}; document.querySelectorAll("#crud-fields [data-key]").forEach(el=>item[el.dataset.key]=el.value.trim()); const r = await api("saveItem",{sheet:CURRENT_CRUD_SHEET,item}); toast(r.message||"Saved!"); if(r.ok)openCrudView(CURRENT_CRUD_SHEET); }
-        window.deleteCrudRow = async id => { if(!confirm("Delete this item?"))return; const r = await api("deleteItem",{sheet:CURRENT_CRUD_SHEET,id}); if(r.ok){toast("Deleted!"); openCrudView(CURRENT_CRUD_SHEET);} };
-        async function uploadVouchers(e) { e.preventDefault(); const r = await api("addVouchers",{checkerType:document.getElementById("v-type").value,lines:document.getElementById("v-lines").value}); toast(r.ok?`Added ${r.added}! Total: ${r.available}`:r.message); if(r.ok){document.getElementById("v-lines").value=""; loadDashboard();} }
-        async function renderLeadsAndOrders() { const [l,o] = await Promise.all([api("getSheetRecords",{sheet:"Leads"}),api("getSheetRecords",{sheet:"Orders"})]); renderTable("all-leads-table",(l.rows||[]).reverse(),["Timestamp","Name","Phone","Service","Message","Status"]); renderTable("all-orders-table",(o.rows||[]).reverse(),["Timestamp","Type","Quantity","TotalPaid","BuyerName","BuyerPhone","PaystackRef"]); }
-        async function sendBulkSMS(e) { e.preventDefault(); const target=document.getElementById("sms-target").value; if(!confirm("Send SMS to "+target+"?"))return; const r = await api("sendBulkSMS",{target,message:document.getElementById("sms-msg").value.trim(),customPhones:document.getElementById("sms-custom-phones").value}); toast(r.ok?`Sent ${r.sent}/${r.total}`:r.message); }
-        function renderTable(id, rows, cols) { document.getElementById(id).innerHTML = rows.length ? `<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(String(r[c]??"").slice(0,60))}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "<p style='color:var(--muted);'>No records yet.</p>"; }
+
+        function resetCrudForm() {
+            document.getElementById("crud-id").value = "";
+            document.querySelectorAll("#crud-fields [data-key]").forEach(el => {
+                el.value = el.tagName === "SELECT" ? el.options[0].value : "";
+            });
+        }
+
+        function renderCrudTable(rows) {
+            const box = document.getElementById("crud-table");
+            if (!rows.length) {
+                box.innerHTML = '<p style="color:var(--muted);padding:12px;">No records yet. Use the form above to add your first item!</p>';
+                return;
+            }
+            const cols = Object.keys(rows[0]).slice(0, 6);
+            box.innerHTML = `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}<th>Actions</th></tr></thead><tbody>` +
+                rows.map(r => {
+                    const id = esc(r.ID || "");
+                    const cells = cols.map(c => {
+                        if (c === "ImageURL" && r[c]) {
+                            const imgs = parseImgList(r[c]);
+                            const extraBadge = imgs.length > 1 ? `<span class="badge">+${imgs.length - 1}</span>` : "";
+                            return `<td><div class="thumb-wrap"><img class="thumb" src="${esc(imgs[0])}" alt="">${extraBadge}</div></td>`;
+                        }
+                        return `<td>${esc(String(r[c] ?? "").slice(0, 60))}</td>`;
+                    }).join("");
+                    const encoded = encodeURIComponent(JSON.stringify(r));
+                    return `<tr>${cells}<td style="white-space:nowrap;">
+                        <button class="btn btn-outline btn-sm" onclick="editCrudRow('${encoded}')"><i class="fa-solid fa-pen"></i></button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteCrudRow('${id}')"><i class="fa-solid fa-trash"></i></button>
+                    </td></tr>`;
+                }).join("") + `</tbody></table>`;
+        }
+
+        window.editCrudRow = function(encoded) {
+            const row = JSON.parse(decodeURIComponent(encoded));
+            document.getElementById("crud-id").value = row.ID || "";
+            document.querySelectorAll("#crud-fields [data-key]").forEach(el => {
+                const k = el.dataset.key;
+                if (row[k] !== undefined) el.value = row[k];
+            });
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        async function saveCrudItem(e) {
+            e.preventDefault();
+            const item = { ID: document.getElementById("crud-id").value || "" };
+            document.querySelectorAll("#crud-fields [data-key]").forEach(el => {
+                item[el.dataset.key] = el.value.trim();
+            });
+            try {
+                const res = await api("saveItem", { sheet: CURRENT_CRUD_SHEET, item });
+                if (res.ok) {
+                    toast(res.message || "Saved!");
+                    openCrudView(CURRENT_CRUD_SHEET);
+                } else {
+                    toast(res.message || "Save failed.");
+                }
+            } catch (ex) {
+                toast("Error: " + ex.message);
+            }
+        }
+
+        window.deleteCrudRow = async function(id) {
+            if (!confirm("Delete this item permanently?")) return;
+            const res = await api("deleteItem", { sheet: CURRENT_CRUD_SHEET, id });
+            if (res.ok) {
+                toast("Deleted!");
+                openCrudView(CURRENT_CRUD_SHEET);
+            }
+        };
+
+        /* ==================== VOUCHERS & LEADS ==================== */
+        async function uploadVouchers(e) {
+            e.preventDefault();
+            const res = await api("addVouchers", {
+                checkerType: document.getElementById("v-type").value,
+                lines: document.getElementById("v-lines").value
+            });
+            if (res.ok) {
+                toast(`Added ${res.added} vouchers! Total available: ${res.available}`);
+                document.getElementById("v-lines").value = "";
+                loadDashboard();
+            } else {
+                toast(res.message || "Upload failed");
+            }
+        }
+
+        function renderTable(id, rows, cols) {
+            const box = document.getElementById(id);
+            if (!rows.length) {
+                box.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No records yet.</p>';
+                return;
+            }
+            box.innerHTML = `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
+                rows.map(r => `<tr>${cols.map(c => `<td>${esc(String(r[c] ?? "").slice(0, 120))}</td>`).join("")}</tr>`).join("") +
+                `</tbody></table>`;
+        }
+
+        async function renderLeadsAndOrders() {
+            const [l, o] = await Promise.all([
+                api("getSheetRecords", { sheet: "Leads" }),
+                api("getSheetRecords", { sheet: "Orders" })
+            ]);
+            renderTable("all-leads-table", (l.rows || []).reverse(), ["Timestamp","Name","Phone","Service","Message","Status"]);
+            renderTable("all-orders-table", (o.rows || []).reverse(), ["Timestamp","Type","Quantity","TotalPaid","BuyerName","BuyerPhone","PaystackRef"]);
+        }
+
+        /* ==================== HUBTEL SMS GATEWAY & DIAGNOSTICS ==================== */
+        async function loadSmsStatus() {
+            const badge = document.getElementById("sms-status-badge");
+            const detail = document.getElementById("sms-status-detail");
+            try {
+                const res = await api("getSmsStatus");
+                if (res.ok && res.configured) {
+                    badge.className = "badge ok";
+                    badge.textContent = "Ready • Connected";
+                    detail.innerHTML = `Sender ID: <strong>${esc(res.senderId)}</strong> &bull; Client ID &amp; Secret saved securely in Script Properties &bull; Subscribers: <strong>${res.subscribers}</strong>`;
+                } else {
+                    badge.className = "badge err";
+                    badge.textContent = "Not Configured";
+                    detail.textContent = "Hubtel Client ID and/or Client Secret are missing! Ask Zaroo (Owner) to paste them in SMS Gateway Setup below, then run Send Test SMS.";
+                }
+                const sidInput = document.getElementById("cfg-sender-id");
+                if (sidInput && !sidInput.value && res.senderId) sidInput.value = res.senderId;
+            } catch (e) {
+                badge.className = "badge err";
+                badge.textContent = "Check Failed";
+                detail.textContent = "Could not verify gateway status: " + e.message;
+            }
+        }
+
+        async function saveSmsConfig(e) {
+            e.preventDefault();
+            const btn = document.getElementById("sms-cfg-btn");
+            btn.disabled = true;
+            try {
+                const res = await api("saveSmsCredentials", {
+                    clientId: document.getElementById("cfg-client-id").value.trim(),
+                    clientSecret: document.getElementById("cfg-client-secret").value.trim(),
+                    senderId: document.getElementById("cfg-sender-id").value.trim()
+                });
+                showBox("sms-cfg-result", res.ok ? "ok" : "err", res.message || (res.ok ? "Saved!" : "Failed to save."));
+                if (res.ok) {
+                    document.getElementById("cfg-client-id").value = "";
+                    document.getElementById("cfg-client-secret").value = "";
+                    loadSmsStatus();
+                    toast("Hubtel credentials saved!");
+                }
+            } catch (ex) {
+                showBox("sms-cfg-result", "err", "Error: " + ex.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function sendTestSMS(e) {
+            e.preventDefault();
+            const btn = document.getElementById("test-sms-btn");
+            btn.disabled = true;
+            showBox("test-sms-result", "", "Sending test SMS via Hubtel...");
+            try {
+                const res = await api("sendTestSMS", {
+                    phone: document.getElementById("test-sms-phone").value.trim(),
+                    message: document.getElementById("test-sms-msg").value.trim()
+                });
+                const detail = res.detail ? ` (Hubtel HTTP ${res.httpStatus || 0}: ${res.detail})` : "";
+                showBox("test-sms-result", res.ok ? "ok" : "err", (res.message || "Done") + (res.ok ? detail : ""));
+                loadSmsLogs();
+                toast(res.ok ? "Test SMS sent!" : "Test SMS failed — check diagnostic box.");
+            } catch (ex) {
+                showBox("test-sms-result", "err", "Network error: " + ex.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function sendBulkSMS(e) {
+            e.preventDefault();
+            const target = document.getElementById("sms-target").value;
+            const message = document.getElementById("sms-msg").value.trim();
+            if (!confirm(`Send this SMS to ${target}?`)) return;
+            const btn = document.getElementById("bulk-sms-btn");
+            btn.disabled = true;
+            showBox("bulk-sms-result", "", "Sending broadcast via Hubtel...");
+            try {
+                const res = await api("sendBulkSMS", {
+                    target,
+                    message,
+                    customPhones: document.getElementById("sms-custom-phones").value
+                });
+                showBox("bulk-sms-result", res.ok ? "ok" : "err", res.message || (res.ok ? "Sent!" : "SMS failed."));
+                if (res.ok) {
+                    document.getElementById("sms-msg").value = "";
+                    document.getElementById("sms-chars").textContent = "0";
+                }
+                loadSmsLogs();
+                toast(res.ok ? `Sent ${res.sent}/${res.total} SMS!` : "SMS failed — see details.");
+            } catch (ex) {
+                showBox("bulk-sms-result", "err", "Network error: " + ex.message);
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        async function loadSmsLogs() {
+            const res = await api("getSheetRecords", { sheet: "SMSLogs" });
+            renderTable("sms-logs-table", (res.rows || []).reverse(), ["Timestamp","SentBy","TargetGroup","Recipients","Status","ProviderResponse","Message"]);
+        }
+
+        /* ==================== UNLIMITED TEAM & PASSWORDS ==================== */
+        async function changeOwnPassword(e) {
+            e.preventDefault();
+            const res = await api("changePassword", {
+                currentPassword: document.getElementById("cp-old").value,
+                newPassword: document.getElementById("cp-new").value
+            });
+            toast(res.message || (res.ok ? "Updated!" : "Failed"));
+            if (res.ok) e.target.reset();
+        }
+
+        async function loadTeamUsers() {
+            const box = document.getElementById("team-users-table");
+            try {
+                const res = await api("listUsers");
+                const users = res.users || [];
+                if (!users.length) {
+                    box.innerHTML = '<p style="color:var(--muted);">No team accounts found.</p>';
+                    return;
+                }
+                box.innerHTML = `<table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead><tbody>` +
+                    users.map(u => {
+                        const isSelf = CURRENT_USER && String(u.username).toLowerCase() === String(CURRENT_USER.username).toLowerCase();
+                        const statusCls = String(u.status).toUpperCase() === "ACTIVE" ? "ok" : "err";
+                        const roleCls = String(u.role).toUpperCase() === "OWNER" ? "gold" : "";
+                        const encoded = encodeURIComponent(JSON.stringify(u));
+                        const last = u.lastLogin ? String(u.lastLogin).slice(0, 16).replace("T", " ") : "Never";
+                        return `<tr>
+                            <td><strong>${esc(u.fullName || u.username)}</strong></td>
+                            <td><code>${esc(u.username)}</code></td>
+                            <td><span class="badge ${roleCls}">${esc(u.role)}</span></td>
+                            <td><span class="badge ${statusCls}">${esc(u.status)}</span></td>
+                            <td>${esc(last)}</td>
+                            <td style="white-space:nowrap;">
+                                <button type="button" class="btn btn-outline btn-sm" onclick="openEditUser('${encoded}')"><i class="fa-solid fa-pen"></i> Edit / Reset</button>
+                                ${isSelf ? "" : `<button type="button" class="btn btn-danger btn-sm" onclick="removeTeamUser('${esc(u.username)}','${esc(u.fullName || u.username)}')"><i class="fa-solid fa-trash"></i></button>`}
+                            </td>
+                        </tr>`;
+                    }).join("") + `</tbody></table>`;
+            } catch (ex) {
+                box.innerHTML = `<p style="color:var(--danger);">Could not load team accounts: ${esc(ex.message)}</p>`;
+            }
+        }
+
+        async function addTeamUser(e) {
+            e.preventDefault();
+            try {
+                const res = await api("addUser", {
+                    fullName: document.getElementById("nu-fullname").value.trim(),
+                    username: document.getElementById("nu-username").value.trim().toLowerCase(),
+                    role: document.getElementById("nu-role").value,
+                    password: document.getElementById("nu-password").value
+                });
+                toast(res.message || (res.ok ? "Member added!" : "Failed"));
+                if (res.ok) {
+                    e.target.reset();
+                    loadTeamUsers();
+                }
+            } catch (ex) {
+                toast("Error: " + ex.message);
+            }
+        }
+
+        window.openEditUser = function(encoded) {
+            const u = JSON.parse(decodeURIComponent(encoded));
+            document.getElementById("eu-username").value = u.username;
+            document.getElementById("eu-label").textContent = `${u.fullName || u.username} (${u.username})`;
+            document.getElementById("eu-fullname").value = u.fullName || u.username;
+            document.getElementById("eu-role").value = String(u.role || "STAFF").toUpperCase();
+            document.getElementById("eu-status").value = String(u.status || "ACTIVE").toUpperCase();
+            document.getElementById("eu-password").value = "";
+            const panel = document.getElementById("edit-user-panel");
+            panel.style.display = "block";
+            panel.scrollIntoView({ behavior: "smooth", block: "center" });
+        };
+
+        async function saveEditedUser(e) {
+            e.preventDefault();
+            const payload = {
+                targetUsername: document.getElementById("eu-username").value,
+                fullName: document.getElementById("eu-fullname").value.trim(),
+                role: document.getElementById("eu-role").value,
+                status: document.getElementById("eu-status").value
+            };
+            const np = document.getElementById("eu-password").value;
+            if (np) payload.newPassword = np;
+            try {
+                const res = await api("updateUser", payload);
+                toast(res.message || "Updated!");
+                if (res.ok) {
+                    document.getElementById("edit-user-panel").style.display = "none";
+                    loadTeamUsers();
+                }
+            } catch (ex) {
+                toast("Error: " + ex.message);
+            }
+        }
+
+        window.removeTeamUser = async function(username, fullName) {
+            if (!confirm(`Remove ${fullName} (${username}) from the Admin Portal permanently?`)) return;
+            try {
+                const res = await api("deleteUser", { targetUsername: username });
+                toast(res.message || "Removed.");
+                if (res.ok) loadTeamUsers();
+            } catch (ex) {
+                toast("Error: " + ex.message);
+            }
+        };
+
+        /* ==================== SETTINGS & AUDIT ==================== */
+        function renderSettingsForm() {
+            const s = (DASH_DATA && DASH_DATA.settings) || {};
+            const keys = [
+                ["whatsapp_number", "WhatsApp Number (no +)"],
+                ["phone_primary", "Display Phone 1"],
+                ["phone_secondary", "Display Phone 2"],
+                ["phone_tertiary", "Display Phone 3"],
+                ["sms_sender_id", "Hubtel Sender ID"],
+                ["voucher_price_1", "Checker Price 1-3 (GHS)"],
+                ["voucher_price_4", "Checker Price 4 (GHS)"],
+                ["voucher_price_5", "Checker Price 5+ (GHS)"]
+            ];
+            document.getElementById("settings-fields").innerHTML = keys.map(([k, lbl]) =>
+                `<div class="form-group"><label>${esc(lbl)}</label><input data-skey="${k}" value="${esc(s[k] || "")}"></div>`
+            ).join("");
+        }
+
+        async function saveSettings(e) {
+            e.preventDefault();
+            const settings = {};
+            document.querySelectorAll("#settings-fields [data-skey]").forEach(el => {
+                settings[el.dataset.skey] = el.value.trim();
+            });
+            const res = await api("updateSettings", { settings });
+            if (res.ok) {
+                toast("Settings saved!");
+                DASH_DATA.settings = res.settings;
+            }
+        }
+
+        async function loadAuditLogs() {
+            const res = await api("getAuditLog");
+            renderTable("audit-table", res.logs || [], ["Timestamp","Username","Role","Action","Details"]);
+        }
     </script>
 </body>
 </html>
