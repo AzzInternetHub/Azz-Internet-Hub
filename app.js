@@ -36,6 +36,15 @@ const LB = {
     isCrest: false
 };
 
+// Safe in-memory payload registry (avoids inline quote/apostrophe bugs)
+const VIEWER_STORE = new Map();
+let VIEWER_SEQ = 0;
+function registerViewerItem(data) {
+    const id = 'v' + (++VIEWER_SEQ);
+    VIEWER_STORE.set(id, data);
+    return id;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndScrollEffects();
     initRevealObserver();
@@ -285,9 +294,9 @@ function renderServices() {
         const title = s.Title || s.title || 'Service';
         const imgs = parseImages(s.ImageURL || s.imageurl);
         const waMsg = s.WhatsAppText || `Hello Azz Internet Hub, I am interested in ${title}.`;
-        const payload = encodeURIComponent(JSON.stringify({ images: imgs, title, desc: s.Description || '', waText: waMsg, isCrest: false }));
+        const viewerId = imgs.length ? registerViewerItem({ images: imgs, title, desc: s.Description || '', waText: waMsg, isCrest: false }) : '';
         const mediaHtml = imgs.length
-            ? `<div class="service-card-media-wrap" onclick="openViewer('${payload}')">
+            ? `<div class="service-card-media-wrap" role="button" tabindex="0" data-viewer-id="${viewerId}">
                  <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" class="service-card-media" loading="lazy" decoding="async">
                  ${imgs.length > 1 ? `<span class="photo-count-badge"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}
                </div>`
@@ -320,10 +329,10 @@ function renderProducts() {
         const price = p.Price || p.price || 'Contact Us';
         const imgs = parseImages(p.ImageURL || p.imageurl);
         const waMsg = p.WhatsAppText || `Hello Azz Internet Hub, I want to order: *${title}* (${price}).`;
-        const payload = encodeURIComponent(JSON.stringify({ images: imgs, title: `${title} — ${price}`, desc: p.Description || '', waText: waMsg, isCrest: false }));
+        const viewerId = imgs.length ? registerViewerItem({ images: imgs, title: `${title} — ${price}`, desc: p.Description || '', waText: waMsg, isCrest: false }) : '';
         const isVoucher = String(title).toLowerCase().includes('wassce') || String(title).toLowerCase().includes('bece');
         return `<article class="product-card reveal reveal-zoom">
-            <div class="product-media" ${imgs.length ? `onclick="openViewer('${payload}')"` : ''}>
+            <div class="product-media" ${imgs.length ? `role="button" tabindex="0" data-viewer-id="${viewerId}"` : ''}>
                 ${imgs.length
                     ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
                        <span class="media-expand-hint" title="View Fullscreen"><i class="fa-solid fa-expand"></i></span>
@@ -377,16 +386,16 @@ function renderSchools() {
         const imgs = parseImages(sch.ImageURL || sch.imageurl);
         const portal = safeUrl(sch.PortalURL || '');
         const waMsg = sch.WhatsAppText || `Hello Azz Internet Hub, I need assistance applying to *${name}*.`;
-        const crestPayload = encodeURIComponent(JSON.stringify({
+        const viewerId = imgs.length ? registerViewerItem({
             images: imgs,
             title: name,
             desc: `${sch.Category || 'Tertiary'} • Status: ${status} • Deadline: ${sch.Deadline || 'Check Portal'}`,
             waText: waMsg,
             isCrest: true
-        }));
+        }) : '';
         return `<article class="school-card reveal">
             <div class="school-head">
-                <div class="school-crest" ${imgs.length ? `onclick="openViewer('${crestPayload}')" title="Click to enlarge logo"` : ''}>
+                <div class="school-crest" ${imgs.length ? `role="button" tabindex="0" data-viewer-id="${viewerId}" title="Click to enlarge logo"` : ''}>
                     ${imgs.length ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(name)} crest" loading="lazy" decoding="async">` : `<div class="school-crest-fallback">${escapeHtml(shortCode)}</div>`}
                 </div>
                 <div class="school-info">
@@ -420,14 +429,14 @@ function renderGallery() {
         if (!imgs.length) return '';
         const title = isObj ? (g.Title || 'Azz Hub Design') : 'Azz Hub Design';
         const desc = isObj ? (g.Description || 'Crafted by Azz Internet Hub') : 'Crafted by Azz Internet Hub';
-        const payload = encodeURIComponent(JSON.stringify({
+        const viewerId = registerViewerItem({
             images: imgs,
             title,
             desc,
             waText: `Hello Azz Internet Hub, I love this design from your gallery: *${title}*. I would like something similar!`,
             isCrest: false
-        }));
-        return `<div class="gallery-card reveal reveal-zoom" onclick="openViewer('${payload}')">
+        });
+        return `<div class="gallery-card reveal reveal-zoom" role="button" tabindex="0" data-viewer-id="${viewerId}">
             <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
             ${imgs.length > 1 ? `<span class="photo-count-badge" style="top:12px;right:12px;z-index:2;"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}
             <div class="gallery-overlay">
@@ -447,9 +456,9 @@ function renderAnnouncements(items) {
     if (!items.length) { container.innerHTML = '<div class="empty-state">No live announcements right now.</div>'; return; }
     container.innerHTML = items.map(item => {
         const imgs = parseImages(item.ImageURL || item.imageurl);
-        const payload = imgs.length ? encodeURIComponent(JSON.stringify({ images: imgs, title: item.Title || 'Update', desc: item.Content || '', waText: `Hello Azz Internet Hub, I have a question about: ${item.Title || ''}`, isCrest: false })) : '';
+        const viewerId = imgs.length ? registerViewerItem({ images: imgs, title: item.Title || 'Update', desc: item.Content || '', waText: `Hello Azz Internet Hub, I have a question about: ${item.Title || ''}`, isCrest: false }) : '';
         return `<article class="news-card reveal">
-            ${imgs.length ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(item.Title || '')}" loading="lazy" decoding="async" onclick="openViewer('${payload}')">` : ''}
+            ${imgs.length ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(item.Title || '')}" loading="lazy" decoding="async" role="button" tabindex="0" data-viewer-id="${viewerId}">` : ''}
             <div class="news-meta"><span class="status-pill status-upcoming">${escapeHtml(item.Category || 'Update')}</span><span>${escapeHtml(item.Date || '')}</span></div>
             <h3>${escapeHtml(item.Title || item.title || '')}</h3>
             <p>${escapeHtml(item.Content || item.content || '')}</p>
@@ -475,9 +484,9 @@ function renderCustomSections(items) {
                 <div class="services-grid">${groups[secName].map(it => {
                     const imgs = parseImages(it.ImageURL);
                     const link = safeUrl(it.LinkURL);
-                    const payload = imgs.length ? encodeURIComponent(JSON.stringify({ images: imgs, title: it.Title || secName, desc: it.Description || '', waText: `Hello Azz Internet Hub, I want to ask about ${it.Title || secName}.`, isCrest: false })) : '';
+                    const viewerId = imgs.length ? registerViewerItem({ images: imgs, title: it.Title || secName, desc: it.Description || '', waText: `Hello Azz Internet Hub, I want to ask about ${it.Title || secName}.`, isCrest: false }) : '';
                     return `<article class="service-card reveal">
-                        ${imgs.length ? `<div class="service-card-media-wrap" onclick="openViewer('${payload}')"><img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(it.Title || '')}" class="service-card-media" loading="lazy" decoding="async">${imgs.length > 1 ? `<span class="photo-count-badge"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}</div>` : ''}
+                        ${imgs.length ? `<div class="service-card-media-wrap" role="button" tabindex="0" data-viewer-id="${viewerId}"><img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(it.Title || '')}" class="service-card-media" loading="lazy" decoding="async">${imgs.length > 1 ? `<span class="photo-count-badge"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}</div>` : ''}
                         ${it.Badge ? `<span class="price-tag" style="align-self:flex-start;margin-bottom:10px;">${escapeHtml(it.Badge)}</span>` : ''}
                         <h3>${escapeHtml(it.Title || '')}</h3>
                         ${it.Subtitle ? `<p style="color:var(--cobalt-600);font-weight:700;margin-bottom:6px;flex-grow:0">${escapeHtml(it.Subtitle)}</p>` : ''}
@@ -494,10 +503,45 @@ function renderCustomSections(items) {
 function initLightbox() {
     const lb = document.getElementById('lightbox');
     if (!lb) return;
-    document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
-    document.getElementById('lb-prev')?.addEventListener('click', () => stepLightbox(-1));
-    document.getElementById('lb-next')?.addEventListener('click', () => stepLightbox(1));
-    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+
+    // Delegated click handler for ALL images/logos across every section
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-viewer-id]');
+        if (!trigger) return;
+        e.preventDefault();
+        const data = VIEWER_STORE.get(trigger.dataset.viewerId);
+        if (data) openViewerData(data);
+    });
+
+    // Keyboard accessibility (Enter/Space to open)
+    document.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches('[data-viewer-id]')) {
+            e.preventDefault();
+            const data = VIEWER_STORE.get(e.target.dataset.viewerId);
+            if (data) openViewerData(data);
+        }
+    });
+
+    document.getElementById('lightbox-close')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+    });
+    document.getElementById('lb-prev')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLightbox(-1);
+    });
+    document.getElementById('lb-next')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLightbox(1);
+    });
+
+    // Click ANYWHERE inside the lightbox overlay (including the full image itself
+    // or empty screen area) to close smoothly — except controls, thumbs & WhatsApp button
+    lb.addEventListener('click', (e) => {
+        const keepOpen = e.target.closest('#lb-prev, #lb-next, #lb-thumbs, #lightbox-wa');
+        if (!keepOpen) closeLightbox();
+    });
+
     document.addEventListener('keydown', (e) => {
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') closeLightbox();
@@ -506,10 +550,8 @@ function initLightbox() {
     });
 }
 
-window.openViewer = function(encoded) {
-    let data;
-    try { data = JSON.parse(decodeURIComponent(encoded)); } catch (_) { return; }
-    if (!data.images || !data.images.length) return;
+function openViewerData(data) {
+    if (!data || !data.images || !data.images.length) return;
     LB.images = data.images;
     LB.index = 0;
     LB.title = data.title || 'Preview';
@@ -519,6 +561,12 @@ window.openViewer = function(encoded) {
     renderLightboxFrame();
     document.getElementById('lightbox').classList.add('open');
     document.body.style.overflow = 'hidden';
+}
+
+window.openViewer = function(encoded) {
+    let data;
+    try { data = JSON.parse(decodeURIComponent(encoded)); } catch (_) { return; }
+    openViewerData(data);
 };
 
 function stepLightbox(delta) {
