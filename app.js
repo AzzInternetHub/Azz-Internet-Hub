@@ -499,51 +499,95 @@ function renderCustomSections(items) {
     observeNewReveals(wrapper);
 }
 
-/* ==================== UNIFIED MULTI-PHOTO & CREST LIGHTBOX ==================== */
+/* ==================== FULLSCREEN PHOTO VIEWER (KPEMBEMAJHS STYLE) ==================== */
+function ensureViewerModal() {
+    let modal = document.getElementById('azz-photo-modal');
+    if (modal) return modal;
+
+    modal = document.createElement('div');
+    modal.id = 'azz-photo-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Full image preview');
+    modal.style.cssText = [
+        'display:none',
+        'position:fixed',
+        'inset:0',
+        'width:100vw',
+        'height:100dvh',
+        'z-index:999999',
+        'background:rgba(0,0,0,0.88)',
+        'backdrop-filter:blur(4px)',
+        '-webkit-backdrop-filter:blur(4px)',
+        'align-items:center',
+        'justify-content:center',
+        'flex-direction:column',
+        'gap:14px',
+        'padding:20px',
+        'box-sizing:border-box',
+        'opacity:0',
+        'transition:opacity 0.22s ease',
+        'cursor:pointer',
+        '-webkit-tap-highlight-color:transparent'
+    ].join(';');
+
+    modal.innerHTML = `
+        <div id="azz-pm-stage" style="position:relative;display:flex;align-items:center;justify-content:center;max-width:94vw;max-height:80dvh;">
+            <button type="button" id="azz-pm-prev" aria-label="Previous photo" style="display:none;position:fixed;left:12px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:18px;cursor:pointer;z-index:1000001;align-items:center;justify-content:center;">&#10094;</button>
+            <img id="azz-pm-img" src="" alt="Full preview" style="display:block;max-width:92vw;max-height:78dvh;width:auto;height:auto;object-fit:contain;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.55);transform:scale(0.92);transition:transform 0.24s cubic-bezier(0.16,1,0.3,1);user-select:none;-webkit-user-select:none;">
+            <button type="button" id="azz-pm-next" aria-label="Next photo" style="display:none;position:fixed;right:12px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:18px;cursor:pointer;z-index:1000001;align-items:center;justify-content:center;">&#10095;</button>
+        </div>
+        <div id="azz-pm-hint" style="color:rgba(255,255,255,0.92);font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:15px;font-weight:500;letter-spacing:0.01em;text-align:center;user-select:none;-webkit-user-select:none;">Tap anywhere to close</div>
+    `;
+
+    document.body.appendChild(modal);
+
+    // Clicking/tapping ANYWHERE on the image or dark background closes it
+    modal.addEventListener('click', (e) => {
+        if (e.target.closest('#azz-pm-prev, #azz-pm-next')) return;
+        closeLightbox();
+    });
+
+    document.getElementById('azz-pm-prev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLightbox(-1);
+    });
+    document.getElementById('azz-pm-next').addEventListener('click', (e) => {
+        e.stopPropagation();
+        stepLightbox(1);
+    });
+
+    return modal;
+}
+
 function initLightbox() {
-    const lb = document.getElementById('lightbox');
-    if (!lb) return;
+    ensureViewerModal();
+
+    // Hide legacy #lightbox if present in older HTML so nothing conflicts
+    const legacy = document.getElementById('lightbox');
+    if (legacy) legacy.style.display = 'none';
 
     // Delegated click handler for ALL images/logos across every section
     document.addEventListener('click', (e) => {
         const trigger = e.target.closest('[data-viewer-id]');
         if (!trigger) return;
         e.preventDefault();
+        e.stopPropagation();
         const data = VIEWER_STORE.get(trigger.dataset.viewerId);
         if (data) openViewerData(data);
     });
 
-    // Keyboard accessibility (Enter/Space to open)
+    // Keyboard accessibility
     document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('azz-photo-modal');
+        const isOpen = modal && modal.dataset.open === '1';
         if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches('[data-viewer-id]')) {
             e.preventDefault();
             const data = VIEWER_STORE.get(e.target.dataset.viewerId);
             if (data) openViewerData(data);
+            return;
         }
-    });
-
-    document.getElementById('lightbox-close')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        closeLightbox();
-    });
-    document.getElementById('lb-prev')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        stepLightbox(-1);
-    });
-    document.getElementById('lb-next')?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        stepLightbox(1);
-    });
-
-    // Click ANYWHERE inside the lightbox overlay (including the full image itself
-    // or empty screen area) to close smoothly — except controls, thumbs & WhatsApp button
-    lb.addEventListener('click', (e) => {
-        const keepOpen = e.target.closest('#lb-prev, #lb-next, #lb-thumbs, #lightbox-wa');
-        if (!keepOpen) closeLightbox();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (!lb.classList.contains('open')) return;
+        if (!isOpen) return;
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowRight') stepLightbox(1);
         if (e.key === 'ArrowLeft') stepLightbox(-1);
@@ -558,9 +602,19 @@ function openViewerData(data) {
     LB.desc = data.desc || 'Azz Internet Hub';
     LB.waText = data.waText || 'Hello Azz Internet Hub, I need more details.';
     LB.isCrest = !!data.isCrest;
+
+    const modal = ensureViewerModal();
     renderLightboxFrame();
-    document.getElementById('lightbox').classList.add('open');
+
+    modal.dataset.open = '1';
+    modal.style.display = 'flex';
     document.body.style.overflow = 'hidden';
+
+    requestAnimationFrame(() => {
+        modal.style.opacity = '1';
+        const imgEl = document.getElementById('azz-pm-img');
+        if (imgEl) imgEl.style.transform = 'scale(1)';
+    });
 }
 
 window.openViewer = function(encoded) {
@@ -576,35 +630,50 @@ function stepLightbox(delta) {
 }
 
 function renderLightboxFrame() {
-    const wrap = document.getElementById('lightbox-img-wrap');
-    const imgEl = document.getElementById('lightbox-img');
-    const prev = document.getElementById('lb-prev');
-    const next = document.getElementById('lb-next');
-    const thumbs = document.getElementById('lb-thumbs');
+    const imgEl = document.getElementById('azz-pm-img');
+    const prev = document.getElementById('azz-pm-prev');
+    const next = document.getElementById('azz-pm-next');
+    const hint = document.getElementById('azz-pm-hint');
+    if (!imgEl) return;
 
-    wrap.classList.toggle('crest-mode', LB.isCrest);
     imgEl.src = LB.images[LB.index];
-    document.getElementById('lightbox-title').textContent = LB.title;
-    document.getElementById('lightbox-desc').textContent = LB.desc;
-    document.getElementById('lightbox-wa').href = buildWhatsAppUrl(LB.waText);
+    imgEl.alt = LB.title || 'Preview';
+
+    if (LB.isCrest) {
+        imgEl.style.background = '#FFFFFF';
+        imgEl.style.padding = '22px';
+        imgEl.style.maxHeight = '60dvh';
+        imgEl.style.maxWidth = '82vw';
+    } else {
+        imgEl.style.background = 'transparent';
+        imgEl.style.padding = '0';
+        imgEl.style.maxHeight = '78dvh';
+        imgEl.style.maxWidth = '92vw';
+    }
 
     const multi = LB.images.length > 1;
     if (prev) prev.style.display = multi ? 'flex' : 'none';
     if (next) next.style.display = multi ? 'flex' : 'none';
-    if (thumbs) {
-        if (multi) {
-            thumbs.style.display = 'flex';
-            thumbs.innerHTML = LB.images.map((src, i) => `<img src="${escapeHtml(src)}" class="${i === LB.index ? 'active' : ''}" onclick="LB.index=${i};renderLightboxFrame();">`).join('');
-        } else {
-            thumbs.style.display = 'none';
-            thumbs.innerHTML = '';
-        }
+    if (hint) {
+        hint.textContent = multi
+            ? `${LB.index + 1} / ${LB.images.length} — Tap anywhere to close`
+            : 'Tap anywhere to close';
     }
 }
 
 function closeLightbox() {
-    document.getElementById('lightbox')?.classList.remove('open');
+    const modal = document.getElementById('azz-photo-modal');
+    if (!modal) return;
+    modal.dataset.open = '0';
+    modal.style.opacity = '0';
+    const imgEl = document.getElementById('azz-pm-img');
+    if (imgEl) imgEl.style.transform = 'scale(0.92)';
     document.body.style.overflow = '';
+    setTimeout(() => {
+        if (modal.dataset.open !== '1') {
+            modal.style.display = 'none';
+        }
+    }, 220);
 }
 
 /* ==================== FORMS & MARQUEE ==================== */
