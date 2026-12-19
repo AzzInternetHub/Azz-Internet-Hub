@@ -1,8 +1,17 @@
+/**
+ * =========================================================================
+ * AZZ INTERNET HUB — MAIN WEBSITE ENGINE (app.js) v2.1
+ * Multi-photo comma-separated gallery support, fullscreen product photo
+ * zoom, stylish enlargeable school crest lightbox, scroll progress bar,
+ * active section scroll-spy, staggered animations & instant caching.
+ * =========================================================================
+ */
+
 const CONFIG = {
     API_URL: 'https://script.google.com/macros/s/AKfycbwBogUFSRvMb7NQwnE-TLvrfjirNlItVzzvsyAp3u_oLz_qtFNFETGcIt-UIbVdUlX3/exec',
     DEFAULT_WHATSAPP: '233598160732',
-    CACHE_KEY: 'azz_hub_v2_cache',
-    CACHE_TIME_KEY: 'azz_hub_v2_cache_time',
+    CACHE_KEY: 'azz_hub_v21_cache',
+    CACHE_TIME_KEY: 'azz_hub_v21_cache_time',
     CACHE_TTL_MS: 8 * 60 * 1000,
     UNIQUE_VISIT_KEY: 'azz_hub_last_visit_date'
 };
@@ -18,8 +27,17 @@ const STATE = {
     galleryItems: []
 };
 
+const LB = {
+    images: [],
+    index: 0,
+    title: '',
+    desc: '',
+    waText: '',
+    isCrest: false
+};
+
 document.addEventListener('DOMContentLoaded', () => {
-    initHeaderAndNav();
+    initHeaderAndScrollEffects();
     initRevealObserver();
     initLightbox();
     initLeadForm();
@@ -29,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
     trackPageVisit();
 });
 
+/* ==================== HELPERS ==================== */
 function escapeHtml(value) {
     return String(value ?? '')
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -38,7 +57,16 @@ function escapeHtml(value) {
 function safeUrl(url) {
     const u = String(url || '').trim();
     if (!u) return '';
-    return (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('data:image/')) ? escapeHtml(u) : '';
+    return (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('data:image/')) ? u : '';
+}
+
+/** Splits comma-separated image links into a clean array of validated URLs */
+function parseImages(raw) {
+    if (!raw) return [];
+    return String(raw)
+        .split(',')
+        .map(s => safeUrl(s.trim()))
+        .filter(Boolean);
 }
 
 function buildWhatsAppUrl(message) {
@@ -56,13 +84,40 @@ window.trackWaClick = function(itemLabel) {
     } catch (_) {}
 };
 
-function initHeaderAndNav() {
+/* ==================== HEADER, PROGRESS BAR & SCROLL-SPY ==================== */
+function initHeaderAndScrollEffects() {
     const header = document.querySelector('.site-header');
+    const bar = document.getElementById('scroll-progress');
     const toggle = document.getElementById('menu-toggle');
     const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => {
-        if (header) header.classList.toggle('scrolled', window.scrollY > 18);
-    }, { passive: true });
+
+    const onScroll = () => {
+        const y = window.scrollY;
+        if (header) header.classList.toggle('scrolled', y > 18);
+        if (bar) {
+            const docH = document.documentElement.scrollHeight - window.innerHeight;
+            bar.style.width = docH > 0 ? `${Math.min(100, (y / docH) * 100)}%` : '0%';
+        }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Active section highlight in nav
+    const sections = document.querySelectorAll('section[id]');
+    if ('IntersectionObserver' in window && sections.length) {
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    document.querySelectorAll('.nav-link').forEach(a => {
+                        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+                    });
+                }
+            });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+        sections.forEach(s => spy.observe(s));
+    }
+
     if (toggle && nav) {
         toggle.addEventListener('click', () => {
             const isOpen = nav.classList.toggle('open');
@@ -77,6 +132,7 @@ function initHeaderAndNav() {
     }
 }
 
+/* ==================== STAGGERED SCROLL REVEAL ==================== */
 let revealObserver = null;
 function initRevealObserver() {
     if (!('IntersectionObserver' in window)) {
@@ -84,20 +140,27 @@ function initRevealObserver() {
         return;
     }
     revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const delay = Number(entry.target.dataset.delay || 0);
+                setTimeout(() => entry.target.classList.add('visible'), delay);
+                revealObserver.unobserve(entry.target);
+            }
         });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 }
 
 function observeNewReveals(container) {
     if (!container) return;
-    const nodes = container.querySelectorAll('.reveal');
-    if (!revealObserver) { nodes.forEach(n => n.classList.add('visible')); return; }
-    nodes.forEach(n => revealObserver.observe(n));
+    container.querySelectorAll('.reveal').forEach((n, idx) => {
+        n.dataset.delay = String((idx % 6) * 55);
+        if (revealObserver) revealObserver.observe(n);
+        else n.classList.add('visible');
+    });
 }
 
+/* ==================== VISITOR TRACKING ==================== */
 function trackPageVisit() {
     try {
         const today = new Date().toISOString().slice(0, 10);
@@ -113,6 +176,7 @@ function trackPageVisit() {
     } catch (_) {}
 }
 
+/* ==================== FAST DATA PIPELINE ==================== */
 function loadDataPipeline() {
     try {
         const cached = localStorage.getItem(CONFIG.CACHE_KEY);
@@ -136,7 +200,7 @@ async function fetchFreshData(silent) {
             localStorage.setItem(CONFIG.CACHE_TIME_KEY, String(Date.now()));
             renderAll(data);
         }
-    } catch (err) {
+    } catch (_) {
         if (!silent) renderFallbackState();
     }
 }
@@ -151,9 +215,9 @@ function renderAll(data) {
         if (vEl) vEl.textContent = Number(data.visitorStats.total).toLocaleString() + '+';
     }
     if (data.voucherStock) {
-        const totalStock = (Number(data.voucherStock.WASSCE) || 0) + (Number(data.voucherStock.BECE) || 0);
+        const total = (Number(data.voucherStock.WASSCE) || 0) + (Number(data.voucherStock.BECE) || 0);
         const sEl = document.getElementById('hero-voucher-stock');
-        if (sEl) sEl.textContent = totalStock > 0 ? `${totalStock} in stock` : 'Restocking soon';
+        if (sEl) sEl.textContent = total > 0 ? `${total} in stock` : 'Restocking soon';
     }
     populateServiceSelect(data.services || []);
     renderDeadlines(data.deadlines || []);
@@ -174,11 +238,11 @@ function renderAll(data) {
 function populateServiceSelect(services) {
     const sel = document.getElementById('service-type');
     if (!sel || !services.length) return;
-    const existing = sel.value;
+    const prev = sel.value;
     sel.innerHTML = '<option value="">Select a service...</option>' +
         services.map(s => `<option value="${escapeHtml(s.Title || s.title || '')}">${escapeHtml(s.Title || s.title || '')}</option>`).join('') +
         '<option value="Other">Other / Custom Request</option>';
-    if (existing) sel.value = existing;
+    if (prev) sel.value = prev;
 }
 
 function buildFilterBar(containerId, items, key, stateKey, onChange) {
@@ -198,25 +262,38 @@ function buildFilterBar(containerId, items, key, stateKey, onChange) {
 function renderDeadlines(items) {
     const track = document.getElementById('deadlines-ticker');
     if (!track) return;
-    if (!items.length) { track.innerHTML = '<span class="marquee-chip"><i class="fa-solid fa-bolt"></i> Fast, reliable internet solutions — We deliver at your comfort zone</span>'; return; }
+    if (!items.length) {
+        track.innerHTML = '<span class="marquee-chip"><i class="fa-solid fa-bolt"></i> Fast, reliable internet solutions — We deliver at your comfort zone</span>';
+        return;
+    }
     const html = items.map(d => {
-        const img = safeUrl(d.ImageURL || d.imageurl);
-        return `<div class="marquee-chip">${img ? `<img src="${img}" alt="" loading="lazy">` : '<i class="fa-solid fa-circle-check" style="color:#7DB3FF"></i>'}<span>${escapeHtml(d.Institution || d.institution || '')}</span><span class="marquee-date">${escapeHtml(d.Date || d.date || 'Open')}</span></div>`;
+        const imgs = parseImages(d.ImageURL || d.imageurl);
+        const media = imgs.length ? `<img src="${escapeHtml(imgs[0])}" alt="" loading="lazy" decoding="async">` : '<i class="fa-solid fa-circle-check" style="color:#FFCA28"></i>';
+        return `<div class="marquee-chip">${media}<span>${escapeHtml(d.Institution || d.institution || '')}</span><span class="marquee-date">${escapeHtml(d.Date || d.date || 'Open')}</span></div>`;
     }).join('');
     track.innerHTML = html + html + html;
 }
 
+/* ==================== SERVICES ==================== */
 function renderServices() {
     const container = document.getElementById('services-container');
     if (!container || !STATE.data) return;
     const all = STATE.data.services || [];
     const list = STATE.serviceFilter === 'All' ? all : all.filter(s => String(s.Category || s.category || 'General').trim() === STATE.serviceFilter);
     if (!list.length) { container.innerHTML = '<div class="empty-state">No services in this category yet.</div>'; return; }
-    container.innerHTML = list.map(s => {
+    container.innerHTML = list.map((s, idx) => {
         const title = s.Title || s.title || 'Service';
-        const img = safeUrl(s.ImageURL || s.imageurl);
+        const imgs = parseImages(s.ImageURL || s.imageurl);
+        const waMsg = s.WhatsAppText || `Hello Azz Internet Hub, I am interested in ${title}.`;
+        const payload = encodeURIComponent(JSON.stringify({ images: imgs, title, desc: s.Description || '', waText: waMsg, isCrest: false }));
+        const mediaHtml = imgs.length
+            ? `<div class="service-card-media-wrap" onclick="openViewer('${payload}')">
+                 <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" class="service-card-media" loading="lazy" decoding="async">
+                 ${imgs.length > 1 ? `<span class="photo-count-badge"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}
+               </div>`
+            : '';
         return `<article class="service-card reveal">
-            ${img ? `<img src="${img}" alt="${escapeHtml(title)}" class="service-card-media" loading="lazy">` : ''}
+            ${mediaHtml}
             <div class="service-card-top">
                 <div class="service-icon-box"><i class="${escapeHtml(s.Icon || s.icon || 'fa-solid fa-bolt')}"></i></div>
                 ${(s.Price || s.price) ? `<span class="price-tag">${escapeHtml(s.Price || s.price)}</span>` : ''}
@@ -224,13 +301,14 @@ function renderServices() {
             <h3>${escapeHtml(title)}</h3>
             <p>${escapeHtml(s.Description || s.description || '')}</p>
             <div class="card-actions">
-                <a href="${buildWhatsAppUrl(s.WhatsAppText || `Hello Azz Internet Hub, I am interested in ${title}.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-block" onclick="trackWaClick('${escapeHtml(title)}')"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+                <a href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm btn-block" onclick="trackWaClick('${escapeHtml(title)}')"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
             </div>
         </article>`;
     }).join('');
     observeNewReveals(container);
 }
 
+/* ==================== PRODUCTS (FULLSCREEN PHOTO VIEW) ==================== */
 function renderProducts() {
     const container = document.getElementById('products-container');
     if (!container || !STATE.data) return;
@@ -240,11 +318,17 @@ function renderProducts() {
     container.innerHTML = list.map(p => {
         const title = p.Title || p.title || 'Product';
         const price = p.Price || p.price || 'Contact Us';
-        const img = safeUrl(p.ImageURL || p.imageurl);
+        const imgs = parseImages(p.ImageURL || p.imageurl);
+        const waMsg = p.WhatsAppText || `Hello Azz Internet Hub, I want to order: *${title}* (${price}).`;
+        const payload = encodeURIComponent(JSON.stringify({ images: imgs, title: `${title} — ${price}`, desc: p.Description || '', waText: waMsg, isCrest: false }));
         const isVoucher = String(title).toLowerCase().includes('wassce') || String(title).toLowerCase().includes('bece');
-        return `<article class="product-card reveal">
-            <div class="product-media">
-                ${img ? `<img src="${img}" alt="${escapeHtml(title)}" loading="lazy">` : `<div class="product-media-placeholder"><i class="fa-solid ${isVoucher ? 'fa-ticket' : 'fa-bag-shopping'}"></i></div>`}
+        return `<article class="product-card reveal reveal-zoom">
+            <div class="product-media" ${imgs.length ? `onclick="openViewer('${payload}')"` : ''}>
+                ${imgs.length
+                    ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
+                       <span class="media-expand-hint" title="View Fullscreen"><i class="fa-solid fa-expand"></i></span>
+                       ${imgs.length > 1 ? `<span class="photo-count-badge" style="top:12px;right:12px;"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}`
+                    : `<div class="product-media-placeholder"><i class="fa-solid ${isVoucher ? 'fa-ticket' : 'fa-bag-shopping'}"></i></div>`}
                 ${p.Badge ? `<span class="product-badge">${escapeHtml(p.Badge)}</span>` : ''}
             </div>
             <div class="product-body">
@@ -253,7 +337,7 @@ function renderProducts() {
                 <p>${escapeHtml(p.Description || p.description || '')}</p>
                 <div class="product-foot">
                     <span class="product-price">${escapeHtml(price)}</span>
-                    <a href="${buildWhatsAppUrl(p.WhatsAppText || `Hello Azz Internet Hub, I want to order: *${title}* (${price}).`)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" onclick="trackWaClick('${escapeHtml(title)}')"><i class="fa-brands fa-whatsapp"></i> Order</a>
+                    <a href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" onclick="trackWaClick('${escapeHtml(title)}')"><i class="fa-brands fa-whatsapp"></i> Order</a>
                 </div>
             </div>
         </article>`;
@@ -261,6 +345,7 @@ function renderProducts() {
     observeNewReveals(container);
 }
 
+/* ==================== SCHOOLS (STYLISH ENLARGEABLE LOGOS) ==================== */
 function initSchoolSearch() {
     const input = document.getElementById('school-search');
     if (!input || input.dataset.bound) return;
@@ -289,38 +374,62 @@ function renderSchools() {
         const name = sch.Name || sch.name || 'Institution';
         const shortCode = sch.ShortCode || name.split(' ').map(w => w[0]).join('').slice(0, 4).toUpperCase();
         const status = sch.Status || sch.status || 'Upcoming';
-        const img = safeUrl(sch.ImageURL || sch.imageurl);
+        const imgs = parseImages(sch.ImageURL || sch.imageurl);
         const portal = safeUrl(sch.PortalURL || '');
+        const waMsg = sch.WhatsAppText || `Hello Azz Internet Hub, I need assistance applying to *${name}*.`;
+        const crestPayload = encodeURIComponent(JSON.stringify({
+            images: imgs,
+            title: name,
+            desc: `${sch.Category || 'Tertiary'} • Status: ${status} • Deadline: ${sch.Deadline || 'Check Portal'}`,
+            waText: waMsg,
+            isCrest: true
+        }));
         return `<article class="school-card reveal">
             <div class="school-head">
-                <div class="school-crest">${img ? `<img src="${img}" alt="${escapeHtml(name)} crest" loading="lazy">` : `<div class="school-crest-fallback">${escapeHtml(shortCode)}</div>`}</div>
-                <div class="school-info"><h3>${escapeHtml(name)}</h3><div class="school-cat">${escapeHtml(sch.Category || 'Tertiary')}</div></div>
+                <div class="school-crest" ${imgs.length ? `onclick="openViewer('${crestPayload}')" title="Click to enlarge logo"` : ''}>
+                    ${imgs.length ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(name)} crest" loading="lazy" decoding="async">` : `<div class="school-crest-fallback">${escapeHtml(shortCode)}</div>`}
+                </div>
+                <div class="school-info">
+                    <h3>${escapeHtml(name)}</h3>
+                    <div class="school-cat">${escapeHtml(sch.Category || 'Tertiary')}</div>
+                </div>
             </div>
             <div class="school-meta">
                 <span class="status-pill ${getStatusClass(status)}">${escapeHtml(status)}</span>
                 <span><i class="fa-regular fa-calendar" style="margin-right:4px"></i>${escapeHtml(sch.Deadline || 'Check Portal')}</span>
             </div>
             <div class="card-actions">
-                <a href="${buildWhatsAppUrl(sch.WhatsAppText || `Hello Azz Internet Hub, I need assistance applying to *${name}*.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1" onclick="trackWaClick('School: ${escapeHtml(name)}')"><i class="fa-brands fa-whatsapp"></i> Apply Now</a>
-                ${portal ? `<a href="${portal}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="Official Portal"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+                <a href="${buildWhatsAppUrl(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1" onclick="trackWaClick('School: ${escapeHtml(name)}')"><i class="fa-brands fa-whatsapp"></i> Apply Now</a>
+                ${portal ? `<a href="${escapeHtml(portal)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" title="Official Portal"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
             </div>
         </article>`;
     }).join('');
     observeNewReveals(container);
 }
 
+/* ==================== GALLERY (MULTI-PHOTO COMMA SUPPORT) ==================== */
 function renderGallery() {
     const container = document.getElementById('gallery-container');
     if (!container || !STATE.data) return;
     const list = STATE.galleryFilter === 'All' ? STATE.galleryItems : STATE.galleryItems.filter(g => String(g.Category || 'Design').trim() === STATE.galleryFilter);
     if (!list.length) { container.innerHTML = '<div class="empty-state">Our latest HD designs are being uploaded. Check back soon!</div>'; return; }
-    container.innerHTML = list.map((g, idx) => {
+
+    container.innerHTML = list.map(g => {
         const isObj = typeof g === 'object';
-        const img = safeUrl(isObj ? (g.ImageURL || g.imageurl || '') : g);
-        if (!img) return '';
+        const imgs = parseImages(isObj ? (g.ImageURL || g.imageurl || '') : g);
+        if (!imgs.length) return '';
         const title = isObj ? (g.Title || 'Azz Hub Design') : 'Azz Hub Design';
-        return `<div class="gallery-card reveal" onclick="openLightboxByUrl(${idx})">
-            <img src="${img}" alt="${escapeHtml(title)}" loading="lazy">
+        const desc = isObj ? (g.Description || 'Crafted by Azz Internet Hub') : 'Crafted by Azz Internet Hub';
+        const payload = encodeURIComponent(JSON.stringify({
+            images: imgs,
+            title,
+            desc,
+            waText: `Hello Azz Internet Hub, I love this design from your gallery: *${title}*. I would like something similar!`,
+            isCrest: false
+        }));
+        return `<div class="gallery-card reveal reveal-zoom" onclick="openViewer('${payload}')">
+            <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(title)}" loading="lazy" decoding="async">
+            ${imgs.length > 1 ? `<span class="photo-count-badge" style="top:12px;right:12px;z-index:2;"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}
             <div class="gallery-overlay">
                 <span class="g-cat">${escapeHtml(isObj ? (g.Category || 'Design') : 'Gallery')}</span>
                 <h4>${escapeHtml(title)}</h4>
@@ -328,18 +437,19 @@ function renderGallery() {
             </div>
         </div>`;
     }).join('');
-    STATE._filteredGallery = list;
     observeNewReveals(container);
 }
 
+/* ==================== ANNOUNCEMENTS & CUSTOM SECTIONS ==================== */
 function renderAnnouncements(items) {
     const container = document.getElementById('announcements-container');
     if (!container) return;
     if (!items.length) { container.innerHTML = '<div class="empty-state">No live announcements right now.</div>'; return; }
     container.innerHTML = items.map(item => {
-        const img = safeUrl(item.ImageURL || item.imageurl);
+        const imgs = parseImages(item.ImageURL || item.imageurl);
+        const payload = imgs.length ? encodeURIComponent(JSON.stringify({ images: imgs, title: item.Title || 'Update', desc: item.Content || '', waText: `Hello Azz Internet Hub, I have a question about: ${item.Title || ''}`, isCrest: false })) : '';
         return `<article class="news-card reveal">
-            ${img ? `<img src="${img}" alt="${escapeHtml(item.Title || '')}" loading="lazy">` : ''}
+            ${imgs.length ? `<img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(item.Title || '')}" loading="lazy" decoding="async" onclick="openViewer('${payload}')">` : ''}
             <div class="news-meta"><span class="status-pill status-upcoming">${escapeHtml(item.Category || 'Update')}</span><span>${escapeHtml(item.Date || '')}</span></div>
             <h3>${escapeHtml(item.Title || item.title || '')}</h3>
             <p>${escapeHtml(item.Content || item.content || '')}</p>
@@ -363,14 +473,16 @@ function renderCustomSections(items) {
             <div class="container">
                 <div class="section-head reveal"><span class="eyebrow"><i class="fa-solid fa-layer-group"></i> Featured</span><h2>${escapeHtml(secName)}</h2></div>
                 <div class="services-grid">${groups[secName].map(it => {
-                    const img = safeUrl(it.ImageURL), link = safeUrl(it.LinkURL);
+                    const imgs = parseImages(it.ImageURL);
+                    const link = safeUrl(it.LinkURL);
+                    const payload = imgs.length ? encodeURIComponent(JSON.stringify({ images: imgs, title: it.Title || secName, desc: it.Description || '', waText: `Hello Azz Internet Hub, I want to ask about ${it.Title || secName}.`, isCrest: false })) : '';
                     return `<article class="service-card reveal">
-                        ${img ? `<img src="${img}" alt="${escapeHtml(it.Title || '')}" class="service-card-media" loading="lazy">` : ''}
+                        ${imgs.length ? `<div class="service-card-media-wrap" onclick="openViewer('${payload}')"><img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(it.Title || '')}" class="service-card-media" loading="lazy" decoding="async">${imgs.length > 1 ? `<span class="photo-count-badge"><i class="fa-solid fa-images"></i> ${imgs.length}</span>` : ''}</div>` : ''}
                         ${it.Badge ? `<span class="price-tag" style="align-self:flex-start;margin-bottom:10px;">${escapeHtml(it.Badge)}</span>` : ''}
                         <h3>${escapeHtml(it.Title || '')}</h3>
-                        ${it.Subtitle ? `<p style="color:var(--cobalt-600);font-weight:600;margin-bottom:6px;flex-grow:0">${escapeHtml(it.Subtitle)}</p>` : ''}
+                        ${it.Subtitle ? `<p style="color:var(--cobalt-600);font-weight:700;margin-bottom:6px;flex-grow:0">${escapeHtml(it.Subtitle)}</p>` : ''}
                         <p>${escapeHtml(it.Description || '')}</p>
-                        ${link ? `<div class="card-actions"><a href="${link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-block">${escapeHtml(it.ButtonText || 'Learn More')}</a></div>` : ''}
+                        ${link ? `<div class="card-actions"><a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm btn-block">${escapeHtml(it.ButtonText || 'Learn More')}</a></div>` : ''}
                     </article>`;
                 }).join('')}</div>
             </div>
@@ -378,35 +490,76 @@ function renderCustomSections(items) {
     observeNewReveals(wrapper);
 }
 
+/* ==================== UNIFIED MULTI-PHOTO & CREST LIGHTBOX ==================== */
 function initLightbox() {
     const lb = document.getElementById('lightbox');
     if (!lb) return;
     document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev')?.addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lb-next')?.addEventListener('click', () => stepLightbox(1));
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
 }
 
-window.openLightboxByUrl = function(idx) {
-    const item = (STATE._filteredGallery || STATE.galleryItems || [])[idx];
-    if (!item) return;
-    const isObj = typeof item === 'object';
-    const img = safeUrl(isObj ? (item.ImageURL || item.imageurl || '') : item);
-    if (!img) return;
-    const title = isObj ? (item.Title || 'Azz Hub Design') : 'Azz Hub Design';
-    document.getElementById('lightbox-img').src = img;
-    document.getElementById('lightbox-title').textContent = title;
-    document.getElementById('lightbox-desc').textContent = (isObj && item.Description) || 'Crafted by Azz Internet Hub';
-    const waBtn = document.getElementById('lightbox-wa');
-    if (waBtn) waBtn.href = buildWhatsAppUrl(`Hello Azz Internet Hub, I love this design from your gallery: *${title}*. I would like something similar!`);
+window.openViewer = function(encoded) {
+    let data;
+    try { data = JSON.parse(decodeURIComponent(encoded)); } catch (_) { return; }
+    if (!data.images || !data.images.length) return;
+    LB.images = data.images;
+    LB.index = 0;
+    LB.title = data.title || 'Preview';
+    LB.desc = data.desc || 'Azz Internet Hub';
+    LB.waText = data.waText || 'Hello Azz Internet Hub, I need more details.';
+    LB.isCrest = !!data.isCrest;
+    renderLightboxFrame();
     document.getElementById('lightbox').classList.add('open');
     document.body.style.overflow = 'hidden';
 };
+
+function stepLightbox(delta) {
+    if (LB.images.length <= 1) return;
+    LB.index = (LB.index + delta + LB.images.length) % LB.images.length;
+    renderLightboxFrame();
+}
+
+function renderLightboxFrame() {
+    const wrap = document.getElementById('lightbox-img-wrap');
+    const imgEl = document.getElementById('lightbox-img');
+    const prev = document.getElementById('lb-prev');
+    const next = document.getElementById('lb-next');
+    const thumbs = document.getElementById('lb-thumbs');
+
+    wrap.classList.toggle('crest-mode', LB.isCrest);
+    imgEl.src = LB.images[LB.index];
+    document.getElementById('lightbox-title').textContent = LB.title;
+    document.getElementById('lightbox-desc').textContent = LB.desc;
+    document.getElementById('lightbox-wa').href = buildWhatsAppUrl(LB.waText);
+
+    const multi = LB.images.length > 1;
+    if (prev) prev.style.display = multi ? 'flex' : 'none';
+    if (next) next.style.display = multi ? 'flex' : 'none';
+    if (thumbs) {
+        if (multi) {
+            thumbs.style.display = 'flex';
+            thumbs.innerHTML = LB.images.map((src, i) => `<img src="${escapeHtml(src)}" class="${i === LB.index ? 'active' : ''}" onclick="LB.index=${i};renderLightboxFrame();">`).join('');
+        } else {
+            thumbs.style.display = 'none';
+            thumbs.innerHTML = '';
+        }
+    }
+}
 
 function closeLightbox() {
     document.getElementById('lightbox')?.classList.remove('open');
     document.body.style.overflow = '';
 }
 
+/* ==================== FORMS & MARQUEE ==================== */
 function initLeadForm() {
     const form = document.getElementById('lead-form');
     const feedback = document.getElementById('form-feedback');
@@ -450,7 +603,7 @@ function initSmsForm() {
         e.preventDefault();
         const btn = document.getElementById('sms-submit-btn');
         btn.disabled = true;
-        feedback.style.color = '#E2EBFF';
+        feedback.style.color = '#FFFFFF';
         feedback.textContent = 'Subscribing you to SMS alerts...';
         try {
             await fetch(CONFIG.API_URL, {
@@ -463,7 +616,7 @@ function initSmsForm() {
                     interest: document.getElementById('sms-interest').value
                 })
             });
-            feedback.style.color = '#6EE7B7';
+            feedback.style.color = '#FFCA28';
             feedback.textContent = 'Subscribed! Watch your SMS inbox for updates.';
             form.reset();
         } catch (_) {
