@@ -414,8 +414,8 @@ button { font-family: inherit; }
     box-shadow: var(--shadow-xs);
 }
 .service-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-md); border-top-color: var(--cobalt-600); border-color: #B4CBFF; }
-.service-card-media-wrap { position: relative; cursor: zoom-in; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 16px; }
-.service-card-media { width: 100%; height: 170px; object-fit: cover; transition: transform 0.5s var(--ease-expo); }
+.service-card-media-wrap { position: relative; cursor: zoom-in; border-radius: var(--radius-md); overflow: hidden; margin-bottom: 16px; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.service-card-media { width: 100%; height: 170px; object-fit: cover; display: block; pointer-events: none; transition: transform 0.5s var(--ease-expo); }
 .service-card-media-wrap:hover .service-card-media { transform: scale(1.06); }
 .photo-count-badge { position: absolute; top: 10px; right: 10px; background: rgba(3,11,36,0.82); color: #FFFFFF; font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: var(--radius-full); }
 .service-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
@@ -447,8 +447,11 @@ button { font-family: inherit; }
     justify-content: center;
     overflow: hidden;
     cursor: zoom-in;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
 }
-.product-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease-expo); }
+.product-media img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 0.55s var(--ease-expo); }
 .product-media:hover img { transform: scale(1.08); }
 .media-expand-hint {
     position: absolute;
@@ -503,9 +506,12 @@ button { font-family: inherit; }
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    cursor: pointer;
+    cursor: zoom-in;
     position: relative;
     overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
     transition: transform 0.32s var(--ease-expo), border-color 0.2s, box-shadow 0.25s;
 }
 .school-crest:hover {
@@ -513,7 +519,7 @@ button { font-family: inherit; }
     border-color: var(--cobalt-600);
     box-shadow: 0 12px 24px -6px rgba(13, 71, 227, 0.32);
 }
-.school-crest img { width: 100%; height: 100%; object-fit: contain; }
+.school-crest img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .school-crest-fallback { font-family: var(--font-display); font-weight: 800; font-size: 0.94rem; color: #FFFFFF; background: var(--navy-900); width: 100%; height: 100%; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
 .school-info h3 { font-family: var(--font-display); font-size: 1.02rem; font-weight: 800; color: var(--navy-900); line-height: 1.25; }
 .school-cat { font-size: 0.78rem; color: var(--ink-muted); margin-top: 2px; font-weight: 600; }
@@ -526,9 +532,9 @@ button { font-family: inherit; }
 
 /* ==================== GALLERY ==================== */
 .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 20px; }
-.gallery-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-950); aspect-ratio: 4 / 3; cursor: zoom-in; box-shadow: var(--shadow-sm); border: 2px solid #FFFFFF; transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo); }
+.gallery-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: var(--navy-950); aspect-ratio: 4 / 3; cursor: zoom-in; box-shadow: var(--shadow-sm); border: 2px solid #FFFFFF; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; transition: transform 0.35s var(--ease-expo), box-shadow 0.35s var(--ease-expo); }
 .gallery-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
-.gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-expo); }
+.gallery-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; transition: transform 0.6s var(--ease-expo); }
 .gallery-card:hover img { transform: scale(1.08); }
 .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(3,11,36,0.92) 100%); padding: 18px; display: flex; flex-direction: column; justify-content: flex-end; color: #FFFFFF; }
 .gallery-overlay .g-cat { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold-400); margin-bottom: 3px; }
@@ -538,7 +544,7 @@ button { font-family: inherit; }
 /* ==================== NEWS & SMS BAND ==================== */
 .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
 .news-card { background: #FFFFFF; border: 1.5px solid var(--border); border-left: 4px solid var(--cobalt-600); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-xs); }
-.news-card img { width: 100%; height: 165px; object-fit: cover; border-radius: var(--radius-md); cursor: zoom-in; }
+.news-card img { width: 100%; height: 165px; object-fit: cover; border-radius: var(--radius-md); cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .news-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.78rem; color: var(--ink-muted); font-weight: 600; }
 .news-card h3 { font-family: var(--font-display); font-size: 1.12rem; font-weight: 800; color: var(--navy-900); }
 .news-card p { font-size: 0.91rem; color: var(--ink-secondary); }
@@ -595,38 +601,74 @@ button { font-family: inherit; }
     align-items: center;
     justify-content: center;
     padding: 24px;
+    cursor: zoom-out;
     transition: opacity 0.28s ease;
 }
 .lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox-box {
-    max-width: 960px;
+    max-width: min(1040px, 95vw);
     width: 100%;
+    max-height: 94vh;
+    display: flex;
+    flex-direction: column;
     background: var(--navy-900);
     border: 2px solid rgba(245, 183, 0, 0.38);
     border-radius: var(--radius-xl);
     overflow: hidden;
     box-shadow: 0 36px 90px rgba(0, 0, 0, 0.6);
-    transform: scale(0.88) translateY(14px);
+    transform: scale(0.86) translateY(14px);
     opacity: 0;
-    transition: transform 0.36s var(--ease-expo), opacity 0.26s ease;
+    transition: transform 0.34s var(--ease-expo), opacity 0.25s ease;
 }
 .lightbox.open .lightbox-box { transform: scale(1) translateY(0); opacity: 1; }
+.lightbox::after {
+    content: "Click anywhere to exit";
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(5, 19, 59, 0.88);
+    color: #F5B700;
+    border: 1px solid rgba(245, 183, 0, 0.45);
+    padding: 5px 15px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 3006;
+}
+.lightbox.open::after { opacity: 1; }
 .lightbox-img-wrap {
     position: relative;
     background: #02081B;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 260px;
-    max-height: 68vh;
+    min-height: 240px;
+    max-height: 76vh;
+    padding: 10px;
     overflow: hidden;
+    cursor: zoom-out;
 }
 .lightbox-img-wrap.crest-mode {
     background: #FFFFFF;
-    padding: 36px;
+    padding: 32px;
 }
-.lightbox-img-wrap img { max-height: 64vh; width: auto; max-width: 100%; object-fit: contain; transition: transform 0.3s var(--ease-expo); }
-.lightbox-img-wrap.crest-mode img { max-height: 300px; }
+.lightbox-img-wrap img {
+    max-height: 72vh;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    cursor: zoom-out;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.32s var(--ease-expo);
+}
+.lightbox-img-wrap.crest-mode img { max-height: 340px; }
 .lb-nav {
     position: absolute;
     top: 50%;
