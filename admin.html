@@ -1,1410 +1,2074 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Portal | Azz Internet Hub</title>
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#05133B">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Admin Dashboard | Kpembe M/A JHS</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --primary-orange: #e65100;
+  --primary-orange-hover: #c63f00;
+  --primary-orange-light: rgba(230,81,0,0.08);
+  --admin-bg: #f1f5f9;
+  --admin-card-bg: #ffffff;
+  --admin-border: #e2e8f0;
+  --admin-text-main: #0f172a;
+  --admin-text-muted: #64748b;
+  --admin-shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --admin-shadow-md: 0 8px 20px -4px rgba(15,23,42,0.08);
+  --admin-radius: 16px;
+  --admin-radius-inner: 12px;
+  --admin-transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  background: var(--admin-bg);
+  color: var(--admin-text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  padding-bottom: 40px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+header {
+  display: block;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--admin-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0.85rem 1rem;
+}
+.admin-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: 0.75rem;
+}
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.school-logo {
+  width: 44px; height: 44px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+  padding: 3px;
+  border: 1px solid var(--admin-border);
+}
+.brand-text h1 { font-size: 1.1rem; font-weight: 800; margin: 0; }
+.brand-text p { font-size: 0.72rem; color: var(--admin-text-muted); margin: 0; }
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem 0.9rem;
+  width: 100%;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--primary-orange);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.7rem 1.25rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: var(--admin-transition);
+  box-shadow: 0 2px 6px rgba(230,81,0,0.25);
+}
+.btn:hover { background: var(--primary-orange-hover); transform: translateY(-1px); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.btn-sm { padding: 0.45rem 0.9rem; font-size: 0.82rem; border-radius: 10px; }
+.btn.is-loading { pointer-events: none; opacity: 0.8; }
+.btn.is-loading::after {
+  content: "";
+  width: 14px; height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+.admin-tabs-nav {
+  display: flex;
+  gap: 0.4rem;
+  background: #fff;
+  padding: 0.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--admin-border);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.admin-tabs-nav::-webkit-scrollbar { display: none; }
+.admin-tab-btn {
+  flex: 1;
+  min-width: max-content;
+  background: transparent;
+  border: none;
+  padding: 0.7rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--admin-text-muted);
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--admin-transition);
+}
+.admin-tab-btn.active {
+  background: var(--primary-orange-light);
+  color: var(--primary-orange);
+  font-weight: 700;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    <style>
-        :root {
-            --navy-950: #030C26;
-            --navy-900: #05133B;
-            --navy-800: #0A1E5A;
-            --cobalt-600: #0D47E3;
-            --cobalt-500: #1D5BFF;
-            --cobalt-50: #EEF3FF;
-            --gold-500: #F5B700;
-            --gold-50: #FFF9E6;
-            --canvas: #F4F6FB;
-            --surface: #FFFFFF;
-            --border: #D9E1F0;
-            --ink: #0B1228;
-            --muted: #5F6C8A;
-            --success: #059669;
-            --success-bg: #ECFDF5;
-            --danger: #DC2626;
-            --danger-bg: #FEF2F2;
-            --warning: #B45309;
-            --warning-bg: #FFFBEB;
-        }
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--canvas);
-            color: var(--ink);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
-        }
+.admin-card {
+  background: var(--admin-card-bg);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  padding: 1.4rem;
+  box-shadow: var(--admin-shadow-md);
+  margin-bottom: 1.5rem;
+  max-width: 100%;
+}
+.admin-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.35rem; }
 
-        /* LOGIN SCREEN (Bold solid-color architectural style) */
-        .login-wrap {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            background: var(--navy-900);
-            position: relative;
-            overflow: hidden;
-        }
-        .login-wrap::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            right: -12%;
-            width: 55%;
-            height: 100%;
-            background: var(--cobalt-600);
-            transform: skewX(-14deg);
-            border-left: 6px solid var(--gold-500);
-            pointer-events: none;
-        }
-        .login-card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 430px;
-            background: #FFFFFF;
-            border-radius: 22px;
-            padding: 36px 32px;
-            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
-            border-top: 5px solid var(--gold-500);
-        }
-        .login-head { text-align: center; margin-bottom: 24px; }
-        .login-head svg { width: 66px; height: 66px; margin: 0 auto 12px; display: block; }
-        .login-head h1 { font-family: 'Outfit', sans-serif; font-size: 1.6rem; color: var(--navy-900); }
-        .login-head p { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
+.form-group { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.form-group label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--admin-text-muted);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.admin-card input,
+.admin-card select,
+.admin-card textarea,
+#manageSearchInput {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--admin-border);
+  border-radius: var(--admin-radius-inner);
+  background: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--admin-transition);
+  font-family: inherit;
+}
+.admin-card input:focus,
+.admin-card select:focus,
+.admin-card textarea:focus {
+  background: #fff;
+  border-color: var(--primary-orange);
+  box-shadow: 0 0 0 3px var(--primary-orange-light);
+}
+.grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; }
 
-        /* LAYOUT SHELL */
-        .app-shell { display: none; min-height: 100vh; }
-        .app-shell.active { display: grid; grid-template-columns: 260px 1fr; }
+.subject-rows-header { display: none; }
+.subject-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  background: #f8fafc;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--admin-border);
+  margin-bottom: 0.8rem;
+}
+.subject-row input { background: #fff !important; }
+.remove-btn {
+  background: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+}
+.remove-btn:hover { background: #ef4444; color: #fff; }
+.subject-row.mock-mode .sub-ca { display: none; }
 
-        .sidebar {
-            background: var(--navy-900);
-            color: #FFFFFF;
-            padding: 20px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-            position: sticky;
-            top: 0;
-            height: 100vh;
-            overflow-y: auto;
-            border-right: 3px solid var(--gold-500);
-        }
-        .side-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 6px 10px 18px;
-            margin-bottom: 8px;
-            border-bottom: 1px solid rgba(255,255,255,0.12);
-        }
-        .side-brand svg { width: 38px; height: 38px; flex-shrink: 0; }
-        .side-brand strong { font-family: 'Outfit', sans-serif; font-size: 0.96rem; display: block; }
-        .side-brand span { font-size: 0.68rem; color: var(--gold-500); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.manage-item-card {
+  background: #f8fafc;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 1.1rem;
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
 
-        .nav-label {
-            font-size: 0.67rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(203, 216, 255, 0.55);
-            padding: 12px 12px 4px;
-            font-weight: 700;
-        }
-        .nav-btn {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            width: 100%;
-            text-align: left;
-            padding: 10px 12px;
-            border-radius: 10px;
-            border: none;
-            background: transparent;
-            color: rgba(226, 236, 255, 0.86);
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.16s, color 0.16s, transform 0.16s;
-        }
-        .nav-btn i { width: 18px; text-align: center; opacity: 0.88; }
-        .nav-btn:hover { background: rgba(255,255,255,0.1); color: #FFFFFF; transform: translateX(2px); }
-        .nav-btn.active { background: var(--cobalt-600); color: #FFFFFF; box-shadow: inset 3px 0 0 var(--gold-500); }
-        .side-footer {
-            margin-top: auto;
-            padding-top: 14px;
-            border-top: 1px solid rgba(255,255,255,0.12);
-            font-size: 0.8rem;
-        }
-        .user-chip {
-            padding: 10px 12px;
-            border-radius: 10px;
-            background: rgba(255,255,255,0.08);
-            margin-bottom: 8px;
-        }
-        .user-chip strong { display: block; color: #FFFFFF; }
-        .user-chip span { font-size: 0.72rem; color: var(--gold-500); font-weight: 800; letter-spacing: 0.04em; }
+.ranking-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem auto 0;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--admin-border);
+}
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+  margin: 0 auto;
+  font-size: 0.82rem;
+}
+.ranking-table th,
+.ranking-table td {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.4rem;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ranking-table th {
+  background: #f1f5f9;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #475569;
+}
+.ranking-table td:nth-child(2) { text-align: left; font-weight: 600; }
+.ranking-header { text-align: center; margin-bottom: 1.2rem; }
+.ranking-header h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 0.3rem; }
+.ranking-header h3 { font-size: 1rem; font-weight: 700; margin: 0.4rem 0; }
+.ranking-header p { font-size: 0.85rem; color: var(--admin-text-muted); margin: 0.15rem 0; }
 
-        /* MAIN AREA */
-        .main-area { display: flex; flex-direction: column; min-width: 0; }
-        .topbar {
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--border);
-            padding: 14px 24px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            position: sticky;
-            top: 0;
-            z-index: 20;
-        }
-        .topbar h2 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: var(--navy-900); }
-        .mobile-menu-btn { display: none; border: 1px solid var(--border); background: #fff; padding: 8px 11px; border-radius: 8px; cursor: pointer; }
-        .content { padding: 24px; max-width: 1280px; width: 100%; margin: 0 auto; }
+/* Batch Report Card Preview Styles */
+.batch-report-page {
+  margin-bottom: 1.75rem;
+}
+.batch-report-page:last-child {
+  margin-bottom: 0;
+}
+/* Centered Stacked Report Header (Logo on top) */
+.report-top-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+.report-school-info {
+  text-align: center;
+}
+.batch-report-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.batch-report-table th,
+.batch-report-table td {
+  padding: 0.46rem 0.42rem;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid #334155;
+  font-size: 0.82rem;
+  color: #111827;
+}
+.batch-report-table thead tr:first-child th { border-top: none; }
+.batch-report-table th:first-child,
+.batch-report-table td:first-child { border-left: none; }
+.batch-report-table th:last-child,
+.batch-report-table td:last-child { border-right: none; }
+.batch-report-table tbody tr:last-child td { border-bottom: none; }
+.batch-report-table th {
+  background: #f8fafc;
+  font-weight: 800;
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+.batch-report-table td.sub-name-cell,
+.batch-report-table th:first-child {
+  text-align: left;
+  padding-left: 0.65rem;
+  font-weight: 700;
+}
+.batch-report-table td.remark-cell {
+  text-align: left;
+  padding-left: 0.5rem;
+  font-weight: 600;
+}
 
-        /* CARDS & KPIS */
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
-        }
-        .kpi-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-top: 3px solid var(--cobalt-600);
-            border-radius: 14px;
-            padding: 20px;
-        }
-        .kpi-card span { font-size: 0.76rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-        .kpi-card strong { display: block; font-family: 'Outfit', sans-serif; font-size: 1.9rem; color: var(--navy-900); margin-top: 6px; }
-        .kpi-card small { font-size: 0.78rem; color: var(--cobalt-600); font-weight: 600; }
+.sms-admin-hero {
+  background: linear-gradient(135deg, #e65100, #0f172a);
+  color: #fff;
+  border-radius: var(--admin-radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.sms-admin-hero h2 { font-size: 1.4rem; margin-bottom: 0.3rem; }
+.sms-admin-hero p { opacity: 0.85; font-size: 0.9rem; }
+.sms-stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.25rem;
+}
+.sms-stat {
+  background: #fff;
+  border: 1px solid var(--admin-border);
+  border-radius: 12px;
+  padding: 0.9rem;
+  text-align: center;
+}
+.sms-stat strong { display: block; font-size: 1.4rem; color: var(--primary-orange); }
+.sms-stat span { font-size: 0.75rem; color: var(--admin-text-muted); }
+.subscriber-table-wrapper { overflow-x: auto; }
+.subscriber-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  font-size: 0.82rem;
+}
+.subscriber-table th,
+.subscriber-table td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--admin-border);
+  text-align: left;
+}
+.subscriber-table th {
+  background: #f8fafc;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--admin-text-muted);
+}
+.badge {
+  display: inline-flex;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.badge-active { background: #dcfce7; color: #166534; }
+.badge-student { background: #dbeafe; color: #1d4ed8; }
+.badge-parent { background: #fef3c7; color: #92400e; }
+.badge-teacher { background: #f3e8ff; color: #6b21a8; }
+.badge-general { background: #f1f5f9; color: #475569; }
 
-        .panel {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 22px;
-            margin-bottom: 20px;
-        }
-        .panel-head {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .panel-head h3 { font-family: 'Outfit', sans-serif; font-size: 1.08rem; color: var(--navy-900); display: flex; align-items: center; gap: 8px; }
+footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--admin-text-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid var(--admin-border);
+  background: #fff;
+  margin-top: 2rem;
+}
 
-        /* DIAGNOSTIC / STATUS BOX */
-        .status-box {
-            padding: 12px 15px;
-            border-radius: 12px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            border: 1px solid var(--border);
-            background: var(--canvas);
-            color: var(--ink);
-            margin-top: 12px;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-        .status-box.ok { background: var(--success-bg); border-color: #A7F3D0; color: #065F46; }
-        .status-box.err { background: var(--danger-bg); border-color: #FECACA; color: #991B1B; }
-        .status-box.warn { background: var(--warning-bg); border-color: #FDE68A; color: #92400E; }
+/* ==================== PRINT STYLES ==================== */
+@page rankingLandscape {
+  size: A4 landscape;
+  margin: 8mm;
+}
+@page batchPortrait {
+  size: A4 portrait;
+  margin: 7mm 8mm;
+}
 
-        .helper-note {
-            font-size: 0.78rem;
-            color: var(--muted);
-            margin-top: 6px;
-            line-height: 1.45;
-        }
+@media print {
+  html,
+  body {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    background: #fff !important;
+    background-image: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 
-        /* BAR CHART */
-        .bar-chart {
-            display: flex;
-            align-items: flex-end;
-            gap: 10px;
-            height: 170px;
-            padding: 16px 6px 0;
-            border-bottom: 1px solid var(--border);
-        }
-        .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 6px; }
-        .bar-fill {
-            width: 100%;
-            max-width: 38px;
-            min-height: 6px;
-            border-radius: 6px 6px 0 0;
-            background: var(--cobalt-600);
-            transition: height 0.4s ease;
-        }
-        .bar-val { font-size: 0.7rem; font-weight: 700; color: var(--navy-900); }
-        .bar-lbl { font-size: 0.68rem; color: var(--muted); white-space: nowrap; }
+  header,
+  footer,
+  #adminLoginOverlay,
+  .admin-tabs-nav,
+  .no-print,
+  #tab-staff,
+  #tab-news,
+  #tab-sms,
+  #tab-feedback {
+    display: none !important;
+  }
 
-        /* FORMS & BUTTONS */
-        .form-group { margin-bottom: 14px; }
-        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--navy-900); margin-bottom: 5px; }
-        .form-group input, .form-group select, .form-group textarea {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1.5px solid var(--border);
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            background: #F8FAFE;
-            outline: none;
-            transition: border-color 0.16s, background 0.16s;
-        }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-            border-color: var(--cobalt-600);
-            background: #FFFFFF;
-        }
-        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  main.container {
+    display: block !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 18px;
-            border-radius: 10px;
-            border: 1px solid transparent;
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-decoration: none;
-            transition: all 0.16s;
-        }
-        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-        .btn-primary { background: var(--cobalt-600); color: #FFFFFF; }
-        .btn-primary:hover { background: var(--cobalt-500); }
-        .btn-navy { background: var(--navy-900); color: #FFFFFF; }
-        .btn-navy:hover { background: var(--navy-800); }
-        .btn-gold { background: var(--gold-500); color: var(--navy-900); }
-        .btn-outline { background: #FFFFFF; border-color: var(--border); color: var(--navy-900); }
-        .btn-outline:hover { background: var(--cobalt-50); border-color: var(--cobalt-600); }
-        .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #FECACA; }
-        .btn-danger:hover { background: #FEE2E2; }
-        .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
-        .btn-block { width: 100%; }
+  /* ---- MODE 1: RANKING SHEET (A4 LANDSCAPE) ---- */
+  body:not(.printing-batch-reports) #tab-results > .admin-card:not(#rankingCard),
+  body:not(.printing-batch-reports) #rankingCard > h3,
+  body:not(.printing-batch-reports) #rankingCard > p,
+  body:not(.printing-batch-reports) #rankingCard > div:not(#rankingPreview) {
+    display: none !important;
+  }
+  body:not(.printing-batch-reports) #rankingCard {
+    page: rankingLandscape;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+  body:not(.printing-batch-reports) #rankingPreview {
+    margin-top: 0 !important;
+  }
+  body:not(.printing-batch-reports) #rankingPrintArea {
+    width: 100% !important;
+    max-width: 281mm !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    border: none !important;
+    background: #fff !important;
+  }
+  .ranking-table-wrapper {
+    overflow: visible !important;
+    border: none !important;
+    margin: 0 auto !important;
+  }
+  .ranking-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    font-size: 8.5pt !important;
+    border-collapse: collapse !important;
+  }
+  .ranking-table th,
+  .ranking-table td {
+    padding: 4px 3px !important;
+    border: 1px solid #999 !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+  }
+  .ranking-table td:nth-child(2) {
+    text-align: left !important;
+    white-space: normal !important;
+  }
+  .ranking-table thead { display: table-header-group; }
+  .ranking-table tr { page-break-inside: avoid; }
+  .ranking-header { page-break-after: avoid; }
 
-        /* TABLES */
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-        th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-        th { background: var(--canvas); font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 800; }
-        .thumb-wrap { display: inline-flex; align-items: center; gap: 6px; }
-        td img.thumb { width: 44px; height: 44px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+  /* ---- MODE 2: BATCH CLASS REPORT CARDS (STRICTLY 1 A4 PORTRAIT PAGE EACH) ---- */
+  body.printing-batch-reports #tab-results > .admin-card:not(#batchReportsCard),
+  body.printing-batch-reports #batchReportsCard > h3,
+  body.printing-batch-reports #batchReportsCard > p,
+  body.printing-batch-reports #batchReportsCard > div:not(#batchReportsPreview) {
+    display: none !important;
+  }
+  body.printing-batch-reports #batchReportsCard {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+  body.printing-batch-reports #batchReportsPreview,
+  body.printing-batch-reports #batchReportsArea {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-batch-reports .batch-report-page {
+    page: batchPortrait;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  body.printing-batch-reports .batch-report-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  body.printing-batch-reports .kpembe-report-frame {
+    border: 2px solid #000000 !important;
+    border-radius: 14px !important;
+    padding: 5.5mm 8mm 4.5mm !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    display: block !important;
+    background: #ffffff !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+  body.printing-batch-reports .results-header {
+    margin-bottom: 2.5mm !important;
+  }
+  body.printing-batch-reports .report-top-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 2mm !important;
+    margin-bottom: 1.5mm !important;
+  }
+  body.printing-batch-reports .report-school-info {
+    text-align: center !important;
+  }
+  body.printing-batch-reports .report-logo {
+    height: 46px !important;
+    width: 46px !important;
+    margin: 0 auto !important;
+  }
+  body.printing-batch-reports .report-school-info h2 {
+    font-size: 13.5pt !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+  }
+  body.printing-batch-reports .report-school-info p {
+    font-size: 8pt !important;
+    margin: 1px 0 0 !important;
+  }
+  body.printing-batch-reports .pupil-report-badge {
+    background: #1f2937 !important;
+    color: #fff !important;
+    font-size: 8.5pt !important;
+    padding: 3px 18px !important;
+    margin: 1.5mm auto 0 !important;
+  }
+  body.printing-batch-reports .kpembe-meta-lines {
+    font-size: 9pt !important;
+    line-height: 1.25 !important;
+    gap: 2.2mm !important;
+    margin-bottom: 2.5mm !important;
+  }
+  body.printing-batch-reports .report-box {
+    margin: 0 !important;
+  }
+  body.printing-batch-reports .table-responsive {
+    overflow: visible !important;
+  }
+  body.printing-batch-reports .batch-report-table th {
+    padding: 4px 4px !important;
+    font-size: 7.8pt !important;
+    line-height: 1.2 !important;
+    background: #f1f5f9 !important;
+    border: 1px solid #333 !important;
+  }
+  body.printing-batch-reports .batch-report-table td {
+    padding: 4.5px 5px !important;
+    font-size: 8.8pt !important;
+    line-height: 1.2 !important;
+    border: 1px solid #333 !important;
+  }
+  body.printing-batch-reports .batch-report-table td.sub-name-cell,
+  body.printing-batch-reports .batch-report-table th:first-child,
+  body.printing-batch-reports .batch-report-table td.remark-cell {
+    text-align: left !important;
+    padding-left: 7px !important;
+  }
+  body.printing-batch-reports .report-score-strip {
+    margin: 2.5mm 0 2mm !important;
+    padding: 4px 8px !important;
+    font-size: 8.8pt !important;
+  }
+  body.printing-batch-reports .kpembe-bottom-lines {
+    font-size: 8.8pt !important;
+    line-height: 1.28 !important;
+    gap: 2.4mm !important;
+    margin-top: 1.5mm !important;
+  }
+  body.printing-batch-reports .field-dots {
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+  body.printing-batch-reports .report-signature {
+    margin-top: 4mm !important;
+    margin-bottom: 1.5mm !important;
+  }
+  body.printing-batch-reports .signature-line {
+    height: 10mm !important;
+  }
+  body.printing-batch-reports .key-to-grades-compact {
+    margin-top: 2mm !important;
+    padding-top: 1.5mm !important;
+    font-size: 6.5pt !important;
+    line-height: 1.2 !important;
+  }
+}
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 3px 10px;
-            border-radius: 99px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            background: var(--cobalt-50);
-            color: var(--cobalt-600);
-        }
-        .badge.ok { background: var(--success-bg); color: var(--success); }
-        .badge.warn { background: var(--warning-bg); color: var(--warning); }
-        .badge.err { background: var(--danger-bg); color: var(--danger); }
-        .badge.gold { background: var(--gold-50); color: #92600A; border: 1px solid #FDE68A; }
-
-        .toast {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            background: var(--navy-900);
-            color: #FFFFFF;
-            padding: 12px 18px;
-            border-radius: 12px;
-            border-left: 4px solid var(--gold-500);
-            font-size: 0.88rem;
-            font-weight: 600;
-            box-shadow: 0 16px 36px rgba(0,0,0,0.3);
-            z-index: 9999;
-            display: none;
-        }
-        .toast.show { display: block; }
-        .owner-only { display: none; }
-        body.role-OWNER .owner-only { display: flex; }
-        body.role-OWNER .owner-only-block { display: block; }
-        .owner-only-block { display: none; }
-
-        .view { display: none; }
-        .view.active { display: block; }
-
-        @media (max-width: 900px) {
-            .app-shell.active { grid-template-columns: 1fr; }
-            .sidebar {
-                position: fixed;
-                left: -270px;
-                top: 0;
-                z-index: 100;
-                width: 260px;
-                transition: left 0.25s ease;
-            }
-            .sidebar.open { left: 0; }
-            .mobile-menu-btn { display: inline-flex; }
-        }
-    </style>
+@media (min-width: 640px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .sms-stat-grid { grid-template-columns: repeat(5, 1fr); }
+  .subject-rows-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 48px;
+    gap: 0.8rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--admin-text-muted);
+    text-transform: uppercase;
+  }
+  .subject-row {
+    grid-template-columns: 2fr 1fr 1fr 48px;
+    align-items: center;
+  }
+  .subject-row.mock-mode { grid-template-columns: 2fr 1fr 48px; }
+  .remove-btn { width: auto; }
+}
+@media (min-width: 900px) {
+  .container { padding: 2rem 1.5rem; }
+  .admin-card { padding: 1.8rem; }
+  .brand-text h1 { font-size: 1.25rem; }
+}
+</style>
 </head>
 <body>
 
-    <!-- LOGIN SCREEN -->
-    <div id="login-screen" class="login-wrap">
-        <div class="login-card">
-            <div class="login-head">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="49" fill="#05133B"/>
-                    <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-                    <path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-                    <path d="M44 36 Q50 30 56 36" fill="none" stroke="#F5B700" stroke-width="2.6" stroke-linecap="round"/>
-                    <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30">AiH</text>
-                    <text x="50" y="75" text-anchor="middle" fill="#CBD8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.7">AZZ INTERNET HUB</text>
-                </svg>
-                <h1>Admin Portal</h1>
-                <p>Protected access for Zaroo &amp; Team</p>
+<!-- ==================== ADMIN LOGIN OVERLAY ==================== -->
+<div id="adminLoginOverlay" style="
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+">
+  <div style="
+    background: white;
+    border-radius: 20px;
+    padding: 2.2rem 1.8rem;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+  ">
+    <div style="text-align:center; margin-bottom: 1.8rem;">
+      <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">🔒</div>
+      <h2 style="margin:0; font-size:1.35rem; font-weight:800; color:#0f172a;">Admin Login</h2>
+      <p style="margin:0.4rem 0 0; color:#64748b; font-size:0.9rem;">Enter the admin password to continue</p>
+    </div>
+
+    <div class="form-group">
+      <label style="font-size:0.8rem; font-weight:700; color:#64748b;">Password</label>
+      <input type="password" id="adminPasswordInput" placeholder="Enter admin password"
+             style="width:100%; padding:0.9rem 1rem; border:1.5px solid #e2e8f0; border-radius:12px; font-size:1rem; margin-top:0.4rem;">
+    </div>
+
+    <button id="adminLoginBtn" class="btn" style="width:100%; margin-top:1.2rem; padding:0.95rem;">
+      Unlock Admin Panel
+    </button>
+
+    <p id="loginError" style="color:#dc2626; font-size:0.85rem; text-align:center; margin-top:1rem; display:none;"></p>
+  </div>
+</div>
+
+<header>
+  <div class="admin-nav-bar">
+    <div class="brand">
+      <img src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="Logo" class="school-logo">
+      <div class="brand-text">
+        <h1>Admin Control Panel</h1>
+        <p>Administrative Management Portal</p>
+      </div>
+    </div>
+    <a href="index.html" class="btn btn-sm">Main Website →</a>
+  </div>
+</header>
+
+<main class="container">
+
+<div class="admin-tabs-nav">
+  <button class="admin-tab-btn active" onclick="switchTab('tab-results', this)">Student Results</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-staff', this)">Staff</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-news', this)">News</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-sms', this)">SMS</button>
+  <button class="admin-tab-btn" onclick="switchTab('tab-feedback', this)">Feedback</button>
+</div>
+
+<!-- ==================== RESULTS TAB ==================== -->
+<div id="tab-results" class="tab-content active">
+
+  <section class="admin-card">
+    <h3 id="formSectionTitle">Upload Student Examination Results</h3>
+    <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1.2rem;">
+      Mock Examinations are graded out of 100% (4 Best Core + 2 Best Elective). JHS 1–3 use 30% Class + 70% Exam raw scores.
+    </p>
+
+    <form id="uploadResultsForm">
+      <input type="hidden" id="editSerial" value="">
+      <div class="grid">
+        <div class="form-group">
+          <label>Admission Number / Serial</label>
+          <input type="text" id="adminSerial" required placeholder="e.g. KPM20260001">
+        </div>
+        <div class="form-group">
+          <label>Student Full Name</label>
+          <input type="text" id="adminName" required placeholder="e.g. Alhassan Abdul">
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date" id="adminDob" required>
+        </div>
+        <div class="form-group">
+          <label>Class Category</label>
+          <select id="adminClass" required>
+            <option value="JHS 1">JHS 1</option>
+            <option value="JHS 2">JHS 2</option>
+            <option value="JHS 3">JHS 3</option>
+            <option value="Mock Examinations">Mock Examinations</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Academic Year</label>
+          <input type="text" id="adminYear" placeholder="2025/2026" required>
+        </div>
+        <div class="form-group">
+          <label>Term (Optional)</label>
+          <input type="text" id="adminTerm" placeholder="e.g. 3">
+        </div>
+        <div class="form-group">
+          <label>Next Term Begins (Optional)</label>
+          <input type="text" id="adminNextTerm" placeholder="e.g. 11/09/2026">
+        </div>
+        <div class="form-group">
+          <label>Report Date (Optional)</label>
+          <input type="text" id="adminReportDate" placeholder="e.g. 26/07/2026">
+        </div>
+      </div>
+
+      <div style="margin:1rem 0;padding:0.8rem;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;color:#9a3412;font-size:0.8rem;">
+        <strong>Important:</strong> Results are only released when Name + Admission Number + DOB + Class all match the same record.
+      </div>
+
+      <h4 style="margin:1.5rem 0 0.8rem;color:var(--primary-orange);font-size:0.95rem;">Subject Scores</h4>
+
+      <div class="subject-rows-header" id="subjectHeader">
+        <div>Subject Name</div>
+        <div class="ca-col">Class (30)</div>
+        <div>Exam</div>
+        <div></div>
+      </div>
+
+      <div id="subjectRows">
+        <div class="subject-row">
+          <input type="text" class="sub-title" placeholder="e.g. English Language" required>
+          <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" required>
+          <input type="number" class="sub-exam" placeholder="0-70" max="70" min="0" required>
+          <div></div>
+        </div>
+      </div>
+
+      <h4 style="margin:1.5rem 0 0.8rem;color:var(--primary-orange);font-size:0.95rem;">
+        Report Card Details (Optional — leave any blank if not applicable)
+      </h4>
+
+      <div class="grid">
+        <div class="form-group">
+          <label>Attendance (Optional)</label>
+          <input type="text" id="adminAttendance" placeholder="e.g. 55">
+        </div>
+        <div class="form-group">
+          <label>Out Of (Optional)</label>
+          <input type="text" id="adminAttendanceOutOf" placeholder="e.g. 55">
+        </div>
+        <div class="form-group">
+          <label>Promoted To (Optional)</label>
+          <input type="text" id="adminPromotedTo" placeholder="e.g. JHS 2">
+        </div>
+        <div class="form-group">
+          <label>Conduct (Optional)</label>
+          <input type="text" id="adminConduct" placeholder="e.g. Respectful and Humble">
+        </div>
+        <div class="form-group">
+          <label>Attitude (Optional)</label>
+          <input type="text" id="adminAttitude" placeholder="e.g. Hardworking and very Dependable">
+        </div>
+        <div class="form-group">
+          <label>Interest (Optional)</label>
+          <input type="text" id="adminInterest" placeholder="e.g. Reading and Artwork">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="form-group">
+          <label>Class Teacher's Remarks (Optional)</label>
+          <input type="text" id="adminTeacherRemark" placeholder="e.g. Keep it up">
+        </div>
+        <div class="form-group">
+          <label>Head Teacher's Remark (Optional)</label>
+          <input type="text" id="adminHeadRemark" placeholder="e.g. Continue to work hard to maintain improvement">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:0.7rem;margin-top:1.2rem;flex-wrap:wrap;">
+        <button type="button" id="addSubjectBtn" class="btn" style="background:#475569;">+ Add Subject</button>
+        <button type="submit" id="submitResultsBtn" class="btn"><span class="btn-text">Submit & Calculate</span></button>
+        <button type="button" id="cancelEditBtn" class="btn" style="background:#64748b;display:none;">Cancel Edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="admin-card">
+    <h3>Manage Student Results</h3>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
+      <input type="text" id="manageSearchInput" placeholder="Admission No or Name..." style="flex:2;min-width:160px;">
+      <select id="manageSearchClass" style="flex:1;min-width:120px;">
+        <option value="JHS 1">JHS 1</option>
+        <option value="JHS 2">JHS 2</option>
+        <option value="JHS 3">JHS 3</option>
+        <option value="Mock Examinations">Mock Examinations</option>
+      </select>
+      <button type="button" id="searchRecordBtn" class="btn">Search</button>
+    </div>
+    <div id="searchRecordResult"></div>
+  </section>
+
+  <!-- MASTER BATCH PRINT ALL CLASS REPORT CARDS -->
+  <section id="batchReportsCard" class="admin-card">
+    <h3>Print All Class Report Cards (Single Combined PDF)</h3>
+    <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1rem;">
+      Load every student in a class and print or save all their report cards into one PDF — <strong>1 full A4 page per student</strong>.
+    </p>
+
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-end;">
+      <div class="form-group" style="flex:1;min-width:160px;margin:0;">
+        <label>Class / Examination</label>
+        <select id="batchReportClass">
+          <option value="JHS 1">JHS 1</option>
+          <option value="JHS 2">JHS 2</option>
+          <option value="JHS 3">JHS 3</option>
+          <option value="Mock Examinations">Mock Examinations</option>
+        </select>
+      </div>
+      <button type="button" id="loadBatchReportsBtn" class="btn">Load All Report Cards</button>
+      <button type="button" id="printBatchReportsBtn" class="btn no-print" style="background:#0f172a;display:none;">Print All as PDF</button>
+    </div>
+
+    <div id="batchReportsCount" class="no-print" style="margin-top:0.85rem;font-size:0.85rem;color:var(--admin-text-muted);display:none;"></div>
+    <div id="batchReportsPreview" style="display:none;margin-top:1.25rem;">
+      <div id="batchReportsArea"></div>
+    </div>
+  </section>
+
+  <!-- RANKING SHEET -->
+  <section id="rankingCard" class="admin-card">
+    <h3>Order of Merit / Ranking Sheet</h3>
+    <p style="color:var(--admin-text-muted);font-size:0.88rem;margin-bottom:1rem;">
+      Mock = 4 Best Core + 2 Best Elective grades (Aggregate).<br>
+      Normal classes = Total of all 9 subjects (out of 900).
+    </p>
+
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;align-items:flex-end;">
+      <div class="form-group" style="flex:1;min-width:160px;margin:0;">
+        <label>Class / Examination</label>
+        <select id="rankingClass">
+          <option value="JHS 1">JHS 1</option>
+          <option value="JHS 2">JHS 2</option>
+          <option value="JHS 3">JHS 3</option>
+          <option value="Mock Examinations">Mock Examinations</option>
+        </select>
+      </div>
+      <button type="button" id="generateRankingBtn" class="btn">Generate Ranking Sheet</button>
+      <button type="button" id="printRankingBtn" class="btn no-print" style="background:#475569;display:none;">Print</button>
+    </div>
+
+    <div id="rankingPreview" style="display:none;margin-top:1.5rem;">
+      <div id="rankingPrintArea"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== STAFF TAB ==================== -->
+<div id="tab-staff" class="tab-content">
+  <section class="admin-card">
+    <h3 id="staffFormTitle">Add New Staff Member</h3>
+    <form id="addStaffForm">
+      <input type="hidden" id="editStaffId" value="">
+      <div class="grid">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="staffName" required>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="staffEmail">
+        </div>
+        <div class="form-group">
+          <label>Photo URL</label>
+          <input type="url" id="staffPhoto">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bio / Position</label>
+        <textarea id="staffBio" rows="3"></textarea>
+      </div>
+      <div style="display:flex;gap:0.7rem;margin-top:1rem;">
+        <button type="submit" id="submitStaffBtn" class="btn"><span class="btn-text">Add Staff</span></button>
+        <button type="button" id="cancelStaffEditBtn" class="btn" style="background:#64748b;display:none;">Cancel</button>
+      </div>
+    </form>
+  </section>
+  <section class="admin-card">
+    <h3>Current Staff List</h3>
+    <div id="staffListContainer" style="margin-top:1rem;"></div>
+  </section>
+</div>
+
+<!-- ==================== NEWS TAB ==================== -->
+<div id="tab-news" class="tab-content">
+  <section class="admin-card">
+    <h3 id="newsFormTitle">Publish Announcement / News</h3>
+    <form id="addNewsForm">
+      <input type="hidden" id="editNewsId" value="">
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="newsTitle" required>
+      </div>
+      <div class="form-group">
+        <label>Image URLs (separate multiple links with commas)</label>
+        <textarea id="newsImg" rows="3" placeholder="https://img1.jpg, https://img2.jpg, https://img3.jpg"></textarea>
+        <p style="font-size:0.75rem;color:var(--admin-text-muted);margin-top:0.3rem;">You can add as many images as you want.</p>
+      </div>
+      <div class="form-group">
+        <label>Content</label>
+        <textarea id="newsContent" rows="5" required></textarea>
+      </div>
+      <div style="display:flex;gap:0.7rem;margin-top:1rem;">
+        <button type="submit" id="submitNewsBtn" class="btn"><span class="btn-text">Publish</span></button>
+        <button type="button" id="cancelNewsEditBtn" class="btn" style="background:#64748b;display:none;">Cancel</button>
+      </div>
+    </form>
+  </section>
+  <section class="admin-card">
+    <h3>Published Announcements</h3>
+    <div id="newsListContainer" style="margin-top:1rem;"></div>
+  </section>
+</div>
+
+<!-- ==================== SMS TAB ==================== -->
+<div id="tab-sms" class="tab-content">
+  <div class="sms-admin-hero">
+    <h2>SMS Management</h2>
+    <p>Configure Hubtel and send messages to parents, students & teachers</p>
+  </div>
+
+  <div class="sms-stat-grid">
+    <div class="sms-stat"><strong id="smsTotalSubscribers">0</strong><span>Total</span></div>
+    <div class="sms-stat"><strong id="smsStudents">0</strong><span>Students</span></div>
+    <div class="sms-stat"><strong id="smsParents">0</strong><span>Parents</span></div>
+    <div class="sms-stat"><strong id="smsTeachers">0</strong><span>Teachers</span></div>
+    <div class="sms-stat"><strong id="smsGeneral">0</strong><span>General</span></div>
+  </div>
+
+  <section class="admin-card">
+    <h3>Hubtel Settings</h3>
+    <form id="hubtelSettingsForm">
+      <div class="grid">
+        <div class="form-group"><label>Client ID</label><input type="text" id="hubtelClientId"></div>
+        <div class="form-group"><label>Client Secret</label><input type="password" id="hubtelClientSecret"></div>
+        <div class="form-group"><label>Sender ID</label><input type="text" id="hubtelSenderId"></div>
+        <div class="form-group"><label>API Endpoint</label><input type="text" id="hubtelEndpoint" value="https://smsc.hubtel.com/v1/messages/send"></div>
+        <div class="form-group"><label>Organization</label><input type="text" id="hubtelOrganization"></div>
+      </div>
+      <div style="display:flex;gap:0.7rem;margin-top:1rem;">
+        <button type="submit" id="saveHubtelBtn" class="btn">Save Settings</button>
+        <button type="button" id="testHubtelBtn" class="btn" style="background:#475569;">Test</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="admin-card">
+    <h3>Send Bulk SMS</h3>
+    <form id="bulkSMSForm">
+      <div class="form-group">
+        <label>Audience</label>
+        <select id="bulkAudience">
+          <option value="All">All Active</option>
+          <option value="Student">Students</option>
+          <option value="Parent">Parents</option>
+          <option value="Teacher">Teachers</option>
+          <option value="General">General</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="bulkSMSMessage" rows="4" placeholder="Dear {{name}}, ..."></textarea>
+      </div>
+      <div style="font-size:0.8rem;color:#9a3412;background:#fff7ed;padding:0.7rem;border-radius:8px;margin:0.6rem 0;">
+        Placeholders: <code>{{name}}</code> <code>{{role}}</code> <code>{{phone}}</code>
+      </div>
+      <div id="bulkSMSPreview" style="background:#f8fafc;padding:0.8rem;border-radius:8px;font-size:0.85rem;margin-bottom:1rem;"></div>
+      <button type="submit" id="sendBulkSMSBtn" class="btn">Send Bulk SMS</button>
+    </form>
+  </section>
+
+  <section class="admin-card">
+    <h3>Send Individual SMS</h3>
+    <form id="individualSMSForm">
+      <div class="grid">
+        <div class="form-group"><label>Name</label><input type="text" id="individualName"></div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="individualRole">
+            <option value="General">General</option>
+            <option value="Student">Student</option>
+            <option value="Parent">Parent</option>
+            <option value="Teacher">Teacher</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="individualPhone" required placeholder="0241234567"></div>
+      </div>
+      <div class="form-group"><label>Message</label><textarea id="individualSMSMessage" rows="3" required></textarea></div>
+      <button type="submit" id="sendIndividualSMSBtn" class="btn" style="margin-top:0.8rem;">Send SMS</button>
+    </form>
+  </section>
+
+  <section class="admin-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h3>Subscribers</h3>
+      <button type="button" id="refreshSubscribersBtn" class="btn btn-sm" style="background:#475569;">Refresh</button>
+    </div>
+    <div id="smsSubscribersTable"></div>
+  </section>
+
+  <section class="admin-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h3>SMS Logs</h3>
+      <button type="button" id="refreshSMSLogsBtn" class="btn btn-sm" style="background:#475569;">Refresh</button>
+    </div>
+    <div id="smsLogsTable"></div>
+  </section>
+</div>
+
+<!-- ==================== FEEDBACK TAB ==================== -->
+<div id="tab-feedback" class="tab-content">
+  <section class="admin-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+      <h3>Anonymous Feedback</h3>
+      <button type="button" id="loadComplaintsBtn" class="btn btn-sm">Refresh</button>
+    </div>
+    <div id="complaintsList"></div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <p>© 2026 Kpembe M/A Junior High School • Admin Portal</p>
+</footer>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbyt1DpRBeydHqc1pjXTTqEvTi-Hryzl7ijp1k9P1aSEWdWbP-LmBc2QeXrMjOki7el0rQ/exec';
+
+let loadedStaffData = [];
+let loadedNewsData = [];
+let loadedSubscribers = [];
+
+const LOGIN_KEY = 'kpembe_admin_session';
+
+const CORE_SUBJECT_KEYS = [
+  'english', 'english language', 'eng',
+  'science', 'integrated science', 'sci',
+  'mathematics', 'maths', 'math',
+  'social studies', 'social', 'soc'
+];
+
+function isCoreSubjectTitle(title) {
+  const t = String(title || '').trim().toLowerCase();
+  return CORE_SUBJECT_KEYS.some(c => t.indexOf(c) !== -1 || c.indexOf(t) !== -1);
+}
+
+function getRawScoreRemark(total) {
+  const t = parseFloat(total) || 0;
+  if (t >= 80) return 'EXCELLENT';
+  if (t >= 70) return 'V. GOOD';
+  if (t >= 60) return 'GOOD';
+  if (t >= 50) return 'CREDIT';
+  if (t >= 40) return 'PASS';
+  return 'WEAK';
+}
+
+function checkAdminSession() {
+  const session = sessionStorage.getItem(LOGIN_KEY);
+  if (session === 'authenticated') {
+    document.getElementById('adminLoginOverlay').style.display = 'none';
+  } else {
+    document.getElementById('adminLoginOverlay').style.display = 'flex';
+  }
+}
+
+document.getElementById('adminLoginBtn')?.addEventListener('click', async () => {
+  const password = document.getElementById('adminPasswordInput').value;
+  const errorEl = document.getElementById('loginError');
+  const btn = document.getElementById('adminLoginBtn');
+
+  if (!password) {
+    errorEl.style.display = 'block';
+    errorEl.textContent = 'Please enter the password';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Verifying...';
+
+  const res = await postData({ action: 'verifyAdminPassword', password });
+
+  if (res.status === 'success') {
+    sessionStorage.setItem(LOGIN_KEY, 'authenticated');
+    document.getElementById('adminLoginOverlay').style.display = 'none';
+  } else {
+    errorEl.style.display = 'block';
+    errorEl.textContent = 'Incorrect password. Please try again.';
+    document.getElementById('adminPasswordInput').value = '';
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Unlock Admin Panel';
+});
+
+document.getElementById('adminPasswordInput')?.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    document.getElementById('adminLoginBtn').click();
+  }
+});
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+  if (tabId === 'tab-staff') fetchStaffList();
+  if (tabId === 'tab-news') fetchNewsList();
+  if (tabId === 'tab-sms') initializeSMSAdmin();
+  if (tabId === 'tab-feedback') loadComplaints();
+}
+
+function updateSubjectFormForClass() {
+  const isMock = document.getElementById('adminClass').value === 'Mock Examinations';
+  document.querySelectorAll('#subjectRows .subject-row').forEach(r => {
+    if (isMock) {
+      r.classList.add('mock-mode');
+      const exam = r.querySelector('.sub-exam');
+      if (exam) { exam.placeholder = 'Score (0-100)'; exam.max = 100; }
+      const ca = r.querySelector('.sub-ca');
+      if (ca) { ca.required = false; ca.value = ''; }
+    } else {
+      r.classList.remove('mock-mode');
+      const exam = r.querySelector('.sub-exam');
+      if (exam) { exam.placeholder = 'Score (0-70)'; exam.max = 70; }
+      const ca = r.querySelector('.sub-ca');
+      if (ca) ca.required = true;
+    }
+  });
+}
+document.getElementById('adminClass')?.addEventListener('change', updateSubjectFormForClass);
+
+document.getElementById('addSubjectBtn')?.addEventListener('click', () => {
+  const isMock = document.getElementById('adminClass').value === 'Mock Examinations';
+  const row = document.createElement('div');
+  row.className = 'subject-row' + (isMock ? ' mock-mode' : '');
+  row.innerHTML = `
+    <input type="text" class="sub-title" placeholder="e.g. English Language" required>
+    <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" ${isMock ? '' : 'required'}>
+    <input type="number" class="sub-exam" placeholder="${isMock ? '0-100' : '0-70'}" max="${isMock ? 100 : 70}" min="0" required>
+    <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>`;
+  document.getElementById('subjectRows').appendChild(row);
+});
+
+document.getElementById('uploadResultsForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitResultsBtn');
+  const editSerial = document.getElementById('editSerial').value;
+  const isMock = document.getElementById('adminClass').value === 'Mock Examinations';
+  setAdminLoading(btn, true, editSerial ? 'Saving...' : 'Submitting...');
+
+  const subjects = [];
+  document.querySelectorAll('#subjectRows .subject-row').forEach(row => {
+    const title = row.querySelector('.sub-title')?.value.trim();
+    const ca = parseFloat(row.querySelector('.sub-ca')?.value) || 0;
+    const exam = parseFloat(row.querySelector('.sub-exam')?.value) || 0;
+    if (title) subjects.push({ title, ca: isMock ? 0 : ca, exam, score: isMock ? exam : undefined });
+  });
+
+  const meta = {
+    term: document.getElementById('adminTerm').value.trim(),
+    nextTerm: document.getElementById('adminNextTerm').value.trim(),
+    reportDate: document.getElementById('adminReportDate').value.trim(),
+    attendance: document.getElementById('adminAttendance').value.trim(),
+    attendanceOutOf: document.getElementById('adminAttendanceOutOf').value.trim(),
+    promotedTo: document.getElementById('adminPromotedTo').value.trim(),
+    conduct: document.getElementById('adminConduct').value.trim(),
+    attitude: document.getElementById('adminAttitude').value.trim(),
+    interest: document.getElementById('adminInterest').value.trim(),
+    teacherRemark: document.getElementById('adminTeacherRemark').value.trim(),
+    headRemark: document.getElementById('adminHeadRemark').value.trim()
+  };
+
+  const payload = {
+    action: editSerial ? 'editResult' : 'uploadResults',
+    serial: document.getElementById('adminSerial').value.trim(),
+    name: document.getElementById('adminName').value.trim(),
+    dob: document.getElementById('adminDob').value,
+    className: document.getElementById('adminClass').value,
+    year: document.getElementById('adminYear').value.trim(),
+    subjects,
+    meta,
+    editSerial
+  };
+
+  const res = await postData(payload);
+  setAdminLoading(btn, false, editSerial ? 'Save Changes' : 'Submit & Calculate');
+  if (res.status === 'success') {
+    alert(editSerial ? 'Results updated!' : 'Results saved!');
+    resetResultsForm();
+  } else alert('Error: ' + (res.message || 'Failed'));
+});
+
+function resetResultsForm() {
+  document.getElementById('editSerial').value = '';
+  document.getElementById('uploadResultsForm').reset();
+  document.getElementById('formSectionTitle').innerText = 'Upload Student Examination Results';
+  document.getElementById('submitResultsBtn').querySelector('.btn-text').innerText = 'Submit & Calculate';
+  document.getElementById('cancelEditBtn').style.display = 'none';
+  document.getElementById('subjectRows').innerHTML = `
+    <div class="subject-row">
+      <input type="text" class="sub-title" placeholder="e.g. English Language" required>
+      <input type="number" class="sub-ca" placeholder="0-30" max="30" min="0" required>
+      <input type="number" class="sub-exam" placeholder="0-70" max="70" min="0" required>
+      <div></div>
+    </div>`;
+  updateSubjectFormForClass();
+}
+document.getElementById('cancelEditBtn')?.addEventListener('click', resetResultsForm);
+
+document.getElementById('searchRecordBtn')?.addEventListener('click', async () => {
+  const search = document.getElementById('manageSearchInput').value.trim();
+  const className = document.getElementById('manageSearchClass').value;
+  if (!search) return alert('Enter admission number or name');
+  const res = await postData({ action: 'searchResultAdmin', search, className });
+  const box = document.getElementById('searchRecordResult');
+  if (res.status === 'success' && res.result) {
+    const r = res.result;
+    box.innerHTML = `
+      <div class="manage-item-card" style="margin-top:1rem;">
+        <div class="manage-item-info">
+          <p><strong>${escapeHTML(r.name)}</strong> (${escapeHTML(r.serial)})</p>
+          <p style="font-size:0.85rem;color:var(--admin-text-muted);">
+            ${escapeHTML(r.className)} • DOB: ${escapeHTML(r.dob)} • Pos: ${escapeHTML(r.position)} • ${escapeHTML(r.average || '')}
+          </p>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+          <button class="btn btn-sm" onclick='populateResultEdit(${JSON.stringify(r).replace(/'/g,"\\'")})'>Edit</button>
+          <button class="remove-btn" onclick="deleteResult('${escapeAttribute(r.serial)}','${escapeAttribute(r.className)}')">Delete</button>
+        </div>
+      </div>`;
+  } else box.innerHTML = `<p style="color:#ef4444;margin-top:1rem;">${escapeHTML(res.message || 'Not found')}</p>`;
+});
+
+window.populateResultEdit = function(r) {
+  document.getElementById('editSerial').value = r.serial;
+  document.getElementById('adminSerial').value = r.serial;
+  document.getElementById('adminName').value = r.name;
+  document.getElementById('adminDob').value = r.dob;
+  document.getElementById('adminClass').value = r.className;
+  document.getElementById('adminYear').value = r.year || '';
+
+  const m = r.meta || {};
+  document.getElementById('adminTerm').value = m.term || '';
+  document.getElementById('adminNextTerm').value = m.nextTerm || '';
+  document.getElementById('adminReportDate').value = m.reportDate || '';
+  document.getElementById('adminAttendance').value = m.attendance || '';
+  document.getElementById('adminAttendanceOutOf').value = m.attendanceOutOf || '';
+  document.getElementById('adminPromotedTo').value = m.promotedTo || '';
+  document.getElementById('adminConduct').value = m.conduct || '';
+  document.getElementById('adminAttitude').value = m.attitude || '';
+  document.getElementById('adminInterest').value = m.interest || '';
+  document.getElementById('adminTeacherRemark').value = m.teacherRemark || '';
+  document.getElementById('adminHeadRemark').value = m.headRemark || '';
+
+  document.getElementById('formSectionTitle').innerText = 'Edit Student Results';
+  document.getElementById('submitResultsBtn').querySelector('.btn-text').innerText = 'Save Changes';
+  document.getElementById('cancelEditBtn').style.display = 'inline-block';
+  const container = document.getElementById('subjectRows');
+  container.innerHTML = '';
+  const isMock = r.className === 'Mock Examinations';
+  (r.subjects || []).forEach(sub => {
+    const row = document.createElement('div');
+    row.className = 'subject-row' + (isMock ? ' mock-mode' : '');
+    row.innerHTML = `
+      <input type="text" class="sub-title" value="${escapeAttribute(sub.title)}" required>
+      <input type="number" class="sub-ca" value="${isMock ? '' : (sub.ca || '')}" max="30" min="0" ${isMock ? '' : 'required'}>
+      <input type="number" class="sub-exam" value="${sub.exam || sub.total || ''}" max="${isMock ? 100 : 70}" min="0" required>
+      <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>`;
+    container.appendChild(row);
+  });
+  updateSubjectFormForClass();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+window.deleteResult = async function(serial, className) {
+  if (!confirm('Delete this record?')) return;
+  const res = await postData({ action: 'deleteResult', serial, className });
+  if (res.status === 'success') {
+    alert('Deleted');
+    document.getElementById('searchRecordResult').innerHTML = '';
+  } else alert(res.message || 'Failed');
+};
+
+/* ========== BATCH PRINT ALL CLASS REPORT CARDS ========== */
+function buildSingleReportCardHTML(data) {
+  const isMock = (data.className || '').toLowerCase().includes('mock');
+  const meta = data.meta || {};
+  const scoreValue = data.average || data.totalScore || '';
+  const dotted = (val) => val ? escapeHTML(val) : '&nbsp;';
+
+  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+  const ordered = subjects.filter(s => isCoreSubjectTitle(s.title))
+    .concat(subjects.filter(s => !isCoreSubjectTitle(s.title)));
+
+  const rowsHtml = ordered.length > 0
+    ? ordered.map(sub => {
+        const fifthCol = isMock ? escapeHTML(sub.grade) : escapeHTML(sub.subjectPosition || '-');
+        const remarkText = isMock ? (sub.remark || '') : (sub.rawRemark || getRawScoreRemark(sub.total));
+        return `
+          <tr>
+            <td class="sub-name-cell">${escapeHTML(sub.title)}</td>
+            <td>${escapeHTML(sub.ca === '' || sub.ca == null ? '-' : sub.ca)}</td>
+            <td>${escapeHTML(sub.exam)}</td>
+            <td style="font-weight:700;">${escapeHTML(sub.total)}</td>
+            <td style="font-weight:700;">${fifthCol}</td>
+            <td class="remark-cell">${escapeHTML(remarkText)}</td>
+          </tr>`;
+      }).join('')
+    : `<tr><td colspan="6" style="text-align:center;">No subject results found.</td></tr>`;
+
+  const scoreStrip = isMock
+    ? `<span><strong>Aggregate (4 Best Core + 2 Best Elective):</strong> ${escapeHTML(scoreValue)}</span>
+       <span><strong>Position:</strong> ${escapeHTML(data.position)}</span>`
+    : `<span><strong>Total Score:</strong> ${escapeHTML(data.totalScore || scoreValue)}</span>
+       <span><strong>Class Position:</strong> ${escapeHTML(data.position)}</span>`;
+
+  const keyHtml = isMock
+    ? `<div class="key-to-grades-compact">
+         <strong>Key to Grades:</strong> 1 (90-100 Highest) &bull; 2 (80-89) &bull; 3 (70-79) &bull; 4 (65-69) &bull; 5 (60-64) &bull; 6 (55-59) &bull; 7 (50-54) &bull; 8 (40-49) &bull; 9 (0-39 Lowest)
+       </div>`
+    : '';
+
+  return `
+    <div class="batch-report-page">
+      <div class="kpembe-report-frame">
+        <div class="results-header">
+          <div class="report-top-header">
+            <img src="logo.png" onerror="this.onerror=null;this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="School Logo" class="report-logo">
+            <div class="report-school-info">
+              <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
+              <p>Box SL 30 - KPEMBE &bull; SALAGA - EAST GONJA MUNICIPAL</p>
             </div>
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login-user">Username</label>
-                    <input type="text" id="login-user" required placeholder="zaroo, kamal or eliasu" autocomplete="username">
-                </div>
-                <div class="form-group">
-                    <label for="login-pass">Password</label>
-                    <input type="password" id="login-pass" required placeholder="Enter password" autocomplete="current-password">
-                </div>
-                <button type="submit" id="login-btn" class="btn btn-primary btn-block">
-                    <i class="fa-solid fa-shield-halved"></i> Sign In Securely
-                </button>
-                <p id="login-error" style="color:var(--danger);font-size:0.82rem;text-align:center;margin-top:12px;font-weight:600;"></p>
-            </form>
-            <p style="text-align:center;margin-top:18px;font-size:0.78rem;color:var(--muted);">
-                <a href="index.html" style="color:var(--cobalt-600);text-decoration:none;font-weight:700;">&larr; Back to main website</a>
+          </div>
+          <div class="pupil-report-badge">PUPIL'S REPORT CARD</div>
+        </div>
+
+        <div class="kpembe-meta-lines">
+          <div class="dotted-row">
+            <span class="dotted-field grow-1">
+              <span class="field-lbl">Name of Student:</span>
+              <span class="field-dots">${escapeHTML(data.name)}</span>
+            </span>
+          </div>
+          <div class="dotted-row">
+            <span class="dotted-field">
+              <span class="field-lbl">Class:</span>
+              <span class="field-dots">${escapeHTML(data.className)}</span>
+            </span>
+            <span class="dotted-field">
+              <span class="field-lbl">Year:</span>
+              <span class="field-dots">${escapeHTML(data.year || '')}</span>
+            </span>
+            <span class="dotted-field">
+              <span class="field-lbl">Term:</span>
+              <span class="field-dots">${dotted(meta.term)}</span>
+            </span>
+          </div>
+          <div class="dotted-row">
+            <span class="dotted-field grow-1">
+              <span class="field-lbl">Next Term Begins:</span>
+              <span class="field-dots">${dotted(meta.nextTerm)}</span>
+            </span>
+            <span class="dotted-field">
+              <span class="field-lbl">Date:</span>
+              <span class="field-dots">${dotted(meta.reportDate)}</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="report-box">
+          <div class="table-responsive">
+            <table class="batch-report-table">
+              <thead>
+                <tr>
+                  <th>SUBJECTS</th>
+                  <th>Class<br>Score<br>30%</th>
+                  <th>Exams<br>Score<br>70%</th>
+                  <th>Total<br>Score<br>100%</th>
+                  <th>${isMock ? 'Grade' : 'Position'}</th>
+                  <th>Remarks (specific area of<br>Strengths and / or Weakness)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="report-score-strip">${scoreStrip}</div>
+          <div class="kpembe-bottom-lines">
+            <div class="dotted-row">
+              <span class="dotted-field">
+                <span class="field-lbl">Attendance:</span>
+                <span class="field-dots">${dotted(meta.attendance)}</span>
+              </span>
+              <span class="dotted-field">
+                <span class="field-lbl">Out of:</span>
+                <span class="field-dots">${dotted(meta.attendanceOutOf)}</span>
+              </span>
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Promoted to:</span>
+                <span class="field-dots">${dotted(meta.promotedTo)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Conduct:</span>
+                <span class="field-dots">${dotted(meta.conduct)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Attitude:</span>
+                <span class="field-dots">${dotted(meta.attitude)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Interest:</span>
+                <span class="field-dots">${dotted(meta.interest)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Class Teacher's Remarks:</span>
+                <span class="field-dots">${dotted(meta.teacherRemark)}</span>
+              </span>
+            </div>
+            <div class="dotted-row">
+              <span class="dotted-field grow-1">
+                <span class="field-lbl">Head Teacher's Remark:</span>
+                <span class="field-dots">${dotted(meta.headRemark)}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="report-signature">
+            <div class="signature-block">
+              <div class="signature-line"></div>
+              <p>Headteacher's Signature &amp; Stamp</p>
+            </div>
+          </div>
+          ${keyHtml}
+        </div>
+      </div>
+    </div>`;
+}
+
+document.getElementById('loadBatchReportsBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('loadBatchReportsBtn');
+  const printBtn = document.getElementById('printBatchReportsBtn');
+  const countEl = document.getElementById('batchReportsCount');
+  const preview = document.getElementById('batchReportsPreview');
+  const area = document.getElementById('batchReportsArea');
+  const className = document.getElementById('batchReportClass').value;
+
+  setAdminLoading(btn, true, 'Loading reports...');
+  const res = await postData({ action: 'getClassReports', className });
+  setAdminLoading(btn, false, 'Load All Report Cards');
+
+  if (res.status !== 'success') {
+    alert(res.message || 'Unable to load class report cards.');
+    return;
+  }
+
+  const list = res.data || [];
+  if (!list.length) {
+    area.innerHTML = '<p style="color:#64748b;">No student results found for this class.</p>';
+    countEl.style.display = 'none';
+    printBtn.style.display = 'none';
+    preview.style.display = 'block';
+    return;
+  }
+
+  area.innerHTML = list.map(buildSingleReportCardHTML).join('');
+  countEl.textContent = `Loaded ${list.length} report card${list.length === 1 ? '' : 's'} for ${className}. Click "Print All as PDF" to export all pages together.`;
+  countEl.style.display = 'block';
+  preview.style.display = 'block';
+  printBtn.style.display = 'inline-flex';
+});
+
+document.getElementById('printBatchReportsBtn')?.addEventListener('click', () => {
+  const cleanup = () => document.body.classList.remove('printing-batch-reports');
+  document.body.classList.add('printing-batch-reports');
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => {
+    window.print();
+    setTimeout(cleanup, 1200);
+  }, 150);
+});
+
+/* ========== RANKING ========== */
+document.getElementById('generateRankingBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('generateRankingBtn');
+  const className = document.getElementById('rankingClass').value;
+  setAdminLoading(btn, true, 'Generating...');
+  const res = await postData({ action: 'getRanking', className });
+  setAdminLoading(btn, false, 'Generate Ranking Sheet');
+
+  if (res.status !== 'success') return alert(res.message || 'Failed');
+
+  const list = res.data || [];
+  const year = res.year || new Date().getFullYear();
+  const isMock = res.isMock;
+  const printArea = document.getElementById('rankingPrintArea');
+  const preview = document.getElementById('rankingPreview');
+  const printBtn = document.getElementById('printRankingBtn');
+
+  if (list.length === 0) {
+    printArea.innerHTML = '<p style="color:#64748b;">No results found.</p>';
+    preview.style.display = 'block';
+    printBtn.style.display = 'none';
+    return;
+  }
+
+  const rowsHtml = list.map(item => `
+    <tr>
+      <td style="font-weight:700;text-align:center;vertical-align:middle;">${escapeHTML(item.position)}</td>
+      <td style="text-align:left;vertical-align:middle;">${escapeHTML(item.name)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.serial)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.ENG)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.SCI)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.MATHS)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.SOC)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.CAD)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.RME)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.CAREER)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.COMP)}</td>
+      <td style="text-align:center;vertical-align:middle;">${escapeHTML(item.GONJA)}</td>
+      <td style="font-weight:700;text-align:center;vertical-align:middle;">${escapeHTML(item.average)}</td>
+    </tr>`).join('');
+
+  printArea.innerHTML = `
+    <div class="ranking-header">
+      <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
+      <p>EAST GONJA MUNICIPAL • ${escapeHTML(className.toUpperCase())}</p>
+      <h3>ORDER OF MERIT / RESULTS RANKING SHEET</h3>
+      <p>Academic Year: ${escapeHTML(year)}</p>
+    </div>
+    <div class="ranking-table-wrapper">
+      <table class="ranking-table">
+        <thead>
+          <tr>
+            <th>Pos</th>
+            <th>Name of Candidate</th>
+            <th>Index No.</th>
+            <th>ENG</th>
+            <th>SCI</th>
+            <th>MATHS</th>
+            <th>SOC</th>
+            <th>CAD</th>
+            <th>RME</th>
+            <th>CAREER</th>
+            <th>COMP</th>
+            <th>GONJA</th>
+            <th>${isMock ? 'Aggregate' : 'Total'}</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <p style="margin-top:1rem;font-size:0.78rem;color:#64748b;text-align:center;">
+      ${isMock
+        ? 'Ranking based on 4 Best Core + 2 Best Elective grades (lower Aggregate is better).'
+        : 'Ranking based on total of all 9 subjects (out of 900).'}
+      Shared positions are used for identical scores.
+    </p>`;
+
+  preview.style.display = 'block';
+  printBtn.style.display = 'inline-flex';
+});
+
+document.getElementById('printRankingBtn')?.addEventListener('click', () => {
+  document.body.classList.remove('printing-batch-reports');
+  window.print();
+});
+
+/* ========== STAFF ========== */
+async function fetchStaffList() {
+  const container = document.getElementById('staffListContainer');
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
+  const res = await postData({ action: 'getStaff' });
+  if (res.status === 'success') {
+    loadedStaffData = res.data || [];
+    if (!loadedStaffData.length) {
+      container.innerHTML = '<p style="color:#64748b;">No staff yet.</p>';
+      return;
+    }
+    container.innerHTML = loadedStaffData.map(item => {
+      const id = item.ID || item.id || '';
+      return `
+        <div class="manage-item-card">
+          <div class="manage-item-info">
+            <p><strong>${escapeHTML(item.Name || '')}</strong></p>
+            <p style="font-size:0.85rem;color:var(--admin-text-muted);">${escapeHTML(item.Email || '')} • ${escapeHTML(item.Bio || '')}</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn btn-sm" onclick="populateStaffEdit('${escapeAttribute(id)}')">Edit</button>
+            <button class="remove-btn" onclick="deleteStaff('${escapeAttribute(id)}')">Delete</button>
+          </div>
+        </div>`;
+    }).join('');
+  } else container.innerHTML = `<p style="color:#ef4444;">${escapeHTML(res.message || 'Failed')}</p>`;
+}
+
+document.getElementById('addStaffForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitStaffBtn');
+  const editId = document.getElementById('editStaffId').value;
+  setAdminLoading(btn, true, editId ? 'Saving...' : 'Adding...');
+  const res = await postData({
+    action: editId ? 'editStaff' : 'addStaff',
+    id: editId,
+    name: document.getElementById('staffName').value.trim(),
+    email: document.getElementById('staffEmail').value.trim(),
+    bio: document.getElementById('staffBio').value.trim(),
+    photoUrl: document.getElementById('staffPhoto').value.trim()
+  });
+  setAdminLoading(btn, false, editId ? 'Save Changes' : 'Add Staff');
+  if (res.status === 'success') {
+    alert(editId ? 'Staff updated!' : 'Staff added!');
+    resetStaffForm();
+    fetchStaffList();
+  } else alert('Error: ' + res.message);
+});
+
+window.populateStaffEdit = function(id) {
+  const item = loadedStaffData.find(s => (s.ID || s.id) == id);
+  if (!item) return;
+  document.getElementById('editStaffId').value = item.ID || item.id;
+  document.getElementById('staffName').value = item.Name || '';
+  document.getElementById('staffEmail').value = item.Email || '';
+  document.getElementById('staffBio').value = item.Bio || '';
+  document.getElementById('staffPhoto').value = item.PhotoURL || '';
+  document.getElementById('staffFormTitle').innerText = 'Edit Staff Member';
+  document.getElementById('submitStaffBtn').querySelector('.btn-text').innerText = 'Save Changes';
+  document.getElementById('cancelStaffEditBtn').style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+document.getElementById('cancelStaffEditBtn')?.addEventListener('click', resetStaffForm);
+function resetStaffForm() {
+  document.getElementById('editStaffId').value = '';
+  document.getElementById('addStaffForm').reset();
+  document.getElementById('staffFormTitle').innerText = 'Add New Staff Member';
+  document.getElementById('submitStaffBtn').querySelector('.btn-text').innerText = 'Add Staff';
+  document.getElementById('cancelStaffEditBtn').style.display = 'none';
+}
+window.deleteStaff = async function(id) {
+  if (!confirm('Delete this staff member?')) return;
+  const res = await postData({ action: 'deleteStaff', id });
+  if (res.status === 'success') { alert('Deleted'); fetchStaffList(); }
+  else alert(res.message || 'Failed');
+};
+
+/* ========== NEWS ========== */
+async function fetchNewsList() {
+  const container = document.getElementById('newsListContainer');
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
+  const res = await postData({ action: 'getNews' });
+  if (res.status === 'success') {
+    loadedNewsData = res.data || [];
+    if (!loadedNewsData.length) {
+      container.innerHTML = '<p style="color:#64748b;">No announcements yet.</p>';
+      return;
+    }
+    container.innerHTML = loadedNewsData.map(item => {
+      const id = item.ID || item.Title || '';
+      const imgCount = (item.ImageURL || '').split(',').filter(u => u.trim()).length;
+      return `
+        <div class="manage-item-card">
+          <div class="manage-item-info">
+            <p><strong>${escapeHTML(item.Title || '')}</strong></p>
+            <p style="font-size:0.85rem;color:var(--admin-text-muted);">
+              ${escapeHTML((item.Content || '').substring(0, 100))}${(item.Content || '').length > 100 ? '...' : ''}
+              ${imgCount ? `<br><small style="color:var(--primary-orange);">${imgCount} image${imgCount > 1 ? 's' : ''}</small>` : ''}
             </p>
-        </div>
-    </div>
-
-    <!-- ADMIN WORKSPACE -->
-    <div id="app-shell" class="app-shell">
-        <aside class="sidebar" id="sidebar">
-            <div class="side-brand">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="49" fill="#05133B"/>
-                    <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
-                    <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30">AiH</text>
-                </svg>
-                <div>
-                    <strong>Azz Hub Admin</strong>
-                    <span>Control Center</span>
-                </div>
-            </div>
-
-            <div class="nav-label">Overview</div>
-            <button class="nav-btn active" data-view="dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard &amp; Visitors</button>
-
-            <div class="nav-label">Website Content</div>
-            <button class="nav-btn" data-view="Services" data-crud="1"><i class="fa-solid fa-grid-2"></i> Services</button>
-            <button class="nav-btn" data-view="Products" data-crud="1"><i class="fa-solid fa-bag-shopping"></i> Products</button>
-            <button class="nav-btn" data-view="Schools" data-crud="1"><i class="fa-solid fa-building-columns"></i> Schools</button>
-            <button class="nav-btn" data-view="Gallery" data-crud="1"><i class="fa-solid fa-images"></i> Design Gallery</button>
-            <button class="nav-btn" data-view="Deadlines" data-crud="1"><i class="fa-solid fa-clock"></i> Ticker Deadlines</button>
-            <button class="nav-btn" data-view="Announcements" data-crud="1"><i class="fa-solid fa-bullhorn"></i> Announcements</button>
-            <button class="nav-btn" data-view="CustomItems" data-crud="1"><i class="fa-solid fa-layer-group"></i> Custom Sections</button>
-
-            <div class="nav-label">Sales &amp; Messaging</div>
-            <button class="nav-btn" data-view="vouchers"><i class="fa-solid fa-ticket"></i> E-Voucher Stock</button>
-            <button class="nav-btn" data-view="leads"><i class="fa-solid fa-inbox"></i> Leads &amp; Orders</button>
-            <button class="nav-btn" data-view="sms"><i class="fa-solid fa-comment-sms"></i> Bulk SMS</button>
-
-            <div class="nav-label">Team &amp; Security</div>
-            <button class="nav-btn" data-view="account"><i class="fa-solid fa-users-gear"></i> Team &amp; Security</button>
-            <button class="nav-btn owner-only" data-view="settings"><i class="fa-solid fa-sliders"></i> Site Settings</button>
-            <button class="nav-btn owner-only" data-view="audit"><i class="fa-solid fa-shield-halved"></i> Audit Log</button>
-
-            <div class="side-footer">
-                <div class="user-chip">
-                    <strong id="chip-name">User</strong>
-                    <span id="chip-role">ROLE</span>
-                </div>
-                <button class="nav-btn" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
-            </div>
-        </aside>
-
-        <div class="main-area">
-            <header class="topbar">
-                <div style="display:flex;align-items:center;gap:12px;">
-                    <button class="mobile-menu-btn" id="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
-                    <h2 id="view-title">Dashboard &amp; Visitors</h2>
-                </div>
-                <div style="display:flex;gap:8px;">
-                    <button class="btn btn-outline btn-sm" id="refresh-btn"><i class="fa-solid fa-rotate"></i> Refresh</button>
-                    <a href="index.html" target="_blank" class="btn btn-navy btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Site</a>
-                </div>
-            </header>
-
-            <main class="content">
-                <!-- DASHBOARD VIEW -->
-                <section id="view-dashboard" class="view active">
-                    <div class="kpi-grid">
-                        <div class="kpi-card"><span>Visitors Today</span><strong id="kpi-today">0</strong><small>Live daily count</small></div>
-                        <div class="kpi-card"><span>Total Visitors</span><strong id="kpi-total">0</strong><small id="kpi-unique">0 unique</small></div>
-                        <div class="kpi-card"><span>WhatsApp Clicks</span><strong id="kpi-wa">0</strong><small>Direct order intents</small></div>
-                        <div class="kpi-card"><span>Voucher Revenue</span><strong id="kpi-rev">GH₵ 0</strong><small id="kpi-orders">0 orders</small></div>
-                        <div class="kpi-card"><span>WASSCE / BECE Stock</span><strong id="kpi-stock">0 / 0</strong><small>Available checkers</small></div>
-                        <div class="kpi-card"><span>Leads / SMS List</span><strong id="kpi-leads">0</strong><small id="kpi-subs">0 SMS subscribers</small></div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-head">
-                            <h3><i class="fa-solid fa-chart-column"></i> Last 14 Days — Visitor Traffic</h3>
-                        </div>
-                        <div class="bar-chart" id="visitor-chart">
-                            <p style="color:var(--muted);font-size:0.86rem;">No visitor data recorded yet.</p>
-                        </div>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-head"><h3>Recent Leads</h3></div>
-                        <div class="table-wrap" id="dash-leads"></div>
-                    </div>
-                </section>
-
-                <!-- GENERIC CRUD VIEW -->
-                <section id="view-crud" class="view">
-                    <div class="panel">
-                        <div class="panel-head">
-                            <h3 id="crud-form-title">Add New Item</h3>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="resetCrudForm()">Clear Form</button>
-                        </div>
-                        <form id="crud-form">
-                            <input type="hidden" id="crud-id">
-                            <div class="form-grid" id="crud-fields"></div>
-                            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-                                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Item</button>
-                                <span id="crud-hint" style="font-size:0.8rem;color:var(--muted);">Tip: Paste multiple photo links separated by commas (,) in ImageURL fields.</span>
-                            </div>
-                        </form>
-                    </div>
-                    <div class="panel">
-                        <div class="panel-head"><h3 id="crud-list-title">Existing Records</h3></div>
-                        <div class="table-wrap" id="crud-table"></div>
-                    </div>
-                </section>
-
-                <!-- VOUCHERS VIEW -->
-                <section id="view-vouchers" class="view">
-                    <div class="kpi-grid">
-                        <div class="kpi-card"><span>WASSCE Available</span><strong id="v-wassce">0</strong><small>Ready for instant SMS</small></div>
-                        <div class="kpi-card"><span>BECE Available</span><strong id="v-bece">0</strong><small>Ready for instant SMS</small></div>
-                    </div>
-                    <div class="panel">
-                        <div class="panel-head"><h3>Bulk Upload New Checkers</h3></div>
-                        <form id="voucher-upload-form">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="v-type">Checker Type</label>
-                                    <select id="v-type">
-                                        <option value="WASSCE">WASSCE</option>
-                                        <option value="BECE">BECE</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="form-group">
-                                <label for="v-lines">Paste Serial &amp; PIN (one per line, separated by comma, tab, or space)</label>
-                                <textarea id="v-lines" rows="6" placeholder="WAEC2026001, 123456789012&#10;WAEC2026002, 987654321098"></textarea>
-                            </div>
-                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-upload"></i> Upload to Inventory</button>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- LEADS & ORDERS VIEW -->
-                <section id="view-leads" class="view">
-                    <div class="panel">
-                        <div class="panel-head"><h3>All Leads &amp; Inquiries</h3></div>
-                        <div class="table-wrap" id="all-leads-table"></div>
-                    </div>
-                    <div class="panel">
-                        <div class="panel-head"><h3>E-Voucher Orders</h3></div>
-                        <div class="table-wrap" id="all-orders-table"></div>
-                    </div>
-                </section>
-
-                <!-- BULK SMS VIEW (Upgraded with Hubtel Setup & Diagnostics) -->
-                <section id="view-sms" class="view">
-                    <!-- Gateway Status Banner -->
-                    <div class="panel">
-                        <div class="panel-head">
-                            <h3><i class="fa-solid fa-tower-broadcast"></i> Hubtel SMS Gateway Status</h3>
-                            <span id="sms-status-badge" class="badge warn">Checking...</span>
-                        </div>
-                        <p id="sms-status-detail" class="helper-note" style="margin-top:0;">Checking Script Properties for Hubtel credentials...</p>
-                    </div>
-
-                    <!-- Owner-Only Hubtel Credential Setup -->
-                    <div class="panel owner-only-block">
-                        <div class="panel-head">
-                            <h3><i class="fa-solid fa-plug-circle-check"></i> SMS Gateway Setup (Owner Only)</h3>
-                            <span class="badge gold">Stored Securely</span>
-                        </div>
-                        <p class="helper-note" style="margin-top:0;margin-bottom:14px;">
-                            Paste your Hubtel SMS API keys here once. They are saved securely inside Apps Script <strong>Script Properties</strong> (never stored in public website code or Google Sheets). Leave Client ID or Secret blank if you only want to update the Sender ID.
-                        </p>
-                        <form id="sms-config-form">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="cfg-client-id">Hubtel Client ID</label>
-                                    <input type="text" id="cfg-client-id" placeholder="Paste Hubtel Client ID" autocomplete="off">
-                                </div>
-                                <div class="form-group">
-                                    <label for="cfg-client-secret">Hubtel Client Secret</label>
-                                    <input type="password" id="cfg-client-secret" placeholder="Paste Hubtel Client Secret" autocomplete="new-password">
-                                </div>
-                                <div class="form-group">
-                                    <label for="cfg-sender-id">Registered Sender ID</label>
-                                    <input type="text" id="cfg-sender-id" placeholder="AZZDIGITAL" maxlength="11">
-                                </div>
-                            </div>
-                            <button type="submit" id="sms-cfg-btn" class="btn btn-navy"><i class="fa-solid fa-shield-halved"></i> Save Hubtel Credentials</button>
-                            <div id="sms-cfg-result" class="status-box" style="display:none;"></div>
-                        </form>
-                    </div>
-
-                    <!-- Send Test SMS Diagnostic Tool -->
-                    <div class="panel">
-                        <div class="panel-head"><h3><i class="fa-solid fa-vial"></i> Send Test SMS (Diagnostic)</h3></div>
-                        <form id="test-sms-form">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="test-sms-phone">Test Phone Number</label>
-                                    <input type="tel" id="test-sms-phone" required placeholder="e.g. 0598160732">
-                                </div>
-                                <div class="form-group">
-                                    <label for="test-sms-msg">Test Message</label>
-                                    <input type="text" id="test-sms-msg" value="TEST: Azz Internet Hub SMS Gateway is active and working!">
-                                </div>
-                            </div>
-                            <button type="submit" id="test-sms-btn" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Send Test SMS</button>
-                            <div id="test-sms-result" class="status-box" style="display:none;"></div>
-                        </form>
-                    </div>
-
-                    <!-- Bulk SMS Broadcast -->
-                    <div class="panel">
-                        <div class="panel-head"><h3><i class="fa-solid fa-bullhorn"></i> Send SMS Broadcast (via Hubtel)</h3></div>
-                        <form id="bulk-sms-form">
-                            <div class="form-group">
-                                <label for="sms-target">Target Audience</label>
-                                <select id="sms-target">
-                                    <option value="SUBSCRIBERS">All SMS Subscribers</option>
-                                    <option value="LEADS">All Website Leads</option>
-                                    <option value="CUSTOM">Custom Phone Numbers</option>
-                                </select>
-                            </div>
-                            <div class="form-group" id="custom-phones-wrap" style="display:none;">
-                                <label for="sms-custom-phones">Phone Numbers (comma or newline separated)</label>
-                                <textarea id="sms-custom-phones" rows="3" placeholder="0598160732, 0595710735, 0592606742"></textarea>
-                            </div>
-                            <div class="form-group">
-                                <label for="sms-msg">Message (<span id="sms-chars">0</span>/480 chars)</label>
-                                <textarea id="sms-msg" rows="4" maxlength="480" required placeholder="AZZ INTERNET HUB: Admissions for UDS & UCC are now open! Contact 0598160732."></textarea>
-                            </div>
-                            <button type="submit" id="bulk-sms-btn" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Bulk SMS</button>
-                            <div id="bulk-sms-result" class="status-box" style="display:none;"></div>
-                        </form>
-                    </div>
-
-                    <div class="panel">
-                        <div class="panel-head"><h3>SMS History &amp; Gateway Responses</h3></div>
-                        <div class="table-wrap" id="sms-logs-table"></div>
-                    </div>
-                </section>
-
-                <!-- TEAM & PASSWORD SECURITY -->
-                <section id="view-account" class="view">
-                    <div class="panel">
-                        <div class="panel-head"><h3><i class="fa-solid fa-key"></i> Change Your Password</h3></div>
-                        <form id="change-pass-form" style="max-width:420px;">
-                            <div class="form-group"><label>Current Password</label><input type="password" id="cp-old" required></div>
-                            <div class="form-group"><label>New Password (min 8 chars)</label><input type="password" id="cp-new" minlength="8" required></div>
-                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-key"></i> Update My Password</button>
-                        </form>
-                    </div>
-
-                    <!-- Owner-Only Unlimited Team Management -->
-                    <div class="panel owner-only-block">
-                        <div class="panel-head">
-                            <h3><i class="fa-solid fa-users"></i> Team Accounts (Unlimited — Owner Only)</h3>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="loadTeamUsers()"><i class="fa-solid fa-rotate"></i> Reload Team</button>
-                        </div>
-                        <p class="helper-note" style="margin-top:0;margin-bottom:14px;">
-                            Manage <strong>Zaroo</strong>, <strong>Kamal</strong>, <strong>Eliasu</strong>, or add as many team members as you need. If you are upgrading from an older sheet that still uses <code>owner</code>, <code>worker1</code>, or <code>worker2</code>, run <strong>renameTeamAccounts()</strong> once in Apps Script to rename them without losing passwords.
-                        </p>
-                        <div class="table-wrap" id="team-users-table"></div>
-                    </div>
-
-                    <div class="panel owner-only-block">
-                        <div class="panel-head"><h3><i class="fa-solid fa-user-plus"></i> Add New Team Member (Owner Only)</h3></div>
-                        <form id="add-user-form">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="nu-fullname">Full Name</label>
-                                    <input type="text" id="nu-fullname" required placeholder="e.g. Amina Yusuf">
-                                </div>
-                                <div class="form-group">
-                                    <label for="nu-username">Login Username</label>
-                                    <input type="text" id="nu-username" required placeholder="e.g. amina (lowercase, no spaces)">
-                                </div>
-                                <div class="form-group">
-                                    <label for="nu-role">Role</label>
-                                    <select id="nu-role">
-                                        <option value="STAFF">STAFF (Content, Vouchers, Leads, SMS)</option>
-                                        <option value="OWNER">OWNER (Full Access incl. Team &amp; Settings)</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="nu-password">Temporary Password (min 8 chars)</label>
-                                    <input type="password" id="nu-password" minlength="8" required placeholder="Min 8 characters">
-                                </div>
-                            </div>
-                            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Add Team Member</button>
-                        </form>
-                    </div>
-
-                    <div class="panel owner-only-block" id="edit-user-panel" style="display:none;">
-                        <div class="panel-head">
-                            <h3><i class="fa-solid fa-user-pen"></i> Edit Team Account: <span id="eu-label"></span></h3>
-                            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('edit-user-panel').style.display='none'">Cancel</button>
-                        </div>
-                        <form id="edit-user-form">
-                            <input type="hidden" id="eu-username">
-                            <div class="form-grid">
-                                <div class="form-group">
-                                    <label for="eu-fullname">Full Name</label>
-                                    <input type="text" id="eu-fullname" required>
-                                </div>
-                                <div class="form-group">
-                                    <label for="eu-role">Role</label>
-                                    <select id="eu-role">
-                                        <option value="STAFF">STAFF</option>
-                                        <option value="OWNER">OWNER</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="eu-status">Account Status</label>
-                                    <select id="eu-status">
-                                        <option value="ACTIVE">ACTIVE</option>
-                                        <option value="DISABLED">DISABLED</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label for="eu-password">New Password (leave blank to keep current)</label>
-                                    <input type="password" id="eu-password" minlength="8" placeholder="Optional reset">
-                                </div>
-                            </div>
-                            <button type="submit" class="btn btn-navy"><i class="fa-solid fa-floppy-disk"></i> Save Account Changes</button>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- SITE SETTINGS (OWNER ONLY) -->
-                <section id="view-settings" class="view">
-                    <div class="panel">
-                        <div class="panel-head"><h3>Website &amp; Pricing Settings</h3></div>
-                        <form id="settings-form">
-                            <div class="form-grid" id="settings-fields"></div>
-                            <button type="submit" class="btn btn-primary" style="margin-top:12px;"><i class="fa-solid fa-floppy-disk"></i> Save Settings</button>
-                        </form>
-                    </div>
-                </section>
-
-                <!-- SECURITY AUDIT LOG (OWNER ONLY) -->
-                <section id="view-audit" class="view">
-                    <div class="panel">
-                        <div class="panel-head"><h3>Security Audit Log (Last 100 Actions)</h3></div>
-                        <div class="table-wrap" id="audit-table"></div>
-                    </div>
-                </section>
-            </main>
-        </div>
-    </div>
-
-    <div id="toast" class="toast"></div>
-
-    <script>
-        // Replace with your NEW unified Code.gs Web App URL
-        const API_URL = "https://script.google.com/macros/s/AKfycbwBogUFSRvMb7NQwnE-TLvrfjirNlItVzzvsyAp3u_oLz_qtFNFETGcIt-UIbVdUlX3/exec";
-        const TOKEN_KEY = "azz_admin_token";
-
-        const SCHEMAS = {
-            Services: [
-                { key: "Title", label: "Service Title", required: true },
-                { key: "Category", label: "Category", placeholder: "Admissions / Creative / Digital" },
-                { key: "Price", label: "Display Price", placeholder: "From GHS 50" },
-                { key: "Icon", label: "Font Awesome Icon", placeholder: "fa-solid fa-laptop-code" },
-                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
-                { key: "Order", label: "Sort Order", type: "number" },
-                { key: "WhatsAppText", label: "WhatsApp Message" },
-                { key: "Description", label: "Description", type: "textarea" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ],
-            Products: [
-                { key: "Title", label: "Product Name", required: true },
-                { key: "Category", label: "Category", placeholder: "E-Vouchers / Graphic Design" },
-                { key: "Price", label: "Price", placeholder: "GHS 50" },
-                { key: "Badge", label: "Badge", placeholder: "Popular / Instant SMS" },
-                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
-                { key: "WhatsAppText", label: "WhatsApp Order Message" },
-                { key: "Description", label: "Description", type: "textarea" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ],
-            Schools: [
-                { key: "Name", label: "Institution Name", required: true },
-                { key: "ShortCode", label: "Short Code", placeholder: "UDS / UCC / KNUST" },
-                { key: "Category", label: "Category", placeholder: "University / Technical / Health Training" },
-                { key: "Status", label: "Admission Status", type: "select", options: ["Open", "Closing Soon", "Upcoming", "Closed"] },
-                { key: "Deadline", label: "Deadline", placeholder: "e.g. 30 Sept 2026" },
-                { key: "Fee", label: "Form Fee", placeholder: "e.g. GHS 220" },
-                { key: "ImageURL", label: "Logo / Crest URL(s) — comma-separated supported", placeholder: "https://...png" },
-                { key: "PortalURL", label: "Official Portal URL" },
-                { key: "WhatsAppText", label: "WhatsApp Apply Message" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ],
-            Gallery: [
-                { key: "Title", label: "Design Title", required: true },
-                { key: "Category", label: "Category", placeholder: "Flyers / Logos / Websites / Branding" },
-                { key: "PriceTag", label: "Price Tag (optional)", placeholder: "e.g. GHS 50" },
-                { key: "ImageURL", label: "HD Image URL(s) — separate multiple links with commas", required: true, placeholder: "https://...jpg, https://...jpg" },
-                { key: "Description", label: "Short Caption", type: "textarea" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ],
-            Deadlines: [
-                { key: "Institution", label: "Headline / Institution", required: true },
-                { key: "Date", label: "Date / Status Badge", placeholder: "Open Now / Closes Fri" },
-                { key: "Status", label: "Status", type: "select", options: ["Open", "Closing Soon", "Upcoming"] },
-                { key: "ImageURL", label: "Thumb URL (optional)" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ],
-            Announcements: [
-                { key: "Title", label: "Announcement Title", required: true },
-                { key: "Category", label: "Category", placeholder: "Service Update / Admissions" },
-                { key: "Date", label: "Date", placeholder: "2026-12-19" },
-                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
-                { key: "Content", label: "Content", type: "textarea" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ],
-            CustomItems: [
-                { key: "SectionName", label: "Section Title (groups automatically!)", required: true, placeholder: "e.g. Student Discounts" },
-                { key: "Title", label: "Card Title", required: true },
-                { key: "Subtitle", label: "Subtitle (optional)" },
-                { key: "Badge", label: "Badge (optional)" },
-                { key: "ImageURL", label: "Image URL(s) — separate multiple links with commas", placeholder: "https://...jpg, https://...jpg" },
-                { key: "LinkURL", label: "Button Link URL (optional)" },
-                { key: "ButtonText", label: "Button Text", placeholder: "Learn More" },
-                { key: "Description", label: "Description", type: "textarea" },
-                { key: "Active", label: "Active", type: "select", options: ["YES", "NO"] }
-            ]
-        };
-
-        let TOKEN = sessionStorage.getItem(TOKEN_KEY) || "";
-        let CURRENT_USER = null;
-        let CURRENT_CRUD_SHEET = "Services";
-        let DASH_DATA = null;
-
-        function esc(v) {
-            return String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-        }
-        function toast(msg) {
-            const t = document.getElementById("toast");
-            t.textContent = msg;
-            t.classList.add("show");
-            setTimeout(() => t.classList.remove("show"), 3600);
-        }
-        function showBox(id, type, msg) {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.style.display = "block";
-            el.className = "status-box " + (type || "");
-            el.textContent = msg;
-        }
-        function parseImgList(raw) {
-            return String(raw || "").split(",").map(s => s.trim()).filter(Boolean);
-        }
-
-        async function api(action, extra = {}) {
-            const res = await fetch(API_URL, {
-                method: "POST",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({ action, token: TOKEN, ...extra })
-            });
-            const data = await res.json();
-            if (data.authError) {
-                forceLogout();
-                throw new Error(data.message || "Session expired");
-            }
-            return data;
-        }
-
-        // INIT
-        document.addEventListener("DOMContentLoaded", () => {
-            if (TOKEN) verifyExistingSession();
-            bindEvents();
-        });
-
-        async function verifyExistingSession() {
-            try {
-                const res = await api("adminVerifySession");
-                if (res.ok) enterPortal(res.user);
-            } catch (_) {
-                forceLogout();
-            }
-        }
-
-        function bindEvents() {
-            document.getElementById("login-form").addEventListener("submit", async (e) => {
-                e.preventDefault();
-                const btn = document.getElementById("login-btn");
-                const err = document.getElementById("login-error");
-                err.textContent = "";
-                btn.disabled = true;
-                try {
-                    const res = await api("adminLogin", {
-                        username: document.getElementById("login-user").value.trim(),
-                        password: document.getElementById("login-pass").value
-                    });
-                    if (res.ok) {
-                        TOKEN = res.token;
-                        sessionStorage.setItem(TOKEN_KEY, TOKEN);
-                        enterPortal(res.user);
-                    } else {
-                        err.textContent = res.message || "Login failed.";
-                    }
-                } catch (ex) {
-                    err.textContent = "Connection error. Check API_URL.";
-                } finally {
-                    btn.disabled = false;
-                }
-            });
-
-            document.getElementById("logout-btn").addEventListener("click", async () => {
-                try { await api("adminLogout"); } catch (_) {}
-                forceLogout();
-            });
-
-            document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-                document.getElementById("sidebar").classList.toggle("open");
-            });
-
-            document.getElementById("refresh-btn").addEventListener("click", () => loadDashboard());
-
-            document.querySelectorAll(".nav-btn[data-view]").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-                    btn.classList.add("active");
-                    document.getElementById("sidebar").classList.remove("open");
-                    const v = btn.dataset.view;
-                    if (btn.dataset.crud === "1") {
-                        openCrudView(v);
-                    } else {
-                        showView(v);
-                    }
-                });
-            });
-
-            document.getElementById("crud-form").addEventListener("submit", saveCrudItem);
-            document.getElementById("voucher-upload-form").addEventListener("submit", uploadVouchers);
-            document.getElementById("sms-target").addEventListener("change", (e) => {
-                document.getElementById("custom-phones-wrap").style.display = e.target.value === "CUSTOM" ? "block" : "none";
-            });
-            document.getElementById("sms-msg").addEventListener("input", (e) => {
-                document.getElementById("sms-chars").textContent = e.target.value.length;
-            });
-            document.getElementById("sms-config-form").addEventListener("submit", saveSmsConfig);
-            document.getElementById("test-sms-form").addEventListener("submit", sendTestSMS);
-            document.getElementById("bulk-sms-form").addEventListener("submit", sendBulkSMS);
-            document.getElementById("change-pass-form").addEventListener("submit", changeOwnPassword);
-            document.getElementById("add-user-form").addEventListener("submit", addTeamUser);
-            document.getElementById("edit-user-form").addEventListener("submit", saveEditedUser);
-            document.getElementById("settings-form").addEventListener("submit", saveSettings);
-        }
-
-        function enterPortal(user) {
-            CURRENT_USER = user;
-            document.body.className = "role-" + user.role;
-            document.getElementById("chip-name").textContent = user.fullName || user.username;
-            document.getElementById("chip-role").textContent = user.role;
-            document.getElementById("login-screen").style.display = "none";
-            document.getElementById("app-shell").classList.add("active");
-            loadDashboard();
-        }
-
-        function forceLogout() {
-            TOKEN = "";
-            sessionStorage.removeItem(TOKEN_KEY);
-            document.getElementById("app-shell").classList.remove("active");
-            document.getElementById("login-screen").style.display = "flex";
-        }
-
-        function showView(viewId) {
-            document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-            const el = document.getElementById("view-" + viewId);
-            if (el) el.classList.add("active");
-            document.getElementById("view-title").textContent = {
-                dashboard: "Dashboard & Visitors",
-                vouchers: "E-Voucher Inventory",
-                leads: "Leads & Orders",
-                sms: "Bulk SMS & Gateway",
-                account: "Team & Security",
-                settings: "Site Settings",
-                audit: "Security Audit Log"
-            }[viewId] || viewId;
-
-            if (viewId === "leads") renderLeadsAndOrders();
-            if (viewId === "sms") { loadSmsStatus(); loadSmsLogs(); }
-            if (viewId === "account" && CURRENT_USER && CURRENT_USER.role === "OWNER") loadTeamUsers();
-            if (viewId === "audit") loadAuditLogs();
-            if (viewId === "settings") renderSettingsForm();
-        }
-
-        async function loadDashboard() {
-            try {
-                const res = await api("getAdminDashboard");
-                DASH_DATA = res;
-                const k = res.kpis;
-                document.getElementById("kpi-today").textContent = k.visitorsToday.toLocaleString();
-                document.getElementById("kpi-total").textContent = k.visitorsTotal.toLocaleString();
-                document.getElementById("kpi-unique").textContent = `${k.uniqueVisitors.toLocaleString()} unique visitors`;
-                document.getElementById("kpi-wa").textContent = k.whatsappClicks.toLocaleString();
-                document.getElementById("kpi-rev").textContent = `GH₵ ${Number(k.revenueGHS).toFixed(2)}`;
-                document.getElementById("kpi-orders").textContent = `${k.ordersCount} orders`;
-                document.getElementById("kpi-stock").textContent = `${k.wassceStock} / ${k.beceStock}`;
-                document.getElementById("kpi-leads").textContent = k.totalLeads;
-                document.getElementById("kpi-subs").textContent = `${k.smsSubscribers} SMS subscribers`;
-                document.getElementById("v-wassce").textContent = k.wassceStock;
-                document.getElementById("v-bece").textContent = k.beceStock;
-
-                renderVisitorChart(res.recentDays || []);
-                renderTable("dash-leads", res.recentLeads || [], ["Timestamp","Name","Phone","Service","Status"]);
-            } catch (e) {
-                toast("Failed to load dashboard: " + e.message);
-            }
-        }
-
-        function renderVisitorChart(days) {
-            const box = document.getElementById("visitor-chart");
-            if (!days.length) {
-                box.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No visitor data recorded yet.</p>';
-                return;
-            }
-            const max = Math.max(...days.map(d => d.visits), 1);
-            box.innerHTML = days.map(d => {
-                const pct = Math.max(4, Math.round((d.visits / max) * 100));
-                const short = String(d.date).slice(5);
-                return `<div class="bar-col"><span class="bar-val">${d.visits}</span><div class="bar-fill" style="height:${pct}%"></div><span class="bar-lbl">${esc(short)}</span></div>`;
-            }).join("");
-        }
-
-        /* ==================== GENERIC CRUD MANAGER ==================== */
-        async function openCrudView(sheetName) {
-            CURRENT_CRUD_SHEET = sheetName;
-            document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-            document.getElementById("view-crud").classList.add("active");
-            document.getElementById("view-title").textContent = "Manage " + sheetName;
-            document.getElementById("crud-form-title").textContent = "Add / Edit " + sheetName;
-            document.getElementById("crud-list-title").textContent = sheetName + " Records";
-
-            const fields = SCHEMAS[sheetName] || [];
-            document.getElementById("crud-fields").innerHTML = fields.map(f => {
-                let input = "";
-                if (f.type === "select") {
-                    input = `<select data-key="${f.key}">${f.options.map(o => `<option value="${o}">${o}</option>`).join("")}</select>`;
-                } else if (f.type === "textarea") {
-                    input = `<textarea data-key="${f.key}" rows="2" placeholder="${esc(f.placeholder || "")}"></textarea>`;
-                } else {
-                    input = `<input type="${f.type || "text"}" data-key="${f.key}" ${f.required ? "required" : ""} placeholder="${esc(f.placeholder || "")}">`;
-                }
-                const fullRow = f.type === "textarea" || f.key === "ImageURL";
-                return `<div class="form-group" ${fullRow ? 'style="grid-column:1/-1"' : ""}><label>${esc(f.label)}</label>${input}</div>`;
-            }).join("");
-            resetCrudForm();
-
-            try {
-                const res = await api("getSheetRecords", { sheet: sheetName });
-                renderCrudTable(res.rows || []);
-            } catch (e) {
-                toast("Error loading " + sheetName);
-            }
-        }
-
-        function resetCrudForm() {
-            document.getElementById("crud-id").value = "";
-            document.querySelectorAll("#crud-fields [data-key]").forEach(el => {
-                el.value = el.tagName === "SELECT" ? el.options[0].value : "";
-            });
-        }
-
-        function renderCrudTable(rows) {
-            const box = document.getElementById("crud-table");
-            if (!rows.length) {
-                box.innerHTML = '<p style="color:var(--muted);padding:12px;">No records yet. Use the form above to add your first item!</p>';
-                return;
-            }
-            const cols = Object.keys(rows[0]).slice(0, 6);
-            box.innerHTML = `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}<th>Actions</th></tr></thead><tbody>` +
-                rows.map(r => {
-                    const id = esc(r.ID || "");
-                    const cells = cols.map(c => {
-                        if (c === "ImageURL" && r[c]) {
-                            const imgs = parseImgList(r[c]);
-                            const extraBadge = imgs.length > 1 ? `<span class="badge">+${imgs.length - 1}</span>` : "";
-                            return `<td><div class="thumb-wrap"><img class="thumb" src="${esc(imgs[0])}" alt="">${extraBadge}</div></td>`;
-                        }
-                        return `<td>${esc(String(r[c] ?? "").slice(0, 60))}</td>`;
-                    }).join("");
-                    const encoded = encodeURIComponent(JSON.stringify(r));
-                    return `<tr>${cells}<td style="white-space:nowrap;">
-                        <button class="btn btn-outline btn-sm" onclick="editCrudRow('${encoded}')"><i class="fa-solid fa-pen"></i></button>
-                        <button class="btn btn-danger btn-sm" onclick="deleteCrudRow('${id}')"><i class="fa-solid fa-trash"></i></button>
-                    </td></tr>`;
-                }).join("") + `</tbody></table>`;
-        }
-
-        window.editCrudRow = function(encoded) {
-            const row = JSON.parse(decodeURIComponent(encoded));
-            document.getElementById("crud-id").value = row.ID || "";
-            document.querySelectorAll("#crud-fields [data-key]").forEach(el => {
-                const k = el.dataset.key;
-                if (row[k] !== undefined) el.value = row[k];
-            });
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        };
-
-        async function saveCrudItem(e) {
-            e.preventDefault();
-            const item = { ID: document.getElementById("crud-id").value || "" };
-            document.querySelectorAll("#crud-fields [data-key]").forEach(el => {
-                item[el.dataset.key] = el.value.trim();
-            });
-            try {
-                const res = await api("saveItem", { sheet: CURRENT_CRUD_SHEET, item });
-                if (res.ok) {
-                    toast(res.message || "Saved!");
-                    openCrudView(CURRENT_CRUD_SHEET);
-                } else {
-                    toast(res.message || "Save failed.");
-                }
-            } catch (ex) {
-                toast("Error: " + ex.message);
-            }
-        }
-
-        window.deleteCrudRow = async function(id) {
-            if (!confirm("Delete this item permanently?")) return;
-            const res = await api("deleteItem", { sheet: CURRENT_CRUD_SHEET, id });
-            if (res.ok) {
-                toast("Deleted!");
-                openCrudView(CURRENT_CRUD_SHEET);
-            }
-        };
-
-        /* ==================== VOUCHERS & LEADS ==================== */
-        async function uploadVouchers(e) {
-            e.preventDefault();
-            const res = await api("addVouchers", {
-                checkerType: document.getElementById("v-type").value,
-                lines: document.getElementById("v-lines").value
-            });
-            if (res.ok) {
-                toast(`Added ${res.added} vouchers! Total available: ${res.available}`);
-                document.getElementById("v-lines").value = "";
-                loadDashboard();
-            } else {
-                toast(res.message || "Upload failed");
-            }
-        }
-
-        function renderTable(id, rows, cols) {
-            const box = document.getElementById(id);
-            if (!rows.length) {
-                box.innerHTML = '<p style="color:var(--muted);font-size:0.86rem;">No records yet.</p>';
-                return;
-            }
-            box.innerHTML = `<table><thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>` +
-                rows.map(r => `<tr>${cols.map(c => `<td>${esc(String(r[c] ?? "").slice(0, 120))}</td>`).join("")}</tr>`).join("") +
-                `</tbody></table>`;
-        }
-
-        async function renderLeadsAndOrders() {
-            const [l, o] = await Promise.all([
-                api("getSheetRecords", { sheet: "Leads" }),
-                api("getSheetRecords", { sheet: "Orders" })
-            ]);
-            renderTable("all-leads-table", (l.rows || []).reverse(), ["Timestamp","Name","Phone","Service","Message","Status"]);
-            renderTable("all-orders-table", (o.rows || []).reverse(), ["Timestamp","Type","Quantity","TotalPaid","BuyerName","BuyerPhone","PaystackRef"]);
-        }
-
-        /* ==================== HUBTEL SMS GATEWAY & DIAGNOSTICS ==================== */
-        async function loadSmsStatus() {
-            const badge = document.getElementById("sms-status-badge");
-            const detail = document.getElementById("sms-status-detail");
-            try {
-                const res = await api("getSmsStatus");
-                if (res.ok && res.configured) {
-                    badge.className = "badge ok";
-                    badge.textContent = "Ready • Connected";
-                    detail.innerHTML = `Sender ID: <strong>${esc(res.senderId)}</strong> &bull; Client ID &amp; Secret saved securely in Script Properties &bull; Subscribers: <strong>${res.subscribers}</strong>`;
-                } else {
-                    badge.className = "badge err";
-                    badge.textContent = "Not Configured";
-                    detail.textContent = "Hubtel Client ID and/or Client Secret are missing! Ask Zaroo (Owner) to paste them in SMS Gateway Setup below, then run Send Test SMS.";
-                }
-                const sidInput = document.getElementById("cfg-sender-id");
-                if (sidInput && !sidInput.value && res.senderId) sidInput.value = res.senderId;
-            } catch (e) {
-                badge.className = "badge err";
-                badge.textContent = "Check Failed";
-                detail.textContent = "Could not verify gateway status: " + e.message;
-            }
-        }
-
-        async function saveSmsConfig(e) {
-            e.preventDefault();
-            const btn = document.getElementById("sms-cfg-btn");
-            btn.disabled = true;
-            try {
-                const res = await api("saveSmsCredentials", {
-                    clientId: document.getElementById("cfg-client-id").value.trim(),
-                    clientSecret: document.getElementById("cfg-client-secret").value.trim(),
-                    senderId: document.getElementById("cfg-sender-id").value.trim()
-                });
-                showBox("sms-cfg-result", res.ok ? "ok" : "err", res.message || (res.ok ? "Saved!" : "Failed to save."));
-                if (res.ok) {
-                    document.getElementById("cfg-client-id").value = "";
-                    document.getElementById("cfg-client-secret").value = "";
-                    loadSmsStatus();
-                    toast("Hubtel credentials saved!");
-                }
-            } catch (ex) {
-                showBox("sms-cfg-result", "err", "Error: " + ex.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function sendTestSMS(e) {
-            e.preventDefault();
-            const btn = document.getElementById("test-sms-btn");
-            btn.disabled = true;
-            showBox("test-sms-result", "", "Sending test SMS via Hubtel...");
-            try {
-                const res = await api("sendTestSMS", {
-                    phone: document.getElementById("test-sms-phone").value.trim(),
-                    message: document.getElementById("test-sms-msg").value.trim()
-                });
-                const detail = res.detail ? ` (Hubtel HTTP ${res.httpStatus || 0}: ${res.detail})` : "";
-                showBox("test-sms-result", res.ok ? "ok" : "err", (res.message || "Done") + (res.ok ? detail : ""));
-                loadSmsLogs();
-                toast(res.ok ? "Test SMS sent!" : "Test SMS failed — check diagnostic box.");
-            } catch (ex) {
-                showBox("test-sms-result", "err", "Network error: " + ex.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function sendBulkSMS(e) {
-            e.preventDefault();
-            const target = document.getElementById("sms-target").value;
-            const message = document.getElementById("sms-msg").value.trim();
-            if (!confirm(`Send this SMS to ${target}?`)) return;
-            const btn = document.getElementById("bulk-sms-btn");
-            btn.disabled = true;
-            showBox("bulk-sms-result", "", "Sending broadcast via Hubtel...");
-            try {
-                const res = await api("sendBulkSMS", {
-                    target,
-                    message,
-                    customPhones: document.getElementById("sms-custom-phones").value
-                });
-                showBox("bulk-sms-result", res.ok ? "ok" : "err", res.message || (res.ok ? "Sent!" : "SMS failed."));
-                if (res.ok) {
-                    document.getElementById("sms-msg").value = "";
-                    document.getElementById("sms-chars").textContent = "0";
-                }
-                loadSmsLogs();
-                toast(res.ok ? `Sent ${res.sent}/${res.total} SMS!` : "SMS failed — see details.");
-            } catch (ex) {
-                showBox("bulk-sms-result", "err", "Network error: " + ex.message);
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        async function loadSmsLogs() {
-            const res = await api("getSheetRecords", { sheet: "SMSLogs" });
-            renderTable("sms-logs-table", (res.rows || []).reverse(), ["Timestamp","SentBy","TargetGroup","Recipients","Status","ProviderResponse","Message"]);
-        }
-
-        /* ==================== UNLIMITED TEAM & PASSWORDS ==================== */
-        async function changeOwnPassword(e) {
-            e.preventDefault();
-            const res = await api("changePassword", {
-                currentPassword: document.getElementById("cp-old").value,
-                newPassword: document.getElementById("cp-new").value
-            });
-            toast(res.message || (res.ok ? "Updated!" : "Failed"));
-            if (res.ok) e.target.reset();
-        }
-
-        async function loadTeamUsers() {
-            const box = document.getElementById("team-users-table");
-            try {
-                const res = await api("listUsers");
-                const users = res.users || [];
-                if (!users.length) {
-                    box.innerHTML = '<p style="color:var(--muted);">No team accounts found.</p>';
-                    return;
-                }
-                box.innerHTML = `<table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th>Last Login</th><th>Actions</th></tr></thead><tbody>` +
-                    users.map(u => {
-                        const isSelf = CURRENT_USER && String(u.username).toLowerCase() === String(CURRENT_USER.username).toLowerCase();
-                        const statusCls = String(u.status).toUpperCase() === "ACTIVE" ? "ok" : "err";
-                        const roleCls = String(u.role).toUpperCase() === "OWNER" ? "gold" : "";
-                        const encoded = encodeURIComponent(JSON.stringify(u));
-                        const last = u.lastLogin ? String(u.lastLogin).slice(0, 16).replace("T", " ") : "Never";
-                        return `<tr>
-                            <td><strong>${esc(u.fullName || u.username)}</strong></td>
-                            <td><code>${esc(u.username)}</code></td>
-                            <td><span class="badge ${roleCls}">${esc(u.role)}</span></td>
-                            <td><span class="badge ${statusCls}">${esc(u.status)}</span></td>
-                            <td>${esc(last)}</td>
-                            <td style="white-space:nowrap;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="openEditUser('${encoded}')"><i class="fa-solid fa-pen"></i> Edit / Reset</button>
-                                ${isSelf ? "" : `<button type="button" class="btn btn-danger btn-sm" onclick="removeTeamUser('${esc(u.username)}','${esc(u.fullName || u.username)}')"><i class="fa-solid fa-trash"></i></button>`}
-                            </td>
-                        </tr>`;
-                    }).join("") + `</tbody></table>`;
-            } catch (ex) {
-                box.innerHTML = `<p style="color:var(--danger);">Could not load team accounts: ${esc(ex.message)}</p>`;
-            }
-        }
-
-        async function addTeamUser(e) {
-            e.preventDefault();
-            try {
-                const res = await api("addUser", {
-                    fullName: document.getElementById("nu-fullname").value.trim(),
-                    username: document.getElementById("nu-username").value.trim().toLowerCase(),
-                    role: document.getElementById("nu-role").value,
-                    password: document.getElementById("nu-password").value
-                });
-                toast(res.message || (res.ok ? "Member added!" : "Failed"));
-                if (res.ok) {
-                    e.target.reset();
-                    loadTeamUsers();
-                }
-            } catch (ex) {
-                toast("Error: " + ex.message);
-            }
-        }
-
-        window.openEditUser = function(encoded) {
-            const u = JSON.parse(decodeURIComponent(encoded));
-            document.getElementById("eu-username").value = u.username;
-            document.getElementById("eu-label").textContent = `${u.fullName || u.username} (${u.username})`;
-            document.getElementById("eu-fullname").value = u.fullName || u.username;
-            document.getElementById("eu-role").value = String(u.role || "STAFF").toUpperCase();
-            document.getElementById("eu-status").value = String(u.status || "ACTIVE").toUpperCase();
-            document.getElementById("eu-password").value = "";
-            const panel = document.getElementById("edit-user-panel");
-            panel.style.display = "block";
-            panel.scrollIntoView({ behavior: "smooth", block: "center" });
-        };
-
-        async function saveEditedUser(e) {
-            e.preventDefault();
-            const payload = {
-                targetUsername: document.getElementById("eu-username").value,
-                fullName: document.getElementById("eu-fullname").value.trim(),
-                role: document.getElementById("eu-role").value,
-                status: document.getElementById("eu-status").value
-            };
-            const np = document.getElementById("eu-password").value;
-            if (np) payload.newPassword = np;
-            try {
-                const res = await api("updateUser", payload);
-                toast(res.message || "Updated!");
-                if (res.ok) {
-                    document.getElementById("edit-user-panel").style.display = "none";
-                    loadTeamUsers();
-                }
-            } catch (ex) {
-                toast("Error: " + ex.message);
-            }
-        }
-
-        window.removeTeamUser = async function(username, fullName) {
-            if (!confirm(`Remove ${fullName} (${username}) from the Admin Portal permanently?`)) return;
-            try {
-                const res = await api("deleteUser", { targetUsername: username });
-                toast(res.message || "Removed.");
-                if (res.ok) loadTeamUsers();
-            } catch (ex) {
-                toast("Error: " + ex.message);
-            }
-        };
-
-        /* ==================== SETTINGS & AUDIT ==================== */
-        function renderSettingsForm() {
-            const s = (DASH_DATA && DASH_DATA.settings) || {};
-            const keys = [
-                ["whatsapp_number", "WhatsApp Number (no +)"],
-                ["phone_primary", "Display Phone 1"],
-                ["phone_secondary", "Display Phone 2"],
-                ["phone_tertiary", "Display Phone 3"],
-                ["sms_sender_id", "Hubtel Sender ID"],
-                ["voucher_price_1", "Checker Price 1-3 (GHS)"],
-                ["voucher_price_4", "Checker Price 4 (GHS)"],
-                ["voucher_price_5", "Checker Price 5+ (GHS)"]
-            ];
-            document.getElementById("settings-fields").innerHTML = keys.map(([k, lbl]) =>
-                `<div class="form-group"><label>${esc(lbl)}</label><input data-skey="${k}" value="${esc(s[k] || "")}"></div>`
-            ).join("");
-        }
-
-        async function saveSettings(e) {
-            e.preventDefault();
-            const settings = {};
-            document.querySelectorAll("#settings-fields [data-skey]").forEach(el => {
-                settings[el.dataset.skey] = el.value.trim();
-            });
-            const res = await api("updateSettings", { settings });
-            if (res.ok) {
-                toast("Settings saved!");
-                DASH_DATA.settings = res.settings;
-            }
-        }
-
-        async function loadAuditLogs() {
-            const res = await api("getAuditLog");
-            renderTable("audit-table", res.logs || [], ["Timestamp","Username","Role","Action","Details"]);
-        }
-    </script>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <button class="btn btn-sm" onclick="populateNewsEdit('${escapeAttribute(id)}')">Edit</button>
+            <button class="remove-btn" onclick="deleteNews('${escapeAttribute(id)}')">Delete</button>
+          </div>
+        </div>`;
+    }).join('');
+  } else container.innerHTML = `<p style="color:#ef4444;">${escapeHTML(res.message || 'Failed')}</p>`;
+}
+
+document.getElementById('addNewsForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submitNewsBtn');
+  const editId = document.getElementById('editNewsId').value;
+  setAdminLoading(btn, true, editId ? 'Saving...' : 'Publishing...');
+
+  const rawImages = document.getElementById('newsImg').value || '';
+  const cleaned = rawImages.split(',').map(u => u.trim()).filter(Boolean).join(', ');
+
+  const res = await postData({
+    action: editId ? 'editNews' : 'postNews',
+    id: editId,
+    title: document.getElementById('newsTitle').value,
+    imageUrl: cleaned,
+    content: document.getElementById('newsContent').value
+  });
+  setAdminLoading(btn, false, editId ? 'Save Changes' : 'Publish');
+  if (res.status === 'success') {
+    alert(editId ? 'Updated!' : 'Published!');
+    resetNewsForm();
+    fetchNewsList();
+  } else alert('Error: ' + res.message);
+});
+
+window.populateNewsEdit = function(id) {
+  const item = loadedNewsData.find(n => (n.ID || n.id) == id || (n.Title || n.title) == id);
+  if (!item) return;
+  document.getElementById('editNewsId').value = item.ID || item.Title;
+  document.getElementById('newsTitle').value = item.Title || '';
+  document.getElementById('newsImg').value = (item.ImageURL || '').split(',').map(u => u.trim()).filter(Boolean).join(', ');
+  document.getElementById('newsContent').value = item.Content || '';
+  document.getElementById('newsFormTitle').innerText = 'Edit Announcement';
+  document.getElementById('submitNewsBtn').querySelector('.btn-text').innerText = 'Save Changes';
+  document.getElementById('cancelNewsEditBtn').style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+document.getElementById('cancelNewsEditBtn')?.addEventListener('click', resetNewsForm);
+function resetNewsForm() {
+  document.getElementById('editNewsId').value = '';
+  document.getElementById('addNewsForm').reset();
+  document.getElementById('newsFormTitle').innerText = 'Publish Announcement / News';
+  document.getElementById('submitNewsBtn').querySelector('.btn-text').innerText = 'Publish';
+  document.getElementById('cancelNewsEditBtn').style.display = 'none';
+}
+window.deleteNews = async function(id) {
+  if (!confirm('Delete this announcement?')) return;
+  const res = await postData({ action: 'deleteNews', id });
+  if (res.status === 'success') { alert('Deleted'); fetchNewsList(); }
+  else alert(res.message || 'Failed');
+};
+
+/* ========== SMS ========== */
+async function initializeSMSAdmin() {
+  await Promise.all([loadHubtelSettings(), loadSMSSubscribers(), loadSMSLogs()]);
+  updateBulkPreview();
+}
+
+async function loadHubtelSettings() {
+  const res = await postData({ action: 'getHubtelSettings' });
+  if (res.status !== 'success') return;
+  const d = res.data || {};
+  document.getElementById('hubtelClientId').value = d.clientId || '';
+  document.getElementById('hubtelClientSecret').value = d.clientSecret || '';
+  document.getElementById('hubtelSenderId').value = d.senderId || '';
+  document.getElementById('hubtelEndpoint').value = d.apiEndpoint || 'https://smsc.hubtel.com/v1/messages/send';
+  document.getElementById('hubtelOrganization').value = d.organization || '';
+}
+
+document.getElementById('hubtelSettingsForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('saveHubtelBtn');
+  setAdminLoading(btn, true, 'Saving...');
+  const res = await postData({
+    action: 'saveHubtelSettings',
+    clientId: document.getElementById('hubtelClientId').value.trim(),
+    clientSecret: document.getElementById('hubtelClientSecret').value.trim(),
+    senderId: document.getElementById('hubtelSenderId').value.trim(),
+    apiEndpoint: document.getElementById('hubtelEndpoint').value.trim(),
+    organization: document.getElementById('hubtelOrganization').value.trim()
+  });
+  setAdminLoading(btn, false, 'Save Settings');
+  if (res.status === 'success') alert('Settings saved');
+  else alert(res.message || 'Failed');
+});
+
+document.getElementById('testHubtelBtn')?.addEventListener('click', async () => {
+  const btn = document.getElementById('testHubtelBtn');
+  setAdminLoading(btn, true, 'Testing...');
+  const res = await postData({ action: 'testHubtel' });
+  setAdminLoading(btn, false, 'Test');
+  alert(res.message || 'Done');
+});
+
+document.getElementById('bulkSMSMessage')?.addEventListener('input', updateBulkPreview);
+document.getElementById('bulkAudience')?.addEventListener('change', updateBulkPreview);
+
+function updateBulkPreview() {
+  const message = document.getElementById('bulkSMSMessage')?.value || 'Dear {{name}}, ...';
+  const audience = document.getElementById('bulkAudience')?.value || 'All';
+  const example = loadedSubscribers.find(s => audience === 'All' || String(s.Role||'').trim() === audience) ||
+                  loadedSubscribers[0] || { Name: 'Student Name', Role: 'Student', Phone: '233241234567' };
+  const preview = message
+    .replace(/\{\{\s*name\s*\}\}/gi, example.Name || 'Student Name')
+    .replace(/\{\{\s*role\s*\}\}/gi, example.Role || 'Student')
+    .replace(/\{\{\s*phone\s*\}\}/gi, example.Phone || '233241234567');
+  const box = document.getElementById('bulkSMSPreview');
+  if (box) box.innerHTML = '<strong>Preview:</strong><br>' + escapeHTML(preview);
+}
+
+document.getElementById('bulkSMSForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const message = document.getElementById('bulkSMSMessage').value.trim();
+  if (!message) return alert('Enter message');
+  const audience = document.getElementById('bulkAudience').value;
+  if (!confirm('Send this SMS to the selected audience?')) return;
+  const btn = document.getElementById('sendBulkSMSBtn');
+  setAdminLoading(btn, true, 'Sending...');
+  const res = await postData({ action: 'sendBulkSMS', audience, message, sentBy: 'Admin' });
+  setAdminLoading(btn, false, 'Send Bulk SMS');
+  if (res.status === 'success') {
+    alert(`Done!\nTotal: ${res.total}\nSuccess: ${res.successCount}\nFailed: ${res.failureCount}`);
+    await Promise.all([loadSMSSubscribers(), loadSMSLogs()]);
+  } else alert(res.message || 'Failed');
+});
+
+document.getElementById('individualSMSForm')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('sendIndividualSMSBtn');
+  setAdminLoading(btn, true, 'Sending...');
+  const res = await postData({
+    action: 'sendIndividualSMS',
+    name: document.getElementById('individualName').value.trim(),
+    role: document.getElementById('individualRole').value,
+    phone: document.getElementById('individualPhone').value.trim(),
+    message: document.getElementById('individualSMSMessage').value.trim(),
+    sentBy: 'Admin'
+  });
+  setAdminLoading(btn, false, 'Send SMS');
+  if (res.status === 'success') {
+    alert('SMS submitted');
+    document.getElementById('individualSMSForm').reset();
+    loadSMSLogs();
+  } else alert(res.message || 'Failed');
+});
+
+document.getElementById('refreshSubscribersBtn')?.addEventListener('click', loadSMSSubscribers);
+async function loadSMSSubscribers() {
+  const container = document.getElementById('smsSubscribersTable');
+  const btn = document.getElementById('refreshSubscribersBtn');
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
+  setAdminLoading(btn, true, 'Loading...');
+  const res = await postData({ action: 'getSMSSubscribers' });
+  setAdminLoading(btn, false, 'Refresh');
+  if (res.status !== 'success') {
+    container.innerHTML = `<p style="color:#dc2626;">${escapeHTML(res.message || 'Failed')}</p>`;
+    return;
+  }
+  loadedSubscribers = res.data || [];
+  updateSMSStats();
+  if (!loadedSubscribers.length) {
+    container.innerHTML = '<p style="color:#64748b;">No subscribers yet.</p>';
+    updateBulkPreview();
+    return;
+  }
+  container.innerHTML = `
+    <div class="subscriber-table-wrapper">
+      <table class="subscriber-table">
+        <thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead>
+        <tbody>
+          ${loadedSubscribers.map(item => {
+            const role = item.Role || 'General';
+            let badge = 'badge-general';
+            if (role === 'Student') badge = 'badge-student';
+            else if (role === 'Parent') badge = 'badge-parent';
+            else if (role === 'Teacher') badge = 'badge-teacher';
+            return `<tr>
+              <td>${escapeHTML(item.Name || '')}</td>
+              <td><span class="badge ${badge}">${escapeHTML(role)}</span></td>
+              <td>${escapeHTML(item.Phone || '')}</td>
+              <td><span class="badge badge-active">${escapeHTML(item.Status || 'Active')}</span></td>
+              <td>${escapeHTML(item['Date Joined'] || '')}</td>
+              <td><button class="remove-btn" onclick="removeSMSSubscriber('${escapeAttribute(item.ID)}')">Remove</button></td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  updateBulkPreview();
+}
+function updateSMSStats() {
+  document.getElementById('smsTotalSubscribers').textContent = loadedSubscribers.length;
+  document.getElementById('smsStudents').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='student').length;
+  document.getElementById('smsParents').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='parent').length;
+  document.getElementById('smsTeachers').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='teacher').length;
+  document.getElementById('smsGeneral').textContent = loadedSubscribers.filter(s => String(s.Role||'').toLowerCase()==='general').length;
+}
+window.removeSMSSubscriber = async function(id) {
+  if (!confirm('Remove this subscriber?')) return;
+  const res = await postData({ action: 'deleteSMSSubscriber', id });
+  if (res.status === 'success') { alert('Removed'); loadSMSSubscribers(); }
+  else alert(res.message || 'Failed');
+};
+
+document.getElementById('refreshSMSLogsBtn')?.addEventListener('click', loadSMSLogs);
+async function loadSMSLogs() {
+  const container = document.getElementById('smsLogsTable');
+  const btn = document.getElementById('refreshSMSLogsBtn');
+  container.innerHTML = '<p style="color:#64748b;">Loading...</p>';
+  setAdminLoading(btn, true, 'Loading...');
+  const res = await postData({ action: 'getSMSLogs' });
+  setAdminLoading(btn, false, 'Refresh');
+  if (res.status !== 'success') {
+    container.innerHTML = '<p style="color:#dc2626;">Unable to load logs.</p>';
+    return;
+  }
+  const logs = res.data || [];
+  if (!logs.length) {
+    container.innerHTML = '<p style="color:#64748b;">No SMS activity yet.</p>';
+    return;
+  }
+  container.innerHTML = `
+    <div class="subscriber-table-wrapper">
+      <table class="subscriber-table">
+        <thead><tr><th>Date</th><th>Type</th><th>Recipient</th><th>Name</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>
+          ${logs.map(log => `
+            <tr>
+              <td>${escapeHTML(log.Date || '')}</td>
+              <td>${escapeHTML(log.Type || '')}</td>
+              <td>${escapeHTML(log.Recipient || '')}</td>
+              <td>${escapeHTML(log['Recipient Name'] || '')}</td>
+              <td>${escapeHTML(log.Role || '')}</td>
+              <td style="color:${(log.Status||'').toLowerCase().includes('failed')?'#dc2626':'#15803d'};font-weight:700;">
+                ${escapeHTML(log.Status || '')}
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+/* ========== FEEDBACK ========== */
+document.getElementById('loadComplaintsBtn')?.addEventListener('click', loadComplaints);
+async function loadComplaints() {
+  const btn = document.getElementById('loadComplaintsBtn');
+  const container = document.getElementById('complaintsList');
+  setAdminLoading(btn, true, 'Loading...');
+  const res = await postData({ action: 'getComplaints' });
+  setAdminLoading(btn, false, 'Refresh');
+  container.innerHTML = '';
+  if (res.data && res.data.length) {
+    [...res.data].reverse().forEach(item => {
+      const card = document.createElement('div');
+      card.style.cssText = 'background:#f8fafc;border:1px solid var(--admin-border);border-radius:10px;padding:1rem;margin-bottom:0.8rem;';
+      const msg = document.createElement('p');
+      msg.textContent = item.Message || item.message || '';
+      const ts = document.createElement('small');
+      ts.style.cssText = 'color:var(--admin-text-muted);display:block;margin-top:0.5rem;';
+      ts.textContent = item.Timestamp || item.timestamp || '';
+      card.appendChild(msg);
+      card.appendChild(ts);
+      container.appendChild(card);
+    });
+  } else {
+    container.innerHTML = '<p style="color:#64748b;">No feedback yet.</p>';
+  }
+}
+
+/* ========== HELPERS ========== */
+function setAdminLoading(button, loading, text) {
+  if (!button) return;
+  if (loading) {
+    if (!button.dataset.originalText) button.dataset.originalText = button.innerText;
+    button.disabled = true;
+    button.classList.add('is-loading');
+    button.innerText = text || 'Loading...';
+  } else {
+    button.disabled = false;
+    button.classList.remove('is-loading');
+    button.innerText = text || button.dataset.originalText || 'Done';
+    delete button.dataset.originalText;
+  }
+}
+
+async function postData(data) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 18000);
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data),
+      cache: 'no-store',
+      signal: controller.signal
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.json();
+  } catch (e) {
+    if (e.name === 'AbortError') return { status: 'error', message: 'Request timed out. Try again.' };
+    return { status: 'error', message: 'Network error. Check connection.' };
+  } finally { clearTimeout(timeout); }
+}
+
+function escapeHTML(v) {
+  return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function escapeAttribute(v) {
+  return String(v ?? '').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  checkAdminSession();
+  updateSubjectFormForClass();
+});
+</script>
 </body>
 </html>
