@@ -1,6 +1,6 @@
 /**
  * =========================================================================
- * AZZ INTERNET HUB — MAIN WEBSITE ENGINE (app.js) v2.1
+ * AZZ INTERNET HUB — MAIN WEBSITE ENGINE (app.js) v2.3
  * Multi-photo comma-separated gallery support, fullscreen product photo
  * zoom, stylish enlargeable school crest lightbox, scroll progress bar,
  * active section scroll-spy, staggered animations & instant caching.
@@ -24,7 +24,8 @@ const STATE = {
     schoolFilter: 'All',
     schoolQuery: '',
     galleryFilter: 'All',
-    galleryItems: []
+    galleryItems: [],
+    lastDataRaw: ''
 };
 
 const LB = {
@@ -162,10 +163,16 @@ function initRevealObserver() {
 
 function observeNewReveals(container) {
     if (!container) return;
+    const vh = window.innerHeight || 800;
     container.querySelectorAll('.reveal').forEach((n, idx) => {
-        n.dataset.delay = String((idx % 6) * 55);
-        if (revealObserver) revealObserver.observe(n);
-        else n.classList.add('visible');
+        const rect = n.getBoundingClientRect();
+        // Immediately show items already inside or near the viewport (zero flash/wait)
+        if (!revealObserver || (rect.top < vh + 120 && rect.bottom > -80)) {
+            n.classList.add('visible');
+            return;
+        }
+        n.dataset.delay = String((idx % 6) * 45);
+        revealObserver.observe(n);
     });
 }
 
@@ -185,29 +192,45 @@ function trackPageVisit() {
     } catch (_) {}
 }
 
-/* ==================== FAST DATA PIPELINE ==================== */
+/* ==================== INSTANT STALE-WHILE-REVALIDATE PIPELINE ==================== */
 function loadDataPipeline() {
+    let hasCached = false;
     try {
         const cached = localStorage.getItem(CONFIG.CACHE_KEY);
-        const cachedAt = Number(localStorage.getItem(CONFIG.CACHE_TIME_KEY) || 0);
-        if (cached && (Date.now() - cachedAt < CONFIG.CACHE_TTL_MS)) {
-            renderAll(JSON.parse(cached));
-            fetchFreshData(true);
-            return;
+        if (cached) {
+            const parsed = JSON.parse(cached);
+            if (parsed && typeof parsed === 'object') {
+                STATE.lastDataRaw = cached;
+                renderAll(parsed);
+                hasCached = true;
+            }
         }
     } catch (_) {}
-    fetchFreshData(false);
+
+    // Always sync silently in the background so Admin updates appear automatically
+    // without ever forcing returning visitors to wait behind loading skeletons.
+    fetchFreshData(hasCached);
 }
 
 async function fetchFreshData(silent) {
     try {
-        const res = await fetch(`${CONFIG.API_URL}?action=publicData&_t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${CONFIG.API_URL}?action=publicData&_t=${Date.now()}`, {
+            cache: 'no-store'
+        });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data && typeof data === 'object') {
-            localStorage.setItem(CONFIG.CACHE_KEY, JSON.stringify(data));
-            localStorage.setItem(CONFIG.CACHE_TIME_KEY, String(Date.now()));
-            renderAll(data);
+            const raw = JSON.stringify(data);
+            try {
+                localStorage.setItem(CONFIG.CACHE_KEY, raw);
+                localStorage.setItem(CONFIG.CACHE_TIME_KEY, String(Date.now()));
+            } catch (_) {}
+
+            // Only re-render if the live data actually changed (prevents flicker)
+            if (raw !== STATE.lastDataRaw) {
+                STATE.lastDataRaw = raw;
+                renderAll(data);
+            }
         }
     } catch (_) {
         if (!silent) renderFallbackState();
