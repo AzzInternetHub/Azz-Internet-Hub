@@ -1,405 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Kpembe M/A Junior High School</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azz Internet Hub | Forge Your Digital Destiny</title>
+    <meta name="description" content="Fast, reliable digital services delivered at your comfort zone — Tertiary Applications, WAEC Results Checkers, Ghanaian Passport, Web Design, Bulk SMS, Graphic Design & Coding Tutorials.">
+    <meta name="theme-color" content="#03103D">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://script.google.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=2.4">
 
-  <link rel="preconnect" href="https://script.google.com" crossorigin>
-  <link rel="dns-prefetch" href="https://script.google.com">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.json">
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
-
 <body>
-
-  <!-- FLOATING PWA INSTALL WIDGET -->
-  <div id="pwaBanner" class="pwa-floating-widget" style="display:none;">
-    <div class="pwa-widget-content">
-      <span class="pwa-widget-icon">📱</span>
-      <div class="pwa-widget-text">
-        <strong>Install App</strong>
-        <p id="pwaInstruction">Fast access</p>
-      </div>
-      <button id="pwaInstallBtn" class="btn btn-sm pwa-widget-btn">Install</button>
-      <button id="pwaCloseBtn" class="pwa-widget-close">&times;</button>
-    </div>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <div class="brand">
-      <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="Kpembe Logo" class="zoomable school-logo" title="Click image to enlarge">
-      <div class="brand-text">
-        <h1>Kpembe M/A JHS</h1>
-        <p>Education and Culture for Development</p>
-      </div>
-    </div>
-
-    <div class="header-right">
-      <nav class="desktop-nav">
-        <ul>
-          <li><button class="nav-tab active" data-target="homeTab">Home</button></li>
-          <li><button class="nav-tab" data-target="resultsTab">Results Portal</button></li>
-          <li><button class="nav-tab" data-target="newsTab">News</button></li>
-          <li><button class="nav-tab" data-target="staffTab">Staff</button></li>
-          <li><button class="nav-tab" data-target="smsTab">SMS Updates</button></li>
-          <li><button class="nav-tab" data-target="aboutTab">About</button></li>
-          <li><button class="nav-tab" data-target="feedbackTab">Feedback</button></li>
-        </ul>
-      </nav>
-
-      <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Mode">
-        <span class="theme-icon">🌙</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- MAIN CONTENT -->
-  <main class="container">
-
-    <!-- HOME -->
-    <div id="homeTab" class="tab-content active">
-      <section class="hero">
-        <div class="hero-overlay">
-          <h2>Welcome to KPEMBE M/A JHS</h2>
-          <p>Education and Culture for Development</p>
-          <button class="btn switch-tab-btn" data-target="resultsTab">Check Results Now</button>
-        </div>
-      </section>
-
-      <section class="grid" style="margin-top:2rem;">
-        <div class="card interactive-card switch-tab-btn" data-target="resultsTab">
-          <h3>Check Results</h3>
-          <p>Fast and secure online access to official student terminal examination scores.</p>
-          <span class="card-link">Go to Portal &rarr;</span>
-        </div>
-
-        <div class="card interactive-card switch-tab-btn" data-target="newsTab">
-          <h3>Latest News</h3>
-          <p>Stay updated with key announcements and events from Salaga & East Gonja Municipal.</p>
-          <span class="card-link">View Updates &rarr;</span>
-        </div>
-
-        <div class="card interactive-card switch-tab-btn" data-target="smsTab">
-          <h3>School SMS Updates</h3>
-          <p>Subscribe to receive important school announcements and updates by SMS.</p>
-          <span class="card-link">Subscribe &rarr;</span>
-        </div>
-
-        <div class="card interactive-card switch-tab-btn" data-target="aboutTab">
-          <h3>Our Heritage</h3>
-          <p>Discover our rich academic history, vision, and facilities since 1987.</p>
-          <span class="card-link">Read History &rarr;</span>
-        </div>
-      </section>
-    </div>
-
-    <!-- RESULTS PORTAL -->
-    <div id="resultsTab" class="tab-content">
-      <section class="card">
-        <div class="section-header">
-          <h3>Student Results Checker</h3>
-          <p>Enter your student criteria below to generate your official terminal report card.</p>
-        </div>
-
-        <form id="resultForm">
-          <div class="grid">
-            <div class="form-group">
-              <label for="resName">Student Full Name</label>
-              <input type="text" id="resName" required placeholder="e.g. Alhassan Abdul">
-            </div>
-
-            <div class="form-group">
-              <label for="resDob">Date of Birth</label>
-              <input type="date" id="resDob" required>
-            </div>
-
-            <div class="form-group">
-              <label for="resClass">Class / Level</label>
-              <select id="resClass" required>
-                <option value="JHS 1">JHS 1</option>
-                <option value="JHS 2">JHS 2</option>
-                <option value="JHS 3">JHS 3</option>
-                <option value="Mock Examinations">Mock Examinations</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="resSerial">Admission Number / Serial Number</label>
-              <input type="text" id="resSerial" required placeholder="Enter your admission number">
-            </div>
-          </div>
-
-          <button type="submit" id="searchSubmitBtn" class="btn" style="margin-top:1.5rem;width:100%;">
-            <span class="btn-text">Check Results</span>
-            <span class="spinner" style="display:none;"></span>
-          </button>
-        </form>
-
-        <!-- Dynamic Report -->
-        <div id="reportContainer" style="display:none;" class="results-card">
-          <div id="pdfContent" class="kpembe-report-frame">
-            <div class="results-header">
-              <div class="report-top-header">
-                <img src="logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/60/E65100/FFFFFF?text=KPM'" alt="School Logo" class="report-logo zoomable">
-                <div class="report-school-info">
-                  <h2>KPEMBE M/A JUNIOR HIGH SCHOOL</h2>
-                  <p>Box SL 30 - KPEMBE &bull; SALAGA - EAST GONJA MUNICIPAL</p>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand-link" aria-label="Azz Internet Hub Home">
+                <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AiH Logo">
+                    <circle cx="50" cy="50" r="49" fill="#03103D"/>
+                    <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+                    <path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M44 36 Q50 30 56 36" fill="none" stroke="#7DB3FF" stroke-width="2.6" stroke-linecap="round"/>
+                    <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30" letter-spacing="-1">AiH</text>
+                    <text x="50" y="75" text-anchor="middle" fill="#CBD8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.7">AZZ INTERNET HUB</text>
+                </svg>
+                <div class="brand-copy">
+                    <strong>AZZ INTERNET HUB</strong>
+                    <span>We deliver at your comfort zone</span>
                 </div>
-              </div>
-              <div class="pupil-report-badge">PUPIL'S REPORT CARD</div>
+            </a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#schools" class="nav-link">Schools</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="nav-cta-group">
+                    <a href="vouchers.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-ticket"></i> Buy E-Voucher</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge"><span class="dot"></span> Fast, Reliable &amp; Trusted Digital Solutions</div>
+                <h1>Forge your digital destiny with <span class="accent">Azz Internet Hub</span></h1>
+                <p class="hero-lead">We deliver at your comfort zone — from tertiary admissions, instant WAEC results checkers, and Ghanaian passport filing to HD graphic design, web development, and bulk SMS.</p>
+                <div class="hero-actions">
+                    <a href="vouchers.html" class="btn btn-white"><i class="fa-solid fa-bolt"></i> Buy E-Voucher Now</a>
+                    <a href="#products" class="btn btn-outline-light">Browse Products <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-trust-row">
+                    <div class="trust-stat"><strong id="stat-visitors">24/7</strong><span>Live Visitors Served</span></div>
+                    <div class="trust-stat"><strong>Instant SMS</strong><span>Automated Checker Delivery</span></div>
+                    <div class="trust-stat"><strong>7+ Services</strong><span>All Under One Digital Hub</span></div>
+                </div>
             </div>
+            <aside class="hero-showcase" aria-label="Quick Access Panel">
+                <div class="hero-showcase-head"><h3>Quick Access</h3><span class="live-pill">Online Now</span></div>
+                <div class="quick-service-list">
+                    <a href="vouchers.html" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-ticket"></i></div>
+                        <div class="qs-text"><strong>WAEC Results Checker</strong><span id="hero-voucher-stock">WASSCE &amp; BECE — Instant SMS</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                    <a href="#schools" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="qs-text"><strong>Tertiary Applications</strong><span>UDS, UCC, KNUST, TaTU, NMTC &amp; more</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                    <a href="#gallery" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-palette"></i></div>
+                        <div class="qs-text"><strong>HD Graphic &amp; Web Design</strong><span>View our portfolio gallery</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                    <a href="#sms-updates" class="quick-service-item">
+                        <div class="qs-icon"><i class="fa-solid fa-comment-sms"></i></div>
+                        <div class="qs-text"><strong>SMS Deadline Alerts</strong><span>Stay updated on admissions &amp; promos</span></div>
+                        <i class="fa-solid fa-chevron-right qs-arrow"></i>
+                    </a>
+                </div>
+                <div class="hero-showcase-footer">
+                    <span>Need urgent help?</span>
+                    <a href="tel:+233598160732" style="text-decoration:none;"><strong><i class="fa-solid fa-phone" style="color:var(--cobalt-600)"></i> 059 816 0732</strong></a>
+                </div>
+            </aside>
+        </div>
+    </section>
 
-            <div id="studentDetails"></div>
+    <div class="ticker-bar" aria-label="Live Admission Deadlines">
+        <div class="ticker-label"><span class="ticker-dot"></span> Live Updates</div>
+        <div class="marquee-viewport">
+            <div class="marquee-track" id="deadlines-ticker"><span class="marquee-chip"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading live institutional deadlines...</span></div>
+        </div>
+    </div>
 
-            <p class="no-print" style="font-size:0.72rem;color:#64748b;text-align:right;padding:0.15rem 0.4rem;margin:0;">
-              Swipe/Scroll sideways if needed
-            </p>
-
-            <div class="report-box">
-              <div class="table-responsive">
-                <table id="resultsTable">
-                  <thead>
-                    <tr id="resultsTableHead">
-                      <th>SUBJECTS</th>
-                      <th>Class<br>Score<br>30%</th>
-                      <th>Exams<br>Score<br>70%</th>
-                      <th>Total<br>Score<br>100%</th>
-                      <th id="rankOrGradeCol">Position</th>
-                      <th>Remarks (specific area of<br>Strengths and / or Weakness)</th>
-                    </tr>
-                  </thead>
-                  <tbody></tbody>
-                </table>
-              </div>
+    <section id="services" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-grid-2"></i> What We Do</span>
+                <h2>Services We Offer</h2>
+                <p>Tailored digital solutions built for speed, accuracy, and peace of mind — tap any service to chat directly on WhatsApp.</p>
             </div>
+            <div class="toolbar"><div class="filter-pills" id="service-filters"></div></div>
+            <div class="services-grid" id="services-container"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        </div>
+    </section>
 
-            <div id="summaryDetails"></div>
-
-            <div class="report-signature">
-              <div class="signature-block">
-                <div class="signature-line"></div>
-                <p>Headteacher's Signature &amp; Stamp</p>
-              </div>
+    <section id="products" class="section section-alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-bag-shopping"></i> Shop &amp; Order</span>
+                <h2>Popular Products &amp; Packages</h2>
+                <p>Select any product below and bring it straight into our WhatsApp chat for quick processing and delivery.</p>
             </div>
+            <div class="toolbar"><div class="filter-pills" id="product-filters"></div></div>
+            <div class="products-grid" id="products-container"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+        </div>
+    </section>
 
-            <div id="keyToGrades" class="key-to-grades-compact" style="display:none;">
-              <strong>Key to Grades:</strong> 1 (90-100 Highest) &bull; 2 (80-89) &bull; 3 (70-79) &bull; 4 (65-69) &bull; 5 (60-64) &bull; 6 (55-59) &bull; 7 (50-54) &bull; 8 (40-49) &bull; 9 (0-39 Lowest)
+    <section id="schools" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-building-columns"></i> Admissions Hub</span>
+                <h2>Schools &amp; Institutions</h2>
+                <p>Clean, up-to-date admission statuses for universities, technical schools, health training colleges, and security services.</p>
             </div>
-          </div>
-
-          <button id="downloadPdfBtn" class="btn no-print" style="margin-top:1.25rem;width:100%;">
-            Print / Download Results
-          </button>
-        </div>
-      </section>
-    </div>
-
-    <!-- NEWS -->
-    <div id="newsTab" class="tab-content">
-      <section>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1rem;">
-          <h3 style="color:var(--primary-orange);">Latest School News</h3>
-          <p class="click-hint-banner">💡 <em>Click any news photo to view full size</em></p>
-        </div>
-        <div id="newsGrid" class="grid">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- STAFF -->
-    <div id="staffTab" class="tab-content">
-      <section>
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:1rem;">
-          <h3 style="color:var(--primary-orange);">School Staff & Faculty</h3>
-          <p class="click-hint-banner">💡 <em>Tap or click photo to view full image</em></p>
-        </div>
-        <div id="staffGrid" class="grid">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
-      </section>
-    </div>
-
-    <!-- SMS SIGNUP -->
-    <div id="smsTab" class="tab-content">
-      <section class="sms-signup-hero">
-        <div>
-          <span class="sms-badge">SCHOOL SMS UPDATES</span>
-          <h2>Stay Connected With Kpembe M/A JHS</h2>
-          <p>Sign up to receive important school announcements, reminders and updates directly on your phone.</p>
-        </div>
-      </section>
-
-      <section class="card sms-signup-card" style="margin-top:1.5rem;">
-        <div class="section-header">
-          <h3>Subscribe for SMS Updates</h3>
-          <p>Enter your details below. Your number will only be used for school SMS communication.</p>
-        </div>
-
-        <form id="smsSignupForm">
-          <div class="grid">
-            <div class="form-group">
-              <label for="smsSignupName">Full Name</label>
-              <input type="text" id="smsSignupName" required placeholder="e.g. Abdul Aziz">
+            <div class="toolbar">
+                <div class="filter-pills" id="school-filters"></div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="school-search" placeholder="Search school (e.g. UDS, UCC, KNUST)..." aria-label="Search schools">
+                </div>
             </div>
+            <div class="schools-grid" id="schools-container"><div class="skeleton" style="min-height:140px"></div><div class="skeleton" style="min-height:140px"></div><div class="skeleton" style="min-height:140px"></div></div>
+        </div>
+    </section>
 
-            <div class="form-group">
-              <label for="smsSignupRole">I am a</label>
-              <select id="smsSignupRole" required>
-                <option value="">Select your role</option>
-                <option value="Student">Student</option>
-                <option value="Parent">Parent / Guardian</option>
-                <option value="Teacher">Teacher</option>
-                <option value="General">General Subscriber</option>
-              </select>
+    <section id="gallery" class="section section-alt">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-images"></i> Creative Showcase</span>
+                <h2>Our Design Gallery</h2>
+                <p>Browse our latest flyers, logos, websites, and branding work. Click any design to inspect in HD or request a similar piece on WhatsApp.</p>
             </div>
+            <div class="toolbar"><div class="filter-pills" id="gallery-filters"></div></div>
+            <div class="gallery-grid" id="gallery-container"><div class="skeleton" style="min-height:220px"></div><div class="skeleton" style="min-height:220px"></div><div class="skeleton" style="min-height:220px"></div></div>
+        </div>
+    </section>
 
-            <div class="form-group">
-              <label for="smsSignupPhone">Phone Number</label>
-              <input type="tel" id="smsSignupPhone" required inputmode="tel" placeholder="e.g. 0241234567">
+    <section id="announcements" class="section">
+        <div class="container">
+            <div class="section-head reveal">
+                <span class="eyebrow"><i class="fa-solid fa-bell"></i> Stay Informed</span>
+                <h2>Latest Announcements</h2>
+                <p>Important updates on admission portals, checker restocks, and service notices.</p>
             </div>
-          </div>
-
-          <div class="sms-consent-box">
-            <span>🔔</span>
-            <p>By signing up, you agree to receive relevant school SMS updates on the phone number provided.</p>
-          </div>
-
-          <button type="submit" id="smsSignupBtn" class="btn" style="width:100%;margin-top:1rem;">
-            <span class="btn-text">Sign Up for SMS Updates</span>
-            <span class="spinner" style="display:none;"></span>
-          </button>
-        </form>
-      </section>
-
-      <!-- ANONYMOUS COMPLAINTS -->
-      <section class="card" id="complaintsSection" style="margin-top:1.5rem;">
-        <div class="section-header">
-          <h3>Anonymous Suggestion & Complaint Box</h3>
-          <p>Your feedback is completely confidential. Help us make Kpembe M/A JHS better.</p>
+            <div class="news-grid" id="announcements-container"><div class="skeleton" style="min-height:150px"></div><div class="skeleton" style="min-height:150px"></div></div>
         </div>
+    </section>
 
-        <form id="complaintForm">
-          <div class="form-group">
-            <label for="complaintMsg">Your Message</label>
-            <textarea id="complaintMsg" rows="6" placeholder="Write your anonymous suggestion, concern or complaint here..." required></textarea>
-          </div>
+    <div id="custom-sections-mount"></div>
 
-          <button type="submit" id="complaintSubmitBtn" class="btn" style="margin-top:0.5rem;width:100%;">
-            <span class="btn-text">Submit Anonymous Feedback</span>
-            <span class="spinner" style="display:none;"></span>
-          </button>
-        </form>
-      </section>
+    <section id="sms-updates" class="section">
+        <div class="container">
+            <div class="sms-band reveal">
+                <div>
+                    <span class="eyebrow light"><i class="fa-solid fa-comment-sms"></i> Instant SMS Alerts</span>
+                    <h2>Never miss a deadline or promo again</h2>
+                    <p>Join our SMS update list and get instant alerts directly on your phone whenever tertiary forms open, WAEC checkers are released, or new offers launch.</p>
+                </div>
+                <form id="sms-form" class="sms-form">
+                    <input type="text" id="sms-name" placeholder="Your Name (optional)" autocomplete="name">
+                    <input type="tel" id="sms-phone" required placeholder="Phone Number (e.g. 0598160732)" autocomplete="tel">
+                    <select id="sms-interest">
+                        <option value="All Updates">All Updates &amp; Promos</option>
+                        <option value="Admissions">School Admission Alerts</option>
+                        <option value="E-Vouchers">WAEC Checker Updates</option>
+                        <option value="Design & Web">Design &amp; Tech Offers</option>
+                    </select>
+                    <button type="submit" id="sms-submit-btn" class="btn btn-white btn-block"><i class="fa-solid fa-bell"></i> Subscribe for SMS Updates</button>
+                    <div id="sms-feedback" class="sms-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </section>
 
-      <!-- SMS BENEFITS -->
-      <section class="grid sms-benefits-grid">
-        <div class="card">
-          <div class="sms-feature-icon">📢</div>
-          <h3>School Announcements</h3>
-          <p>Receive important announcements without needing to check the website.</p>
+    <section id="contact" class="section section-alt">
+        <div class="container contact-grid">
+            <div class="reveal">
+                <span class="eyebrow"><i class="fa-solid fa-headset"></i> Get In Touch</span>
+                <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.5rem);color:var(--navy-900);line-height:1.15;letter-spacing:-0.025em;">Call or message our team today</h2>
+                <p style="margin-top:12px;color:var(--ink-muted);max-width:460px;">Fast response, clear pricing, and delivery straight to your comfort zone anywhere in Ghana.</p>
+                <div class="contact-cards">
+                    <a href="tel:+233598160732" class="contact-card"><div class="c-icon"><i class="fa-solid fa-phone"></i></div><div><h4>Call Line 1</h4><strong>+233 (0) 59 816 0732</strong></div></a>
+                    <a href="tel:+233595710735" class="contact-card"><div class="c-icon"><i class="fa-solid fa-phone-volume"></i></div><div><h4>Call Line 2</h4><strong>+233 (0) 59 571 0735</strong></div></a>
+                    <a href="https://wa.me/233598160732?text=Hello%20Azz%20Internet%20Hub%2C%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" rel="noopener noreferrer" class="contact-card" onclick="trackWaClick('Contact Card')"><div class="c-icon wa"><i class="fa-brands fa-whatsapp"></i></div><div><h4>WhatsApp Support</h4><strong>Chat With Us Instantly</strong></div></a>
+                </div>
+            </div>
+            <div class="form-card reveal">
+                <h3>Send a Direct Request</h3>
+                <form id="lead-form">
+                    <div class="form-row">
+                        <div class="form-group"><label for="customer-name">Full Name</label><input type="text" id="customer-name" required placeholder="Your full name" autocomplete="name"></div>
+                        <div class="form-group"><label for="customer-phone">Phone / WhatsApp</label><input type="tel" id="customer-phone" required placeholder="0598160732" autocomplete="tel"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="service-type">Service Needed</label>
+                        <select id="service-type" required>
+                            <option value="">Select a service...</option>
+                            <option value="Tertiary Application">Tertiary Application</option>
+                            <option value="WAEC Results Checker">WAEC Results Checker</option>
+                            <option value="Ghanaian Passport">Ghanaian Passport</option>
+                            <option value="Web Design">Web Design</option>
+                            <option value="Bulk SMS">Bulk SMS</option>
+                            <option value="Graphic Design">Graphic Design</option>
+                            <option value="Coding Tutorials">Coding Tutorials</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label for="customer-message">Details</label><textarea id="customer-message" rows="4" placeholder="Tell us what you need and when you need it..."></textarea></div>
+                    <button type="submit" id="submit-btn" class="btn btn-navy btn-block"><span>Submit Request</span> <i class="fa-solid fa-paper-plane"></i></button>
+                    <div id="form-feedback" class="form-feedback"></div>
+                </form>
+            </div>
         </div>
-        <div class="card">
-          <div class="sms-feature-icon">👨‍👩‍👧</div>
-          <h3>Parent Updates</h3>
-          <p>Parents and guardians can receive important school communication.</p>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="brand-link" style="pointer-events:none;">
+                        <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="50" cy="50" r="49" fill="#03103D"/>
+                            <circle cx="50" cy="50" r="44" fill="none" stroke="#FFFFFF" stroke-width="3.5"/>
+                            <path d="M40 31 Q50 22 60 31" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M44 36 Q50 30 56 36" fill="none" stroke="#7DB3FF" stroke-width="2.6" stroke-linecap="round"/>
+                            <text x="50" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Outfit, Arial, sans-serif" font-weight="800" font-style="italic" font-size="30" letter-spacing="-1">AiH</text>
+                            <text x="50" y="75" text-anchor="middle" fill="#CBD8FF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="6.4" letter-spacing="0.7">AZZ INTERNET HUB</text>
+                        </svg>
+                        <div class="brand-copy"><strong style="color:#FFFFFF">AZZ INTERNET HUB</strong><span style="color:#93C5FD">www.azzinternethub.space</span></div>
+                    </div>
+                    <p>Forge your digital destiny with Azz Internet Hub. Fast, reliable, and trusted internet solutions delivered at your comfort zone.</p>
+                </div>
+                <div class="footer-col"><h4>Explore</h4><ul><li><a href="#services">Services</a></li><li><a href="#products">Products</a></li><li><a href="#schools">Schools Directory</a></li><li><a href="#gallery">Design Gallery</a></li></ul></div>
+                <div class="footer-col"><h4>Quick Tools</h4><ul><li><a href="vouchers.html">E-Voucher Terminal</a></li><li><a href="#sms-updates">SMS Alerts Signup</a></li><li><a href="#announcements">Announcements</a></li><li><a href="admin.html">Staff Admin Portal</a></li></ul></div>
+                <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+233598160732">+233 (0) 59 816 0732</a></li><li><a href="tel:+233595710735">+233 (0) 59 571 0735</a></li><li><a href="https://wa.me/233598160732" target="_blank" rel="noopener noreferrer">WhatsApp Support</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 Azz Internet Hub. All rights reserved.</span>
+                <a href="index.html"><i class="fa-solid fa-shield-halved"></i>By Admin </a>
+            </div>
         </div>
-        <div class="card">
-          <div class="sms-feature-icon">📱</div>
-          <h3>Direct to Your Phone</h3>
-          <p>Messages are delivered directly through SMS.</p>
+    </footer>
+
+    <a href="https://wa.me/233598160732?text=Hello%20Azz%20Internet%20Hub%2C%20I%20need%20assistance." class="float-wa" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" onclick="trackWaClick('Floating Button')">
+        <i class="fa-brands fa-whatsapp"></i><span>Chat on WhatsApp</span>
+    </a>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Design Preview">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Close Preview">&times;</button>
+        <div class="lightbox-box">
+            <div class="lightbox-img-wrap"><img id="lightbox-img" src="" alt="Design Preview"></div>
+            <div class="lightbox-bar">
+                <div><h4 id="lightbox-title">Design Preview</h4><p id="lightbox-desc">Crafted by Azz Internet Hub</p></div>
+                <a id="lightbox-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm"><i class="fa-brands fa-whatsapp"></i> Request This Design</a>
+            </div>
         </div>
-      </section>
     </div>
 
-    <!-- ABOUT -->
-    <div id="aboutTab" class="tab-content">
-      <section class="card">
-        <h3>About Our School</h3>
-        <p style="margin-top:0.5rem;">
-          <strong>Location:</strong> Kpembe (Salaga - East Gonja Municipal), Savannah Region.
-        </p>
-
-        <hr class="divider">
-
-        <div class="about-grid">
-          <div>
-            <h4>Our History</h4>
-            <p>KPEMBE M/A Junior High School was established in 1987 with the mission to provide quality education to the children of Kpembe and surrounding communities.</p>
-          </div>
-          <div>
-            <h4>Our Mission</h4>
-            <p>To provide holistic education that develops students academically, morally, and socially, preparing them to become responsible citizens and leaders of tomorrow.</p>
-          </div>
-          <div>
-            <h4>Our Vision</h4>
-            <p>To be a center of academic excellence that nurtures talents and potentials of students for national and global impact.</p>
-          </div>
-          <div>
-            <h4>Our Facilities</h4>
-            <ul class="styled-list">
-              <li>Standard green field for athletics and sports</li>
-              <li>ICT laboratory</li>
-              <li>Spacious classrooms</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- FEEDBACK -->
-    <div id="feedbackTab" class="tab-content">
-      <section class="card">
-        <h3>Anonymous Suggestion & Complaint Box</h3>
-        <p style="margin-bottom:1rem;">Your feedback is completely confidential. Help us make Kpembe M/A JHS better.</p>
-
-        <form id="complaintForm">
-          <div class="form-group">
-            <textarea id="complaintMsg" rows="5" placeholder="Write your anonymous suggestions or concerns here..." required></textarea>
-          </div>
-          <button type="submit" class="btn" style="margin-top:1rem;">Submit Feedback</button>
-        </form>
-      </section>
-    </div>
-
-  </main>
-
-  <!-- MOBILE NAVIGATION -->
-  <div class="mobile-nav">
-    <button class="mobile-tab-btn active" data-target="homeTab"><span class="nav-label">Home</span></button>
-    <button class="mobile-tab-btn" data-target="resultsTab"><span class="nav-label">Results</span></button>
-    <button class="mobile-tab-btn" data-target="newsTab"><span class="nav-label">News</span></button>
-    <button class="mobile-tab-btn" data-target="smsTab"><span class="nav-label">SMS</span></button>
-    <button class="mobile-tab-btn" data-target="staffTab"><span class="nav-label">Staff</span></button>
-  </div>
-
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox">
-    <div class="lightbox-wrapper">
-      <img id="lightboxImg" src="" alt="Zoomed View">
-      <p class="lightbox-hint">Tap anywhere to close</p>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-content">
-      <p>&copy; 2026 KPEMBE M/A Junior High School. All rights reserved.</p>
-      <p class="developer-credit">
-        Developed by <strong>Universal Class of 2020</strong> & <strong><a href="https://www.azzinternethub.space"><strong>Azz Internet Hub</strong></a>
-</strong>
-      </p>
-    </div>
-  </footer>
-
-  <script src="app.js"></script>
+    <script src="app.js?v=2.3" defer></script>
 </body>
 </html>
