@@ -546,42 +546,38 @@
                     </div>
                 </section>
 
-                <!-- BULK SMS VIEW (Upgraded with Hubtel Setup & Diagnostics) -->
+                <!-- BULK SMS VIEW (Upgraded for SMSOnlineGH v5 Setup & Diagnostics) -->
                 <section id="view-sms" class="view">
                     <!-- Gateway Status Banner -->
                     <div class="panel">
                         <div class="panel-head">
-                            <h3><i class="fa-solid fa-tower-broadcast"></i> Hubtel SMS Gateway Status</h3>
+                            <h3><i class="fa-solid fa-tower-broadcast"></i> SMSOnlineGH Gateway Status</h3>
                             <span id="sms-status-badge" class="badge warn">Checking...</span>
                         </div>
-                        <p id="sms-status-detail" class="helper-note" style="margin-top:0;">Checking Script Properties for Hubtel credentials...</p>
+                        <p id="sms-status-detail" class="helper-note" style="margin-top:0;">Checking Script Properties for SMSOnlineGH API key...</p>
                     </div>
 
-                    <!-- Owner-Only Hubtel Credential Setup -->
+                    <!-- Owner-Only SMSOnlineGH Credential Setup -->
                     <div class="panel owner-only-block">
                         <div class="panel-head">
                             <h3><i class="fa-solid fa-plug-circle-check"></i> SMS Gateway Setup (Owner Only)</h3>
                             <span class="badge gold">Stored Securely</span>
                         </div>
                         <p class="helper-note" style="margin-top:0;margin-bottom:14px;">
-                            Paste your Hubtel SMS API keys here once. They are saved securely inside Apps Script <strong>Script Properties</strong> (never stored in public website code or Google Sheets). Leave Client ID or Secret blank if you only want to update the Sender ID.
+                            Paste your SMSOnlineGH v5 API Key here once. It is saved securely inside Apps Script <strong>Script Properties</strong> (never stored in public website code or Google Sheets). Leave the API Key blank if you only want to update the Sender ID.
                         </p>
                         <form id="sms-config-form">
                             <div class="form-grid">
                                 <div class="form-group">
-                                    <label for="cfg-client-id">Hubtel Client ID</label>
-                                    <input type="text" id="cfg-client-id" placeholder="Paste Hubtel Client ID" autocomplete="off">
-                                </div>
-                                <div class="form-group">
-                                    <label for="cfg-client-secret">Hubtel Client Secret</label>
-                                    <input type="password" id="cfg-client-secret" placeholder="Paste Hubtel Client Secret" autocomplete="new-password">
+                                    <label for="cfg-api-key">SMSOnlineGH API Key</label>
+                                    <input type="password" id="cfg-api-key" placeholder="Paste SMSOnlineGH API Key" autocomplete="new-password">
                                 </div>
                                 <div class="form-group">
                                     <label for="cfg-sender-id">Registered Sender ID</label>
-                                    <input type="text" id="cfg-sender-id" placeholder="AZZDIGITAL" maxlength="11">
+                                    <input type="text" id="cfg-sender-id" placeholder="AzzDigital" maxlength="11">
                                 </div>
                             </div>
-                            <button type="submit" id="sms-cfg-btn" class="btn btn-navy"><i class="fa-solid fa-shield-halved"></i> Save Hubtel Credentials</button>
+                            <button type="submit" id="sms-cfg-btn" class="btn btn-navy"><i class="fa-solid fa-shield-halved"></i> Save SMSOnlineGH Credentials</button>
                             <div id="sms-cfg-result" class="status-box" style="display:none;"></div>
                         </form>
                     </div>
@@ -597,7 +593,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="test-sms-msg">Test Message</label>
-                                    <input type="text" id="test-sms-msg" value="TEST: Azz Internet Hub SMS Gateway is active and working!">
+                                    <input type="text" id="test-sms-msg" value="TEST: Azz Internet Hub SMS Gateway (SMSOnlineGH) is active and working!">
                                 </div>
                             </div>
                             <button type="submit" id="test-sms-btn" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Send Test SMS</button>
@@ -607,7 +603,7 @@
 
                     <!-- Bulk SMS Broadcast -->
                     <div class="panel">
-                        <div class="panel-head"><h3><i class="fa-solid fa-bullhorn"></i> Send SMS Broadcast (via Hubtel)</h3></div>
+                        <div class="panel-head"><h3><i class="fa-solid fa-bullhorn"></i> Send SMS Broadcast (via SMSOnlineGH)</h3></div>
                         <form id="bulk-sms-form">
                             <div class="form-group">
                                 <label for="sms-target">Target Audience</label>
@@ -1159,20 +1155,21 @@
             renderTable("all-orders-table", (o.rows || []).reverse(), ["Timestamp","Type","Quantity","TotalPaid","BuyerName","BuyerPhone","PaystackRef"]);
         }
 
-        /* ==================== HUBTEL SMS GATEWAY & DIAGNOSTICS ==================== */
+        /* ==================== SMSONLINEGH v5 GATEWAY & DIAGNOSTICS ==================== */
         async function loadSmsStatus() {
             const badge = document.getElementById("sms-status-badge");
             const detail = document.getElementById("sms-status-detail");
             try {
                 const res = await api("getSmsStatus");
-                if (res.ok && res.configured) {
+                const isReady = res.ok && (res.configured || res.hasApiKey);
+                if (isReady) {
                     badge.className = "badge ok";
                     badge.textContent = "Ready • Connected";
-                    detail.innerHTML = `Sender ID: <strong>${esc(res.senderId)}</strong> &bull; Client ID &amp; Secret saved securely in Script Properties &bull; Subscribers: <strong>${res.subscribers}</strong>`;
+                    detail.innerHTML = `Provider: <strong>${esc(res.provider || "SMSOnlineGH")}</strong> &bull; Sender ID: <strong>${esc(res.senderId || "AzzDigital")}</strong> &bull; API Key saved securely in Script Properties &bull; Subscribers: <strong>${res.subscribers}</strong>`;
                 } else {
                     badge.className = "badge err";
                     badge.textContent = "Not Configured";
-                    detail.textContent = "Hubtel Client ID and/or Client Secret are missing! Ask Zaroo (Owner) to paste them in SMS Gateway Setup below, then run Send Test SMS.";
+                    detail.textContent = "SMSOnlineGH API Key is missing! Ask Zaroo (Owner) to paste it in SMS Gateway Setup below, then run Send Test SMS.";
                 }
                 const sidInput = document.getElementById("cfg-sender-id");
                 if (sidInput && !sidInput.value && res.senderId) sidInput.value = res.senderId;
@@ -1189,16 +1186,14 @@
             btn.disabled = true;
             try {
                 const res = await api("saveSmsCredentials", {
-                    clientId: document.getElementById("cfg-client-id").value.trim(),
-                    clientSecret: document.getElementById("cfg-client-secret").value.trim(),
-                    senderId: document.getElementById("cfg-sender-id").value.trim()
+                    apiKey: document.getElementById("cfg-api-key").value.trim(),
+                    senderId: document.getElementById("cfg-sender-id").value.trim() || "AzzDigital"
                 });
                 showBox("sms-cfg-result", res.ok ? "ok" : "err", res.message || (res.ok ? "Saved!" : "Failed to save."));
                 if (res.ok) {
-                    document.getElementById("cfg-client-id").value = "";
-                    document.getElementById("cfg-client-secret").value = "";
+                    document.getElementById("cfg-api-key").value = "";
                     loadSmsStatus();
-                    toast("Hubtel credentials saved!");
+                    toast("SMSOnlineGH credentials saved!");
                 }
             } catch (ex) {
                 showBox("sms-cfg-result", "err", "Error: " + ex.message);
@@ -1211,13 +1206,13 @@
             e.preventDefault();
             const btn = document.getElementById("test-sms-btn");
             btn.disabled = true;
-            showBox("test-sms-result", "", "Sending test SMS via Hubtel...");
+            showBox("test-sms-result", "", "Sending test SMS via SMSOnlineGH...");
             try {
                 const res = await api("sendTestSMS", {
                     phone: document.getElementById("test-sms-phone").value.trim(),
                     message: document.getElementById("test-sms-msg").value.trim()
                 });
-                const detail = res.detail ? ` (Hubtel HTTP ${res.httpStatus || 0}: ${res.detail})` : "";
+                const detail = res.detail ? ` (SMSOnlineGH HTTP ${res.httpStatus || 0}: ${res.detail})` : "";
                 showBox("test-sms-result", res.ok ? "ok" : "err", (res.message || "Done") + (res.ok ? detail : ""));
                 loadSmsLogs();
                 toast(res.ok ? "Test SMS sent!" : "Test SMS failed — check diagnostic box.");
@@ -1235,7 +1230,7 @@
             if (!confirm(`Send this SMS to ${target}?`)) return;
             const btn = document.getElementById("bulk-sms-btn");
             btn.disabled = true;
-            showBox("bulk-sms-result", "", "Sending broadcast via Hubtel...");
+            showBox("bulk-sms-result", "", "Sending broadcast via SMSOnlineGH...");
             try {
                 const res = await api("sendBulkSMS", {
                     target,
@@ -1378,7 +1373,7 @@
                 ["phone_primary", "Display Phone 1"],
                 ["phone_secondary", "Display Phone 2"],
                 ["phone_tertiary", "Display Phone 3"],
-                ["sms_sender_id", "Hubtel Sender ID"],
+                ["sms_sender_id", "SMSOnlineGH Sender ID"],
                 ["voucher_price_1", "Checker Price 1-3 (GHS)"],
                 ["voucher_price_4", "Checker Price 4 (GHS)"],
                 ["voucher_price_5", "Checker Price 5+ (GHS)"]
